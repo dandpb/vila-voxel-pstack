@@ -1,0 +1,362 @@
+{
+  "principle-foundational-thinking": {
+    "exemplos": [
+      {
+        "titulo": "Índice escolhido pelo caminho que mais importa",
+        "contexto": "A listagem filtra pedidos por cliente e data; o detalhe lê por id. O time guarda os dois em listas e filtra em memória.",
+        "passos": [
+          "Mapeia o acesso dominante: a listagem por cliente e intervalo de datas",
+          "Escolhe um mapa por cliente, com a lista de pedidos ordenada por data",
+          "Guarda a lista completa só para a exportação do relatório"
+        ],
+        "resultado": "A busca por cliente e data deixa de varrer a lista inteira, e o relatório usa a mesma fonte."
+      },
+      {
+        "titulo": "Estado compartilhado: o que muda se outro ator mexe",
+        "contexto": "Dois workers escrevem no mesmo objeto de cache e sobrescrevem entradas sem avisar. A correção costuma ser um lock novo.",
+        "passos": [
+          "Pergunta o que acontece se outro ator altera o cache no meio da leitura",
+          "Isola o cache por worker, em vez de serializar o acesso com lock",
+          "Cria primeiro os tipos compartilhados e o CI, sobre a base sem código morto"
+        ],
+        "resultado": "Cada worker tem o seu cache, sem lock novo, e o CI roda sobre os tipos das fases seguintes."
+      }
+    ]
+  },
+  "principle-model-the-domain": {
+    "exemplos": [
+      {
+        "titulo": "Status de pagamento sem quatro booleanos",
+        "contexto": "O pedido carrega pago, cancelado, enviado e reembolsado. Cada função confere os quatro e erra em alguma combinação.",
+        "passos": [
+          "Troca os quatro booleanos por uma união discriminada com o campo kind",
+          "Cada estado vira um caso do switch e some a checagem dupla",
+          "Apaga o if/else que decide o status dentro do handler"
+        ],
+        "resultado": "O estado contraditório não pode mais ser escrito, e o handler perdeu um caso para conferir."
+      },
+      {
+        "titulo": "Rotas com o mesmo nome em dois arquivos",
+        "contexto": "O handler procura a rota em um if/else em api/routes.ts e repete metade dos casos em api/admin.ts.",
+        "passos": [
+          "Monta um registro de rotas nomeado, com a mesma chave nos dois arquivos",
+          "Cada rota aponta para uma função tipada, sem condição espalhada",
+          "Acrescentar rota vira uma entrada no registro, não um branch novo"
+        ],
+        "resultado": "O handler procura por nome, e a lista de rotas tem um lugar só, sem o if/else crescendo."
+      }
+    ]
+  },
+  "principle-type-system-discipline": {
+    "exemplos": [
+      {
+        "titulo": "Id de usuário e id de agente que não se misturam",
+        "contexto": "focusAgent(id: string) aceita o id de um usuário, e o agente entra em estado inválido dentro do app.",
+        "passos": [
+          "Marca AgentId como string com brand e cria um guard isAgentId",
+          "Valida o id uma vez na borda, ao ler o payload do evento",
+          "focusAgent passa a exigir AgentId, e o erro vira de compilação"
+        ],
+        "resultado": "Passar id de usuário para focusAgent não compila, e a checagem do formato fica em um lugar só."
+      },
+      {
+        "titulo": "Variável de ambiente vira string até ser lida",
+        "contexto": "process.env.PORT chega como string, e o servidor sobe na porta 0 quando a variável não existe.",
+        "passos": [
+          "Trata process.env.PORT como unknown na leitura do limite",
+          "Escreve uma função parsePort que devolve number e falha alto",
+          "Usa o valor tipado no bootstrap e apaga o Number() espalhado"
+        ],
+        "resultado": "O servidor só sobe com uma porta válida, e o parse do ambiente existe em um único lugar."
+      }
+    ]
+  },
+  "principle-attack-the-premise": {
+    "exemplos": [
+      {
+        "titulo": "Correção que só falha no CI",
+        "contexto": "Três tentativas de consertar o teste flaky de login falharam igual. Nenhuma mudou o resultado do teste.",
+        "passos": [
+          "Escreve a premissa: o CI roda mais devagar do que o teste aceita",
+          "Mede o tempo do passo que falha e compara com o limite do teste",
+          "A premissa cai: o CI não está lento, o relógio do container é que está"
+        ],
+        "resultado": "O conserto foi no relógio do container, e não em mais uma espera dentro do teste."
+      },
+      {
+        "titulo": "A parte que sempre perde do ranking",
+        "contexto": "O mesmo módulo sai em último em todos os experimentos de performance, mesmo mudando o algoritmo interno.",
+        "passos": [
+          "Escreve a premissa: o módulo é lento por causa do trabalho que faz",
+          "Testa a premissa medindo o tempo que ele passa esperando o I/O",
+          "A premissa cai: o custo está no tamanho do lote que ele recebe"
+        ],
+        "resultado": "O ajuste foi no tamanho do lote, e não em mais uma otimização dentro do módulo."
+      }
+    ]
+  },
+  "principle-redesign-from-first-principles": {
+    "exemplos": [
+      {
+        "titulo": "Recorrência encaixada no evento de data única",
+        "contexto": "A agenda guarda um evento com data única. Chegaram eventos recorrentes, e o time quer um campo novo para isso.",
+        "passos": [
+          "Lê todos os arquivos que tocam em evento e entende o desenho atual",
+          "Pergunta como seria o modelo se recorrência fosse requisito do começo",
+          "Propaga tipo, docs e exemplos para agenda com ocorrências"
+        ],
+        "resultado": "A agenda guarda regras e ocorrências, em vez de uma data com um campo de recorrência."
+      },
+      {
+        "titulo": "Tema escuro encaixado no CSS existente",
+        "contexto": "O app fixa cores em 40 arquivos de CSS. O tema escuro entrou como uma classe extra em cada seletor.",
+        "passos": [
+          "Mapeia onde a cor é usada e quem decide o tema",
+          "Redesenha a paleta como token, como se o tema dual fosse do começo",
+          "Troca as cores fixas pelo token e atualiza docs e exemplos"
+        ],
+        "resultado": "O tema escuro entra por token, sem uma classe nova em cada seletor do app."
+      }
+    ]
+  },
+  "principle-exhaust-the-design-space": {
+    "exemplos": [
+      {
+        "titulo": "Arrastar item: três gestos, um escolhido",
+        "contexto": "A lista de cards aceita arrastar para reordenar, mas o time não sabe se o gesto é handle, arraste inteiro ou botão.",
+        "passos": [
+          "Prototipa o reordenamento com três gestos possíveis",
+          "Compara os três lado a lado no mesmo protótipo de HTML",
+          "Escolhe o gesto com menos erro por tentativa e apaga os outros dois"
+        ],
+        "resultado": "A decisão sai da comparação entre protótipos, e não do primeiro desenho que apareceu."
+      },
+      {
+        "titulo": "Estado da sessão: memória, arquivo ou banco",
+        "contexto": "A sessão vive numa variável em memória e se perde a cada deploy. Nenhum padrão do repo resolve isso ainda.",
+        "passos": [
+          "Prototipa três desenhos: memória, arquivo e banco",
+          "Mede o restart e a latência de leitura de cada versão",
+          "Compara lado a lado e escolhe o desenho que aguenta o restart"
+        ],
+        "resultado": "O desenho escolhido tem evidência do protótipo, e o descarte dos outros fica explícito."
+      }
+    ]
+  },
+  "principle-experience-first": {
+    "exemplos": [
+      {
+        "titulo": "Filtro de data sai para o fluxo principal",
+        "contexto": "A tela de pedidos tem oito filtros, e o atendente leva três cliques para achar o pedido do dia.",
+        "passos": [
+          "Mede o caminho do atendente até o pedido e aponta onde trava",
+          "Corta os filtros que não servem o caminho principal do atendente",
+          "Prototipa o HTML solto com só o filtro de período antes de codar"
+        ],
+        "resultado": "O atendente acha o pedido em um clique, e um recurso a menos ocupa a tela."
+      },
+      {
+        "titulo": "Erro de biblioteca que aponta o caminho",
+        "contexto": "A lib de retry lança invalid config, e o colega que integrou passa uma hora caçando o campo errado.",
+        "passos": [
+          "Trata quem integra a lib como usuário e escreve a mensagem para ele",
+          "Nomeia o campo e o valor esperado na própria mensagem de erro",
+          "Prototipa o exemplo de uso em HTML solto e confere o estado de erro"
+        ],
+        "resultado": "O erro aponta o campo e o valor, e o colega acha o problema sem abrir o código da lib."
+      }
+    ]
+  },
+  "principle-never-block-on-the-human": {
+    "exemplos": [
+      {
+        "titulo": "Nome da pasta em vez de perguntar",
+        "contexto": "O pedido não diz se a pasta é src/ ou source/. O agente pode perguntar, ou escolher e explicar depois.",
+        "passos": [
+          "Escolhe o nome src/, o mais curto e o mais comum no repo",
+          "Move os arquivos e ajusta os imports sem tocar em nada fora disso",
+          "Mostra a mudança e explica o motivo, para o humano corrigir se quiser"
+        ],
+        "resultado": "O rename fica pronto e revisável, sem travar a sessão esperando uma resposta."
+      },
+      {
+        "titulo": "Erro de digitação corrigido na rodada seguinte",
+        "contexto": "Ao rodar o build, o agente viu um import com letra trocada e seguiu o trabalho para não travar.",
+        "passos": [
+          "Anota o import quebrado numa nota, em vez de esconder o erro",
+          "Roda o build e registra o erro exato que apareceu",
+          "Corrige na rodada seguinte, junto do próximo bloco de trabalho"
+        ],
+        "resultado": "O build fecha com o import corrigido, e a sessão nunca parou esperando a resposta."
+      }
+    ]
+  },
+  "principle-laziness-protocol": {
+    "exemplos": [
+      {
+        "titulo": "Timeout repetido em três arquivos",
+        "contexto": "O valor 30s está escrito em api.ts, worker.ts e cli.ts. Mudar o padrão exige editar os três.",
+        "passos": [
+          "Move o valor para uma constante só, no módulo de config",
+          "Passa a constante para os três chamadores, sem criar classe nova",
+          "Apaga o literal repetido e deixa o diff só com a troca"
+        ],
+        "resultado": "O timeout tem uma fonte só, e a próxima mudança toca um lugar."
+      },
+      {
+        "titulo": "Bug de uma linha que vira framework novo",
+        "contexto": "Um off-by-one no laço de retry. A ideia era criar um wrapper de estratégia, com testes e opções.",
+        "passos": [
+          "Corrige o índice do laço em retry.ts e roda o teste",
+          "Não cria wrapper de estratégia nem arquivo de configuração novo",
+          "Compara o diff: uma linha corrigida contra um módulo inteiro"
+        ],
+        "resultado": "O bug some com um diff de uma linha, e o repo não ganha uma camada para manter."
+      }
+    ]
+  },
+  "principle-subtract-before-you-add": {
+    "exemplos": [
+      {
+        "titulo": "Validação morta antes do campo novo",
+        "contexto": "O cadastro tem três validadores de e-mail, e o time vai somar o campo telefone. O plano era só adicionar.",
+        "passos": [
+          "Roda o grep e apaga o validador de e-mail que ninguém chama",
+          "Remove o campo experimental de nickname que ficou no schema",
+          "Só então soma o telefone, sobre a base mais simples"
+        ],
+        "resultado": "O cadastro cresce com o telefone e perde código que ninguém usava."
+      },
+      {
+        "titulo": "Instrução repetida no prompt do agente",
+        "contexto": "O prompt do agente repete rode os testes em três seções, e um arquivo de referência repete o mesmo texto.",
+        "passos": [
+          "Apaga as repetições e deixa a instrução em um único lugar",
+          "Deleta a referência que só repete o prompt, sem conteúdo novo",
+          "Confere que o prompt ainda diz o que fazer, em uma passagem só"
+        ],
+        "resultado": "O prompt fica menor e sem instrução duplicada, e o agente segue o mesmo passo."
+      }
+    ]
+  },
+  "principle-minimize-reader-load": {
+    "exemplos": [
+      {
+        "titulo": "Wrapper com um único chamador",
+        "contexto": "src/billing.ts chama formatInvoice(), que só repassa para fmt() em utils.ts. Ninguém mais usa formatInvoice.",
+        "passos": [
+          "Acha o único chamador de formatInvoice e as camadas até utils",
+          "Faz o chamador usar fmt() direto e apaga formatInvoice",
+          "Repete a busca até nenhuma função só repassar sobrar"
+        ],
+        "resultado": "Duas camadas viram uma, e a origem do valor está em um arquivo só."
+      },
+      {
+        "titulo": "Cache global que todo mundo precisa invalidar",
+        "contexto": "src/cache.ts guarda um Map no módulo, e cada chamador precisa lembrar de limpar a chave depois de gravar.",
+        "passos": [
+          "Troca o Map do módulo por um cache criado e devolvido por quem usa",
+          "Remove a função de invalidar, porque o estado morre com o dono",
+          "Nomeia a invariante de tamanho uma vez, na borda da leitura"
+        ],
+        "resultado": "Ninguém mais invalida cache, e o leitor acha o estado em um lugar só."
+      }
+    ]
+  },
+  "principle-fix-root-causes": {
+    "exemplos": [
+      {
+        "titulo": "Arquivo vazio tratado como lista vazia",
+        "contexto": "O import de config devolve [] quando o arquivo não existe, e o servidor sobe sem nenhuma configuração.",
+        "passos": [
+          "Reproduz o erro apagando o arquivo de config e subindo o servidor",
+          "Pergunta se o arquivo ausente é estado legítimo, e conclui que não",
+          "Corrige quem devolve a lista vazia e deixa o erro aparecer no import"
+        ],
+        "resultado": "O import falha na origem, em vez do servidor subir quebrado e esconder o motivo."
+      },
+      {
+        "titulo": "Off-by-one corrigido em todos os lugares",
+        "contexto": "O laço de paginação erra na última página. A correção foi um if na função de listagem.",
+        "passos": [
+          "Procura os outros laços com o mesmo formato de paginação",
+          "Corrige o padrão nos dois lugares, não só no que apareceu primeiro",
+          "Propõe um log do tamanho da página, que mostraria o erro de cara"
+        ],
+        "resultado": "Os dois laços param de errar, e o log do tamanho da página mostra a causa se voltar."
+      }
+    ]
+  },
+  "typescript-best-practices": {
+    "exemplos": [
+      {
+        "titulo": "Switch que quebra quando o tipo cresce",
+        "contexto": "O switch de estado do upload tem quatro casos e um default silencioso, que esconde um quinto estado novo.",
+        "passos": [
+          "Modela os estados como união discriminada com o campo kind",
+          "No default, atribui o valor a uma variável never e deixa o compilador reclamar",
+          "Adiciona o caso que faltava e apaga o default que engolia o erro"
+        ],
+        "resultado": "Um estado novo vira erro de compilação, e nenhum caso some em silêncio."
+      },
+      {
+        "titulo": "Casting de JSON que quebra em produção",
+        "contexto": "Em api/orders.ts o payload vem de res.json() e um as Order faz o compilador aceitar qualquer formato.",
+        "passos": [
+          "Troca o as Order por uma função parseOrder que recebe unknown",
+          "Valida no limite com o schema que o repo já usa",
+          "Tipa o retorno do parse, e os chamadores passam a confiar no tipo"
+        ],
+        "resultado": "Payload fora do formato quebra no parse, com a mensagem do schema, e não no meio do fluxo."
+      }
+    ]
+  },
+  "technical-writing": {
+    "exemplos": [
+      {
+        "titulo": "README que é tutorial, referência e explicação",
+        "contexto": "O README tem instalação, referência de flags e a história do projeto, tudo na mesma página e no mesmo tom.",
+        "passos": [
+          "Separa o arquivo por modo: um tutorial, uma referência e uma explicação",
+          "Deixa a referência seca e completa, espelhando a estrutura do CLI",
+          "Liga as partes com frases que dizem para onde o link vai"
+        ],
+        "resultado": "Cada página tem um só modo, e o leitor acha o que precisa sem ler a história antes."
+      },
+      {
+        "titulo": "Descrição de PR com log de 300 linhas",
+        "contexto": "A descrição colou a saída inteira do build, a lista de SHA e uma tabela de métrica do diff.",
+        "passos": [
+          "Escreve a descrição como um briefing: o que muda e por quê",
+          "Troca o log colado por um link para a execução do CI",
+          "Fecha com a evidência que o revisor precisa ver, sem SHA nem métrica"
+        ],
+        "resultado": "O revisor lê o PR em menos de um minuto e abre o log só se precisar."
+      }
+    ]
+  },
+  "unslop": {
+    "exemplos": [
+      {
+        "titulo": "Texto de IA: vocabulário e travessão",
+        "contexto": "O README diz que o cache serve como uma camada crucial para a landscape de dados da plataforma.",
+        "passos": [
+          "Troca o vocabulário de IA pela palavra comum que o dev usa no dia a dia",
+          "Reescreve serve como como é e corta a frase que não acrescenta fato",
+          "Troca o travessão por ponto e mantém a regra numerada do unslop"
+        ],
+        "resultado": "O parágrafo diz o que o cache faz, sem palavra de efeito nem pontuação de roteiro."
+      },
+      {
+        "titulo": "Resposta de robô: elogio e conclusão vazia",
+        "contexto": "A resposta começa com Ótima pergunta, termina em espero que ajude e lista três benefícios em sequência.",
+        "passos": [
+          "Corta a abertura de elogio e a despedida de robô",
+          "Tira a lista de três benefícios e deixa só o que o número mostra",
+          "Fecha com o plano ou o fato específico, não com frase genérica"
+        ],
+        "resultado": "A resposta vai direto ao ponto, e a última linha diz o que acontece agora."
+      }
+    ]
+  }
+}

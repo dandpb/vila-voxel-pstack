@@ -1,0 +1,362 @@
+{
+  "poteto-mode": {
+    "exemplos": [
+      {
+        "titulo": "Deploy quebrou o login: o playbook Bug fix assume",
+        "contexto": "O login falha depois do deploy das 14h. Você pede a correção e o poteto-mode escolhe o playbook Bug fix.",
+        "passos": [
+          "Copia os passos do playbook Bug fix para a lista e reproduz o bug",
+          "Investiga com evidência de runtime, não com hipótese, e só então mexe no código",
+          "Verifica na mesma superfície e cola a saída do repro, sem enfeite"
+        ],
+        "resultado": "O bug fica corrigido com repro verificável. A parte de subagente poteto-agent não roda fora do Cursor."
+      },
+      {
+        "titulo": "Resumo de três telas no estilo poteto",
+        "contexto": "Você pede um resumo de três telas. A resposta vem com frase longa, travessão e texto de manual.",
+        "passos": [
+          "Reescreve em frases curtas e declarativas, sem travessão e sem dois-pontos",
+          "Nomeia o princípio que moldou cada escolha e só cita os que leu nesta sessão",
+          "Abre com o que muda para você e rotula cada afirmação como medida ou palpite"
+        ],
+        "resultado": "O resumo fica curto, cada frase com evidência ou rótulo, e nenhuma checagem sobra para você."
+      }
+    ]
+  },
+  "poteto-help": {
+    "exemplos": [
+      {
+        "titulo": "Qual skill do pstack revisa um PR?",
+        "contexto": "Você pergunta qual skill usar para revisar um PR e quer um comando, não um texto.",
+        "passos": [
+          "Lê a tabela do poteto-help e responde: /blast-radius para o que sai do diff",
+          "Dá um prompt de exemplo em bloco de código, de references/recipes.md",
+          "Liga o arquivo de origem no repositório público, já que o local não abre"
+        ],
+        "resultado": "Você sai com um prompt pronto e o link da fonte. A ajuda entrega o comando e não inicia o trabalho."
+      },
+      {
+        "titulo": "Como provamos que a mudança no app funciona",
+        "contexto": "Você pergunta como provar a mudança no app e o projeto não tem nenhuma skill de verificação.",
+        "passos": [
+          "Detecta que não existe verify-* no projeto e aponta /create-verification-skill",
+          "Confere se falta verificação formal e sugere /create-formal-verification-skill",
+          "Oferece /setup-pstack junto, porque sem regra de modelos todo papel usa o padrão"
+        ],
+        "resultado": "Você sabe qual skill criar primeiro. O /setup-pstack grava em ~/.cursor/rules/, que o MCode não lê."
+      }
+    ]
+  },
+  "setup-pstack": {
+    "exemplos": [
+      {
+        "titulo": "Escolher o orçamento de raciocínio de cada papel",
+        "contexto": "Você quer saber quanto o pstack gasta por papel: código, painel de revisão e trabalho mecânico.",
+        "passos": [
+          "Escolhe entre large, medium e small, cada um com um degrau de raciocínio",
+          "Aplica o degrau em cada papel da tabela, sem passar ninguém acima de xhigh",
+          "Mostra os papéis com o modelo e marca o que ainda precisa de escolha sua"
+        ],
+        "resultado": "Você sai com a tabela de papéis. No MCode, a regra em ~/.cursor/rules/ não é lida: fica plano."
+      },
+      {
+        "titulo": "Corrigir uma regra antiga com slugs obsoletos",
+        "contexto": "Sua pstack-models.mdc veio de uma versão antiga: traz '# budget: unlimited' e painel com gemini-4-neon-high.",
+        "passos": [
+          "Troca '# budget: unlimited' por large, porque nenhum papel corre acima de xhigh",
+          "Muda gemini-4-neon-high para gemini-4-neon-xhigh nos papéis de painel",
+          "Remove linhas de papéis aposentados e diz ao usuário quais valores trocou"
+        ],
+        "resultado": "A regra volta ao formato atual e você sabe exatamente o que mudou dentro do seu arquivo."
+      }
+    ]
+  },
+  "automate-me": {
+    "exemplos": [
+      {
+        "titulo": "Seu jeito de virar uma skill de modo",
+        "contexto": "Você quer um daniel-mode: como pede, como verifica e o que considera pronto.",
+        "passos": [
+          "Mina os transcripts do workspace em fatias e cruza os achados entre elas",
+          "Só promove o que apareceu em duas fatias e pergunta o resto por múltipla escolha",
+          "Agrupa em seções curtas e mantém seção só onde existe regra sua de verdade"
+        ],
+        "resultado": "O rascunho do seu modo nasce do seu histórico, não de palpite. No MCode, .cursor/skills/ não registra a skill."
+      },
+      {
+        "titulo": "Preferência dita uma vez só não vira regra",
+        "contexto": "Numa transcrição você pede tabelas uma única vez. O automate-me precisa decidir se isso é preferência.",
+        "passos": [
+          "Descarta a preferência porque apareceu uma vez só e pode ser ruído de contexto",
+          "Não copia conteúdo de outra skill: referencia o caminho do arquivo",
+          "Mostra o rascunho e itera até soar como você, sem virar manual"
+        ],
+        "resultado": "A skill final guarda só o que se repete no seu jeito de trabalhar, e você aprova antes de publicar."
+      }
+    ]
+  },
+  "reflect": {
+    "exemplos": [
+      {
+        "titulo": "Sessão longa vira edição em skill existente",
+        "contexto": "Na sessão você corrigiu o agente três vezes: ele rodou teste unitário em vez do app real.",
+        "passos": [
+          "Varre a transcrição e separa correção sua, comando descoberto e checagem pulada",
+          "Mantém só o que vale em seis meses e muda o comportamento de um agente futuro",
+          "Mostra Aceito, Rejeitado e Backlog com o destino, e espera sua aprovação"
+        ],
+        "resultado": "Você aprova edições de skill em vez de repassar a mesma instrução. Nada é editado antes da sua resposta."
+      },
+      {
+        "titulo": "O que vira checagem de máquina e não texto",
+        "contexto": "O mesmo erro de formatação aparece toda semana, sempre em arquivo .md do diretório docs/.",
+        "passos": [
+          "Descarta detalhe que deriva, como SHA e número de versão, do que entra na skill",
+          "Manda para o backlog o que um lint ou um script consegue garantir sozinho",
+          "Nunca edita skill em plugins/cache/ e nunca abre PR por conta própria"
+        ],
+        "resultado": "A skill guarda o aprendizado durável e o resto vira checagem automática, sem texto que ninguém cumpre."
+      }
+    ]
+  },
+  "correct": {
+    "exemplos": [
+      {
+        "titulo": "Agentes copiam o helper antigo e o import quebra",
+        "contexto": "Dois agentes já importaram o helper legacy que você apagou no módulo de cobrança.",
+        "passos": [
+          "Lê commits, reverts e comentários de review para achar a classe do erro",
+          "Apaga o caminho antigo e esconde o interno, para o import errado falhar",
+          "Prova que a checagem nova falha reproduzindo um erro real do passado"
+        ],
+        "resultado": "O próximo agente não tem mais o caminho errado disponível, e a regra do repo não depende de memória."
+      },
+      {
+        "titulo": "Regra que ninguém cumpre vira lint com nome do conserto",
+        "contexto": "A regra do AGENTS.md diz para nunca editar a lista de features na mão, e ela é ignorada todo sprint.",
+        "passos": [
+          "Conta a regra como existente sem nada que a garanta: é repetição, não estilo",
+          "Cria um lint cuja mensagem aponte o arquivo e a função a usar",
+          "Anota na tabela de regras cada uma ao lado do que a faz ser cumprida"
+        ],
+        "resultado": "A regra deixa de depender de o agente lembrar e passa a falhar sozinha, com o conserto no texto do erro."
+      }
+    ]
+  },
+  "sharpen": {
+    "exemplos": [
+      {
+        "titulo": "Upload de vídeo vira decisão medida, não escopo maior",
+        "contexto": "Seu pedido é criar um endpoint de upload de vídeo. O sharpen não aumenta o escopo, aprofunda.",
+        "passos": [
+          "Diz o que um profissional da área faria aqui e que você não está pedindo",
+          "Aponta o material mais cru: os logs do caminho de upload e o contrato da API",
+          "Reescreve o prompt pedindo protótipo e recomendação pelo que foi observado"
+        ],
+        "resultado": "O prompt reescrito faz o agente decidir com experimento, e deixa com você a escolha de produto."
+      },
+      {
+        "titulo": "Refatorar checkout vira mapear os estados antes",
+        "contexto": "Seu pedido é refatorar o componente de checkout. O sharpen troca tamanho por profundidade.",
+        "passos": [
+          "Nomeia o material mais cru: os eventos de analytics e os tickets de suporte",
+          "Nomeia o método: mapear a máquina de estados e provar cada transição",
+          "Diz o que mostra o resultado certo sem você: quem não escreveu o código"
+        ],
+        "resultado": "O prompt passa a exigir evidência externa, e o agente entrega o mapa de estados, não só o código novo."
+      }
+    ]
+  },
+  "create-verification-skill": {
+    "exemplos": [
+      {
+        "titulo": "Gerar a skill que dirige o app como o usuário",
+        "contexto": "Seu repo é uma CLI de deploy e ninguém tem um jeito roteirizado de provar que ela funciona.",
+        "passos": [
+          "Entrevista o repo: superfície, comando de start, como dirigir, o que capturar",
+          "Escreve Launch, Doctor, Drive, Evidence, Cleanup e Helpers do repo real",
+          "Semeia o mapa de features com um arquivo por feature e os quatro H2 do modelo"
+        ],
+        "resultado": "Resta um roteiro de prova para agente novo no app. No MCode, .cursor/skills/ não registra a skill."
+      },
+      {
+        "titulo": "Provar a skill gerada rodando ela uma vez",
+        "contexto": "A skill verify-deploy foi gerada. Ela nunca rodou, então ainda é rascunho, não entrega.",
+        "passos": [
+          "Roda o fluxo inteiro: subir a app, o doctor e dirigir uma feature do mapa",
+          "Captura a evidência no lugar nomeado e roda o cleanup depois do uso",
+          "Confere que a evidência continua lá depois do cleanup e conserta o que falhou"
+        ],
+        "resultado": "Você recebe uma skill testada de ponta a ponta, com a prova de que a evidência sobrevive à limpeza."
+      }
+    ]
+  },
+  "maintain-verification-skill": {
+    "exemplos": [
+      {
+        "titulo": "Mapa de features desatualizado depois do redesign",
+        "contexto": "O mapa ainda diz que há um botão Copiar na tela de cobrança, mas o código tirou ele.",
+        "passos": [
+          "Um leitor por feature explica o funcionamento atual a partir do código",
+          "Separa em três categorias: drift de doc, buraco no harness e defeito de produto",
+          "Corrige o arquivo do mapa, mas registra o defeito sem mexer no código do produto"
+        ],
+        "resultado": "O mapa volta a descrever o app e o defeito fica reportado, sem bug escondido dentro da documentação."
+      },
+      {
+        "titulo": "A passagem ao vivo não pode comer a prova",
+        "contexto": "A skill verify-dashboard tem cinco features. A auditoria precisa exercitar todas ao vivo.",
+        "passos": [
+          "Roda o doctor antes do primeiro drive e depois de qualquer drive que falhou",
+          "Exercita cada feature ao menos uma vez e confere a evidência no lugar nomeado",
+          "Limpa o que a passagem criou, deixando a evidência viva e sem processo sobrando"
+        ],
+        "resultado": "A auditoria fecha como clean, changed ou blocked, com a cobertura honesta de cada feature."
+      }
+    ]
+  },
+  "create-formal-verification-skill": {
+    "exemplos": [
+      {
+        "titulo": "Duas workers pegam o mesmo job",
+        "contexto": "Um worker de retry pode reprocessar o mesmo job ao mesmo tempo e a fila cobra duas vezes.",
+        "passos": [
+          "Escolhe o model checker, porque a pergunta é ordem de eventos, não valor",
+          "Escreve a propriedade: nunca dois workers seguram o mesmo lease ao mesmo tempo",
+          "Prova a verificação falhando numa alteração descartável que quebra a regra"
+        ],
+        "resultado": "A propriedade fica checada de verdade. O TLC exige Java e mise na primeira execução, com rede."
+      },
+      {
+        "titulo": "Parser sem checagem de índice: a ferramenta decide",
+        "contexto": "Um parser de configuração lê um índice de array depois de validar só o tamanho da entrada.",
+        "passos": [
+          "Escolhe o verificador que roda no próprio código, não um modelo da função",
+          "Sem verificador na linguagem, diz isso e testa o código com entradas geradas",
+          "Registra os arquivos cobertos e o commit em que a verificação foi confirmada"
+        ],
+        "resultado": "Você sabe o que está provado, com que limites, e qual commit a próxima pessoa precisa revalidar."
+      }
+    ]
+  },
+  "maintain-formal-verification-skill": {
+    "exemplos": [
+      {
+        "titulo": "Função coberta foi renomeada e dividida",
+        "contexto": "Depois do commit registrado no modelo, a função de lease virou duas e mudou de arquivo.",
+        "passos": [
+          "Roda a verificação como ela está e lê todo commit que tocou o código coberto",
+          "Atualiza o modelo a partir do código novo, sem moldá-lo pelo resultado",
+          "Quebra o código novo de propósito para provar que a checagem ainda falha"
+        ],
+        "resultado": "A verificação volta a descrever o código e ainda tem capacidade de falhar, então o pass vale."
+      },
+      {
+        "titulo": "Falhou: é bug do código ou drift da verificação",
+        "contexto": "Depois da atualização, o modelo falha numa propriedade que antes passava.",
+        "passos": [
+          "Roda o contraexemplo passo a passo contra o código real",
+          "Se algum passo não pode acontecer, corrige a verificação e diz o que errou",
+          "Se todos os passos podem acontecer, reporta como bug e nomeia o commit culpado"
+        ],
+        "resultado": "Você recebe um veredito claro: a falha antiga era drift, ou o código quebrou a promessa."
+      }
+    ]
+  },
+  "statechart": {
+    "exemplos": [
+      {
+        "titulo": "Modelo TLA+ do pagamento com regra de uma cobrança",
+        "contexto": "Você tem um spec TLA+ do fluxo de pagamento e quer ver onde a cobrança pode duplicar.",
+        "passos": [
+          "Roda o script statechart no spec, com --out apontando para pasta nova e vazia",
+          "Escreve um módulo de view com state() e step() nas suas palavras de operador",
+          "Lê o report.md e pega o caminho mais curto que quebra a regra"
+        ],
+        "resultado": "O chart.mmd sai em Mermaid com o caminho do bug. Precisa de Node 22, Java e mise para o TLC."
+      },
+      {
+        "titulo": "Prova em Lean 4 vira grafo de lemas e árvore de passos",
+        "contexto": "Você tem um arquivo .lean com um theorem e quer entender onde a prova não fecha.",
+        "passos": [
+          "Roda o script no .lean apontando o theorem e salvando em um --out novo",
+          "Lê lemmas.mmd como dependência entre lemas e proof.mmd como a árvore de passos",
+          "Confere o veredito no report.md: exit 1 é achado, exit 0 é prova fechada"
+        ],
+        "resultado": "Você vê os lemas que sustentam a prova, os gaps em aberto e a lista de axiomas usada."
+      }
+    ]
+  },
+  "benchmark-checklist": {
+    "exemplos": [
+      {
+        "titulo": "PR afirma export 30% mais rápido: qual é o limite",
+        "contexto": "O PR diz que a exportação ficou 30% mais rápida no p50 com 60 mil linhas.",
+        "passos": [
+          "Escreve a frase que você vai reportar e lê o script de medição antes de rodar",
+          "Nomeia o limite real com um perfil em execução separada, fora do número do PR",
+          "Faz a conta: um passo de 10% do run deixa o run no máximo uns 11% mais rápido"
+        ],
+        "resultado": "O número só sai com limite, faixa e evidência. No Windows nativo, uptime e strace não existem."
+      },
+      {
+        "titulo": "Rodar cinco vezes alternando e checar o trabalho",
+        "contexto": "O benchmark rodou uma vez só e melhorou 8%. O time quer publicar assim.",
+        "passos": [
+          "Roda cada lado pelo menos 5 vezes alternando e reporta mediana e faixa",
+          "Confirma que o trabalho rodou dentro da região medida, contando erros e falhas",
+          "Marca inconclusivo se um lado rodou sem ajuste ou se faltou checar os erros"
+        ],
+        "resultado": "A publicação leva runs, faixa e limite. Se a diferença é menor que a variação, não há ganho."
+      }
+    ]
+  },
+  "tdd": {
+    "exemplos": [
+      {
+        "titulo": "Total do carrinho perde um centavo",
+        "contexto": "Com quantidade 3, o total em centavos fica errado porque a divisão inteira corta o resto.",
+        "passos": [
+          "Escreve o teste de parsePrice com quantidade 3 e o total esperado",
+          "Roda o teste antes da correção e confirma que ele falha pelo motivo certo",
+          "Corrige o cálculo e roda o teste de regressão de novo, agora passando"
+        ],
+        "resultado": "O bug fica preso pelo teste e não volta na próxima mudança no cálculo do preço."
+      },
+      {
+        "titulo": "Bug que só aparece no navegador: sem teste novo",
+        "contexto": "O carrinho esvazia sozinho no Safari. Montar um teste exigiria infra de browser pesada.",
+        "passos": [
+          "Reconhece que o caminho de teste é caro e não inventa teste para o ritual",
+          "Usa o repro executável mais próximo: um script Playwright que repete o fluxo",
+          "Reporta o check que falhou antes e passou depois, em vez de só dizer que testou"
+        ],
+        "resultado": "Você recebe a evidência do comportamento, sem um teste frágil que seria apagado depois."
+      }
+    ]
+  },
+  "blast-radius": {
+    "exemplos": [
+      {
+        "titulo": "Cache evictado agora pode apagar entrada viva",
+        "contexto": "O diff mexe em evictExpired no cache e você não sabe o que isso quebra fora do arquivo.",
+        "passos": [
+          "Acha o fato de segurança: essa chamada só remove entradas que já estão mortas",
+          "Lê o código da biblioteca na versão fixada, não só o nome do símbolo",
+          "Escreve um script que chama a função real e falha alto se o fato for falso"
+        ],
+        "resultado": "O relatório sai com o fato provado por execução, os riscos confirmados e o que foi descartado."
+      },
+      {
+        "titulo": "Renomear campo JSON quebra consumidor em outro serviço",
+        "contexto": "Você renomeou user_id para userId na resposta da API e o diff não mostra o consumidor.",
+        "passos": [
+          "Olha onde o grep para: coluna do banco, formato de rede e outro serviço",
+          "Dá chance real a cada risco, com file:line, probabilidade e custo",
+          "Entrega o teste mais barato que pega o bug, junto com o script que você rodou"
+        ],
+        "resultado": "Você sabe o que quebra fora do diff e tem um repro pronto antes de mergear."
+      }
+    ]
+  }
+}

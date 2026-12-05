@@ -1,0 +1,362 @@
+{
+  "why": {
+    "exemplos": [
+      {
+        "titulo": "Por que esse retry existe",
+        "contexto": "O checkout tem 3 tentativas de cartão e ninguém sabe se é bug ou decisão de negócio.",
+        "passos": [
+          "Lê o commit que introduziu o retry e a discussão do PR ligado a ele",
+          "Cita o que o autor escreveu na época e separa o que é inferência sua",
+          "Diz o que o registro não responde, em vez de completar com suposição"
+        ],
+        "resultado": "O dev descobre que o retry protege o cliente de cartão recusado, e não de bug."
+      },
+      {
+        "titulo": "Por que o cache dura 60 segundos",
+        "contexto": "O TTL de 60s no cache de produtos parece arbitrário e o time quer mexer nesse número.",
+        "passos": [
+          "Rastreia o commit que criou o TTL e os PRs que depois mexeram no valor",
+          "Lê a justificativa registrada: de onde vem o dado e o custo de atualizar",
+          "Aponta onde o registro é fino e marca a parte que é inferência da análise"
+        ],
+        "resultado": "Ninguém aumenta o TTL no escuro: o número tem um motivo que está no histórico."
+      }
+    ]
+  },
+  "architect": {
+    "exemplos": [
+      {
+        "titulo": "Dois formatos para o módulo de retry",
+        "contexto": "O time quer retry de pagamento, mas checkout.ts já tem três condicionais para isso.",
+        "passos": [
+          "Mapeia os sistemas tocados: checkout.ts, gateway de cartão e fila de retry",
+          "Desenha duas formas: uma função retry(fn) e um wrapper por operação",
+          "Escolhe a forma em que cada estado tem um dono só, antes de escrever código"
+        ],
+        "resultado": "A equipe implementa um único jeito de repetir, sem if_else espalhado pelo checkout."
+      },
+      {
+        "titulo": "Refatorar em vez de remendar",
+        "contexto": "Toda integração nova ganha um if no handler de webhook e o arquivo só cresce.",
+        "passos": [
+          "Rastreia os três pontos que já recebem a condição nova",
+          "Desenha duas formas do módulo: dispatcher por tipo ou tabela de handlers",
+          "Redesenha o módulo em vez de empilhar mais uma condição no if"
+        ],
+        "resultado": "O handler volta a ter um caminho por evento, e a próxima integração não vira outro if."
+      }
+    ]
+  },
+  "arena": {
+    "exemplos": [
+      {
+        "titulo": "Três finishes para o mesmo cadastro",
+        "contexto": "O wizard de cadastro travou: duas tentativas já escolheram formatos diferentes.",
+        "passos": [
+          "Escreve o rubric com 3 a 6 critérios que julgam o que é um bom finish",
+          "Roda 3 tentativas em paralelo, cada uma com sua própria pasta de saída",
+          "Julga cada tentativa pelos critérios e leva da perdedora só as partes melhores"
+        ],
+        "resultado": "A base vencedora fica com o melhor de cada tentativa, e a nota de síntese diz por quê."
+      },
+      {
+        "titulo": "Arena sem worktree do Cursor",
+        "contexto": "No MCode não dá para escolher modelo por papel nem usar worktree: todos rodam no mesmo modelo.",
+        "passos": [
+          "Escreve o mesmo prompt para os candidatos, com a rubrica só com o time avaliador",
+          "Separa a saída de cada candidato em pastas distintas, no lugar do git worktree",
+          "Registra a base escolhida, o graft de cada perdedora e o que foi rejeitado"
+        ],
+        "resultado": "A comparação continua valendo, mesmo sem as ferramentas de worktree e de modelo do Cursor."
+      }
+    ]
+  },
+  "swarm": {
+    "exemplos": [
+      {
+        "titulo": "Auditar 12 endpoints em paralelo",
+        "contexto": "O time quer caçar auth ausente em 12 endpoints; no MCode não existe environment cloud.",
+        "passos": [
+          "Define o done: cada endpoint revisado com PASS, ISSUES ou BLOCKED",
+          "Divide em fatias: 4 workers por grupo de endpoints, cada um com seu brief",
+          "Consolida tudo num relatório único, sem colar o dump bruto de cada worker"
+        ],
+        "resultado": "A revisão sai como uma tabela só, com cada achado atrelado ao endpoint que o produziu."
+      },
+      {
+        "titulo": "Corrida entre duas libs de PDF",
+        "contexto": "Duas libs de PDF parecem iguais; a skill roda uma corrida e declara a regra antes.",
+        "passos": [
+          "Declara a regra da corrida antes: first pass, rank all ou best-of",
+          "Manda cada braço medir do mesmo jeito: mesma amostra, mesma ordem de teste",
+          "Aplica a regra já declarada e reporta o vencedor junto com os gaps"
+        ],
+        "resultado": "A escolha entre as libs sai de uma regra escrita antes, não de gosto depois do teste."
+      }
+    ]
+  },
+  "figure-it-out": {
+    "exemplos": [
+      {
+        "titulo": "Playbook para migrar 40 endpoints",
+        "contexto": "Uma migração de 40 endpoints não cabe em nenhuma skill; ela precisa de fases e trilha.",
+        "passos": [
+          "Escreve o done como predicado: os 40 endpoints respondem no formato novo",
+          "Quebra em unidades landáveis e monta o harness antes de mexer no código",
+          "Roda cada unidade como hipótese: muda o mínimo, mede e reverte se não avançou"
+        ],
+        "resultado": "A migração avança com trilha de decisão e sem lote de verificações só no final."
+      },
+      {
+        "titulo": "Escolher o rigor certo para a mudança",
+        "contexto": "Um ajuste de tela não pode virar um processo de quatro horas com checkpoint humano.",
+        "passos": [
+          "Separa portas de mão única, como schema do banco, de passos reversíveis de tela",
+          "Dá rigor alto à porta de mão única: mais gates e mais artefatos de evidência",
+          "Registra no trail o nível de rigor escolhido, o porquê e o que ficou aberto"
+        ],
+        "resultado": "O processo pesa na decisão irreversível e não infla o resto do trabalho."
+      }
+    ]
+  },
+  "interrogate": {
+    "exemplos": [
+      {
+        "titulo": "Stress test no cache de token",
+        "contexto": "Um PR adiciona cache de token e o time quer saber onde ele quebra antes de mergear.",
+        "passos": [
+          "Reescreve a intenção do PR em uma frase e fixa o escopo no diff do branch",
+          "Cada adversário roda um repro: teste falhando, script ou saída de comando",
+          "Roda cada comando de novo; achado sem falha comprovada é descartado"
+        ],
+        "resultado": "Só entram no relatório os defeitos que o próprio comando reproduz, com a saída anexada."
+      },
+      {
+        "titulo": "Sem achado também é resultado",
+        "contexto": "A validação de e-mail parece frágil, e o relatório precisa dizer que nada quebrou.",
+        "passos": [
+          "Fixa a intenção: e-mail inválido tem que cair no mesmo caminho de antes",
+          "Manda os adversários atacarem validação, normalização e mensagem de erro",
+          "Relata nenhum achado verificado em vez de inventar risco para parecer útil"
+        ],
+        "resultado": "O revisor sabe que a mudança foi atacada de verdade, sem ruído de achado não comprovado."
+      }
+    ]
+  },
+  "how": {
+    "exemplos": [
+      {
+        "titulo": "Como funciona o login por magic link",
+        "contexto": "Um dev novo entra no projeto e precisa do caminho do clique até a sessão criada.",
+        "passos": [
+          "Manda o explorador mapear os pontos: rota, serviço, banco e cookie de sessão",
+          "Lê a explicação como um sênior: arquitetura, ordem de execução e estado gerado",
+          "Ajusta só o contexto da conversa, sem reescrever a explicação do explorador"
+        ],
+        "resultado": "O dev sai com um modelo mental do subsistema e sabe onde mexer sem caçar arquivo."
+      },
+      {
+        "titulo": "Onde esse código deve morar",
+        "contexto": "A dúvida não é o que o código faz, mas qual pacote deveria ser dono dele.",
+        "passos": [
+          "Formula a pergunta: qual módulo já tem a responsabilidade em questão",
+          "Explora os vizinhos e compara as responsabilidades que cada um assume",
+          "Responde com o dono certo e o motivo, não só com o nome de um diretório"
+        ],
+        "resultado": "A mudança vai para o pacote que já tem a responsabilidade, sem criar um terceiro lugar."
+      }
+    ]
+  },
+  "teach": {
+    "exemplos": [
+      {
+        "titulo": "Explicar o retry de pagamento",
+        "contexto": "Alguém novo no time precisa entender o fluxo de pagamento antes de mexer nele.",
+        "passos": [
+          "Roda how e why em paralelo e combina as duas leituras numa explicação só",
+          "Começa pela definição simples do retry e pelo problema que ele resolve",
+          "Desenha o fluxo em etapas: entra requisição, falha, repete, devolve"
+        ],
+        "resultado": "A pessoa entende o mecanismo em prosa e no diagrama, sem jargão de gateway."
+      },
+      {
+        "titulo": "Ensinar uma mudança grande",
+        "contexto": "Um PR de 800 linhas será revisado por alguém que não escreveu o código.",
+        "passos": [
+          "Decide as poucas coisas que essa pessoa precisa sair entendendo",
+          "Entrega a menor resposta completa primeiro e para, deixando o resto sob demanda",
+          "Oferece descer um nível e deixa a pessoa escolher, sem virar palestra"
+        ],
+        "resultado": "A revisão começa com modelo mental correto, em vez de leitura linha a linha."
+      }
+    ]
+  },
+  "bro": {
+    "exemplos": [
+      {
+        "titulo": "Traduzir um resumo de PR",
+        "contexto": "A última mensagem foi: refactored the retry middleware to be idempotent on partial writes.",
+        "passos": [
+          "Pega só a última mensagem, sem puxar histórico anterior",
+          "Troca os termos técnicos por palavras do dia a dia",
+          "Mantém o mesmo sentido, sem acrescentar informação nova"
+        ],
+        "resultado": "A pessoa entende o que mudou sem precisar saber o que é middleware idempotente."
+      },
+      {
+        "titulo": "Explicar um aviso de build",
+        "contexto": "A última mensagem traz um erro de tipo: valor X não é atribuível ao parâmetro Y.",
+        "passos": [
+          "Repete a última mensagem em uma frase, sem símbolos de tipo",
+          "Diz o problema em termos de quem vai agir: o valor não cabe no campo",
+          "Não conserta o código aqui; a mensagem só fica mais fácil de ler"
+        ],
+        "resultado": "O aviso de build chega em português claro, sem perder o que precisa ser corrigido."
+      }
+    ]
+  },
+  "in-your-own-words": {
+    "exemplos": [
+      {
+        "titulo": "Confirmar o objetivo antes de codar",
+        "contexto": "O pedido foi arruma o bug do login, mas existem dois bugs de login abertos na issue.",
+        "passos": [
+          "Reescreve o objetivo com as palavras do pedido e o contexto da conversa",
+          "Aponta o problema real: qual usuário é afetado e qual linha quebra",
+          "Pede confirmação só se sobrar ambiguidade de verdade"
+        ],
+        "resultado": "O agente atende o bug certo, e a ambiguidade aparece antes de gastar trabalho."
+      },
+      {
+        "titulo": "Nomear a meta por trás do pedido",
+        "contexto": "O pedido é coloca um cache no endpoint de preço, mas a dor real é o tempo de resposta.",
+        "passos": [
+          "Separa o pedido literal do objetivo por trás dele",
+          "Formula em uma frase o problema que a pessoa quer ver resolvido",
+          "Confirma essa leitura antes de escolher a solução técnica"
+        ],
+        "resultado": "O cache nasce do motivo certo, e não de ser a resposta mais óbvia."
+      }
+    ]
+  },
+  "reframe": {
+    "exemplos": [
+      {
+        "titulo": "Trocar bot de farm por termo certo",
+        "contexto": "A pessoa descreve o projeto como bot que cuida dos servidores e quer o vocabulário da área.",
+        "passos": [
+          "Lê os arquivos e o código do projeto antes de sugerir qualquer termo",
+          "Lista 8 a 12 termos com o que cada um nomeia e um sistema real que usa assim",
+          "Reescreve a descrição da pessoa usando os termos novos"
+        ],
+        "resultado": "O pedido passa a dizer orquestrador de fleet, e as buscas certas passam a encontrar."
+      },
+      {
+        "titulo": "Dois problemas possíveis, um termo",
+        "contexto": "A descrição bot de farm pode ser scheduler de jobs ou supervisor de containers.",
+        "passos": [
+          "Lista os dois problemas possíveis com o sinal que distingue cada um",
+          "Ensina o termo do mais provável e diz por que ele foi escolhido",
+          "Pega termos emprestados de outra área que resolveu o mesmo formato"
+        ],
+        "resultado": "A pessoa escolhe a categoria certa e o agente para de assumir a coisa errada."
+      }
+    ]
+  },
+  "ketchup": {
+    "exemplos": [
+      {
+        "titulo": "O que mudou desde a última mensagem",
+        "contexto": "O usuário mandou o PR e ficou 40 minutos sem resposta; há um PR aberto e um teste falhando.",
+        "passos": [
+          "Recolhe o que você fez desde a última mensagem do usuário, sem mexer em código",
+          "Escreve o que mudou para o usuário, em palavras simples, sem hash nem caminho",
+          "Lista a decisão que está esperando ele, com a sua recomendação"
+        ],
+        "resultado": "O usuário lê em 30 segundos o que houve e o que precisa decidir agora."
+      },
+      {
+        "titulo": "Três PRs esperando merge",
+        "contexto": "Três PRs da mesma stack estão prontos e o usuário precisa escolher a ordem de merge.",
+        "passos": [
+          "Agrupa os três PRs em uma única decisão: qual entra primeiro",
+          "Dá o link e o nome de cada um, com o que cada um muda para o usuário",
+          "Diz o risco de cada um, mesmo o baixo: só as cores mudam"
+        ],
+        "resultado": "O usuário decide a ordem com os três PRs na mão, sem abrir cada um."
+      }
+    ]
+  },
+  "ketchup-video": {
+    "exemplos": [
+      {
+        "titulo": "Vídeo-resumo do incidente de login",
+        "contexto": "O incidente de login durou duas horas; o resumo em texto é longo e o usuário pediu em vídeo.",
+        "passos": [
+          "Escreve a frase que o usuário deve levar do vídeo e uma linha por slide",
+          "Monta no máximo 10 slides, mudando a mesma imagem de um slide para o outro",
+          "Renderiza o mp4 com a legenda queimada no rodapé de cada slide"
+        ],
+        "resultado": "O resumo chega em vídeo curto, com legenda legível e o mesmo conteúdo do texto."
+      },
+      {
+        "titulo": "Quando o render não está pronto",
+        "contexto": "No MCode o ffmpeg não vem pronto; renderizar mp4 exige ter a ferramenta instalada.",
+        "passos": [
+          "Confere se o renderizador está disponível antes de prometer o vídeo",
+          "Se faltar, diz em uma linha e entrega só as decisões que ficaram pendentes",
+          "Entrega os slides como imagens enquanto o render não existe"
+        ],
+        "resultado": "O usuário não recebe um vídeo quebrado: recebe a decisão pendente e o aviso claro."
+      }
+    ]
+  },
+  "recall": {
+    "exemplos": [
+      {
+        "titulo": "Retomar o trabalho do checkout",
+        "contexto": "O dev volta depois de dois dias e não lembra em que branch parou nem o que ficou pendente.",
+        "passos": [
+          "Fixa a janela: últimos 7 dias, tópico checkout, só este projeto",
+          "Monta a cápsula, as threads com status e os problemas recorrentes",
+          "Fecha com o próximo passo mais útil, em uma frase concreta"
+        ],
+        "resultado": "O dev volta em 1 minuto sabendo a branch, o que está em voo e o próximo passo."
+      },
+      {
+        "titulo": "Bug que voltou duas vezes",
+        "contexto": "A busca lenta por produto já foi corrigida uma vez e voltou; o histórico tem a pista.",
+        "passos": [
+          "Cruza o histórico do chat com o registro compartilhado: PRs, tickets e canal",
+          "Marca a correção que voltou como revertida no status da thread",
+          "Aponta o sintoma que os usuários ainda relatam, citando a fonte de cada achado"
+        ],
+        "resultado": "A próxima tentativa começa onde a anterior falhou, em vez de repetir o mesmo patch."
+      }
+    ]
+  },
+  "show-me-your-work": {
+    "exemplos": [
+      {
+        "titulo": "Trilha de decisão da migração",
+        "contexto": "Uma noite inteira de trabalho automático precisa ser confiável para quem revisar o PR.",
+        "passos": [
+          "Cria o log TSV com o cabeçalho ts, phase, decision, why, evidence e result",
+          "Escreve uma linha por decisão, com evidência como ponteiro: commit ou PR",
+          "Corrige com linha nova quando errar; o log só cresce e nunca apaga histórico"
+        ],
+        "resultado": "O revisor lê a trilha como tabela e confia no resultado sem refazer o trabalho."
+      },
+      {
+        "titulo": "Log manual quando o helper falta",
+        "contexto": "O scripts/log.sh é bash e o revisor de outro modelo não existe no MCode.",
+        "passos": [
+          "Escreve a linha à mão no mesmo formato TSV, sem depender do helper bash",
+          "Põe a evidência como ponteiro que resolve, por exemplo commit 7c21e0a",
+          "Faz a conferência final do log contra o que aconteceu de fato, linha por linha"
+        ],
+        "resultado": "A trilha continua confiável e auditável mesmo sem as ferramentas que a skill cita."
+      }
+    ]
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "principle-prove-it-works": {
+    "exemplos": [
+      {
+        "titulo": "O botão de salvar que ninguém testou",
+        "contexto": "O agente diz que o cadastro salva, mas só rodou o typecheck do projeto.",
+        "passos": [
+          "Abre a página e clica no botão Salvar de verdade",
+          "Lê a linha gravada no banco e compara com o que foi enviado",
+          "Só depois de ver o registro, marca a tarefa como concluída"
+        ],
+        "resultado": "A prova real troca a frase 'pronto' por evidência, e o bug aparece antes do merge."
+      },
+      {
+        "titulo": "O script que prova sozinho",
+        "contexto": "Uma migração de 200 arquivos rodou, mas o agente confia no 'sem erros' do console.",
+        "passos": [
+          "Escreve um script que roda a migração e compara o estado antes e depois",
+          "Roda o script duas vezes e compara a saída das duas execuções",
+          "Deixa a saída num arquivo que a pessoa lê na hora da revisão"
+        ],
+        "resultado": "Um script determinístico repete a prova; 'compilou' e 'sem erros' não provam nada."
+      }
+    ]
+  },
+  "principle-sequence-verifiable-units": {
+    "exemplos": [
+      {
+        "titulo": "Migração em lote, um arquivo por vez",
+        "contexto": "Renomear 12 campos de user para account atravessa o repositório inteiro.",
+        "passos": [
+          "Muda um arquivo, roda o typecheck e só então segue para o próximo",
+          "Repete o ciclo nos 12 arquivos, sem pular nenhum",
+          "Cada arquivo vira um commit que passa sozinho no CI"
+        ],
+        "resultado": "O lote avança em degraus verdes; se algo quebrar, é só o último arquivo."
+      },
+      {
+        "titulo": "Teste que falha antes do conserto",
+        "contexto": "O arredondamento do frete só erra em produção, com valor acima de mil.",
+        "passos": [
+          "Escreve o teste que reproduz o erro e confirma que ele falha",
+          "Depois corrige o cálculo do frete e roda o mesmo teste",
+          "Entrega o teste falhando e a correção em commits separados"
+        ],
+        "resultado": "A ordem da entrega prova o trabalho sozinha, sem depender do autor."
+      }
+    ]
+  },
+  "principle-build-the-lever": {
+    "exemplos": [
+      {
+        "titulo": "Codemod em vez de quarenta edições",
+        "contexto": "formatMoney virou formatBRL e há 40 chamadas espalhadas por cinco arquivos.",
+        "passos": [
+          "Troca a primeira chamada à mão e confirma que o projeto compila",
+          "Escreve o codemod que migra todas as chamadas restantes",
+          "Roda o codemod de novo sobre a primeira unidade: nada muda"
+        ],
+        "resultado": "O codemod entra no diff: o revisor pode rodar e repetir o trabalho."
+      },
+      {
+        "titulo": "Gerador para os cabeçalhos das skills",
+        "contexto": "Cada SKILL.md do plugin precisa do mesmo cabeçalho YAML de nome e descrição.",
+        "passos": [
+          "Escreve o gerador que monta o cabeçalho de cada SKILL.md",
+          "Roda o gerador e compara o resultado com o arquivo feito à mão",
+          "Commita o gerador junto com a primeira leva de arquivos"
+        ],
+        "resultado": "A ferramenta fica no repositório, e repetir o trabalho não repete o esforço."
+      }
+    ]
+  },
+  "principle-encode-lessons-in-structure": {
+    "exemplos": [
+      {
+        "titulo": "A regra que vira lint",
+        "contexto": "Toda semana alguém esquece de validar o corpo da requisição antes de gravar.",
+        "passos": [
+          "Escreve a regra no lint do projeto, com mensagem que nomeia o erro",
+          "Roda o lint num arquivo que viola a regra e vê o erro aparecer",
+          "Apaga do README a instrução que a regra agora garante sozinha"
+        ],
+        "resultado": "A lição sai do texto e vira gate: quem não leu o README também não escapa."
+      },
+      {
+        "titulo": "Correção recorrente vira check",
+        "contexto": "O sempre esquecido é fechar a conexão do banco no fim do script de migração.",
+        "passos": [
+          "Cria o check que falha quando a conexão fica aberta no fim do script",
+          "Liga o check na pipeline, para travar o merge quando ele falhar",
+          "Deixa a instrução escrita só como nota para quem lê o código"
+        ],
+        "resultado": "O erro que se repetia vira uma máquina que falha sozinha, não um aviso."
+      }
+    ]
+  },
+  "principle-guard-the-context-window": {
+    "exemplos": [
+      {
+        "titulo": "O log gigante que apaga o plano",
+        "contexto": "O build despeja 40 MB de log na conversa e o agente perde o plano do trabalho.",
+        "passos": [
+          "Manda o log para um subagente e pede só o resumo dos erros",
+          "Na conversa principal, guarda o resumo e o caminho do log completo",
+          "Limita cada fase a dez arquivos, com orçamento de turnos definido"
+        ],
+        "resultado": "A conversa carrega o resumo; o peso da análise fica fora dela."
+      },
+      {
+        "titulo": "Leitura em leque, sem inchar a janela",
+        "contexto": "Varrer 30 arquivos atrás de usos de uma API não cabe na conversa principal.",
+        "passos": [
+          "Divide a varredura em leques de oito arquivos e distribui entre subagentes",
+          "Pede a cada um um veredito por arquivo, não o conteúdo inteiro",
+          "Consolida no contexto principal só os achados confirmados"
+        ],
+        "resultado": "O contexto recebe vereditos curtos, não o peso bruto da varredura."
+      }
+    ]
+  },
+  "principle-make-operations-idempotent": {
+    "exemplos": [
+      {
+        "titulo": "Job que pode morrer no meio",
+        "contexto": "O worker marca status processando e às vezes morre antes de terminar o lote.",
+        "passos": [
+          "No início, lê o estado atual e compara com o que o job precisa fazer",
+          "Reclama jobs com processando mais velho que o timeout configurado",
+          "Grava o resultado num arquivo temporário e renomeia no final"
+        ],
+        "resultado": "Rodar de novo não duplica trabalho: ele retoma exatamente de onde parou."
+      },
+      {
+        "titulo": "E-mail que não sai duas vezes",
+        "contexto": "O script reenvia a cobrança e a rede cai no meio do envio, sem resposta.",
+        "passos": [
+          "Registra o id da mensagem no arquivo de estado antes de enviar",
+          "Antes de reenviar, checa se aquele id já foi confirmado",
+          "Deixa o registro pendente como vencido quando o envio não foi confirmado"
+        ],
+        "resultado": "A operação converge ao mesmo estado depois de queda e de nova tentativa."
+      }
+    ]
+  },
+  "principle-separate-before-serializing-shared-state": {
+    "exemplos": [
+      {
+        "titulo": "Dois agentes, um state.json",
+        "contexto": "Dois agentes gravam ao mesmo tempo em state.json e um apaga o campo do outro.",
+        "passos": [
+          "Dá a cada agente seu próprio arquivo de estado, em diretório separado",
+          "Faz a leitura juntar os dois, sem ninguém escrever no mesmo arquivo",
+          "Só quando o mesmo destino é invariante real, usa lockfile ou fase sequencial"
+        ],
+        "resultado": "O conflito some antes de virar fila de espera: cada um escreve no seu lugar."
+      },
+      {
+        "titulo": "Branch por agente em vez de lock",
+        "contexto": "Duas frentes mexem no mesmo repositório e disputam a branch main ao mesmo tempo.",
+        "passos": [
+          "Cada agente recebe a sua branch e o seu próprio diretório de trabalho",
+          "Ninguém faz push direto na branch que a outra frente está editando",
+          "A integração acontece na leitura, no fim, com um merge explícito"
+        ],
+        "resultado": "Serializar acesso é último recurso; separar o destino resolve quase tudo."
+      }
+    ]
+  },
+  "principle-migrate-callers-then-delete-legacy-apis": {
+    "exemplos": [
+      {
+        "titulo": "Troca de API sem camada de compatibilidade",
+        "contexto": "getUser(id) vira findUser(id) e a função antiga ainda tem doze chamadores.",
+        "passos": [
+          "Atualiza os doze chamadores para a nova assinatura",
+          "Apaga getUser e a flag USE_LEGACY_USER no mesmo commit",
+          "Reescreve os testes para o contrato novo e apaga os do contrato antigo"
+        ],
+        "resultado": "Sem camada de compatibilidade sobra um caminho só, e nada fica com prazo vencido."
+      },
+      {
+        "titulo": "Teste que protegia o código antigo",
+        "contexto": "Um teste fixa a ordem das chamadas internas de formatMoney, detalhe privado.",
+        "passos": [
+          "Identifica o teste que só protege detalhes internos da implementação antiga",
+          "Substitui por um teste sobre o valor devolvido pela função pública",
+          "Apaga o teste do detalhe interno junto com a API que ele protegia"
+        ],
+        "resultado": "Os testes passam a garantir o contrato, e o refactor não fica preso no lugar."
+      }
+    ]
+  },
+  "principle-outcome-oriented-execution": {
+    "exemplos": [
+      {
+        "titulo": "Reescrita de auth sem caminho duplo",
+        "contexto": "Trocar sessão em cookie por token parece mais seguro com os dois sistemas vivos.",
+        "passos": [
+          "Declara a fase: a sessão antiga sai inteira, o token entra no mesmo lote",
+          "Aceita a quebra intermediária, planejada e reversível, dentro da fase",
+          "No fim da fase, roda typecheck e os testes de runtime do destino"
+        ],
+        "resultado": "O sistema chega inteiro ao estado final, sem compatibilidade que vira dívida."
+      },
+      {
+        "titulo": "Migração com fases declaradas",
+        "contexto": "Migrar as colunas de orders para orders_v2 pode ser feita aos poucos, sem fim.",
+        "passos": [
+          "Fixa a fase: cada commit leva a tabela inteira ao schema novo",
+          "Mantém o check de leitura apenas nas áreas que estão sendo tocadas",
+          "Fecha a fase com verificação estática e de runtime do schema novo"
+        ],
+        "resultado": "Nada fica pela metade: cada fase entrega um estado verificável."
+      }
+    ]
+  },
+  "principle-boundary-discipline": {
+    "exemplos": [
+      {
+        "titulo": "Valida na borda, confia no miolo",
+        "contexto": "A função totalPedido checa if (!pedido) return 0 em três lugares do meio.",
+        "passos": [
+          "Valida e converte o JSON do webhook uma vez, na entrada do sistema",
+          "Tira as checagens internas: o tipo do pedido já garante a forma",
+          "Deixa o cálculo do total em função pura, sem depender do framework"
+        ],
+        "resultado": "As guardas ficam na entrada e o miolo volta a ser lógica legível."
+      },
+      {
+        "titulo": "Tipo do framework fora da API pública",
+        "contexto": "A função pública criarPedido devolve o objeto Request do Express inteiro.",
+        "passos": [
+          "Mapeia o request para um tipo do domínio dentro do handler",
+          "Faz a função pública devolver só o tipo do domínio",
+          "Testa a lógica do pedido chamando a função pura, sem HTTP"
+        ],
+        "resultado": "A borda conhece o framework; o resto do código só conhece o domínio."
+      }
+    ]
+  },
+  "principle-explain-the-number": {
+    "exemplos": [
+      {
+        "titulo": "Speedup que ninguém explica",
+        "contexto": "O agente mede que a nova consulta de busca ficou quatro vezes mais rápida.",
+        "passos": [
+          "Escreve antes a decisão: qual resultado mudaria o rumo e qual é o ruído",
+          "Roda o suficiente para medir a dispersão e ver a diferença sumir",
+          "Mostra o contador que limita o resultado, não a leitura do código"
+        ],
+        "resultado": "O número vem com execuções, dispersão e limitador, ou não vira conclusão."
+      },
+      {
+        "titulo": "O número que media outra coisa",
+        "contexto": "A latência caiu, mas parte das requisições nem chegou ao caminho novo.",
+        "passos": [
+          "Lista o mais que o número pode medir: erro, cache, caminho não usado",
+          "Descarta cada hipótese com evidência da própria execução",
+          "Ao reportar, anexa contagem de execuções, dispersão e limitador"
+        ],
+        "resultado": "Sem isso o relatório mede a coisa errada e aponta o culpado errado."
+      }
+    ]
+  },
+  "principle-test-behavior-not-implementation": {
+    "exemplos": [
+      {
+        "titulo": "Teste que sobrevive ao refactor",
+        "contexto": "O teste chama o helper privado formatarValor e quebra quando o interno muda.",
+        "passos": [
+          "Move o teste para a função pública e passa uma entrada concreta",
+          "Deriva o valor esperado do requisito, não do código sob teste",
+          "Troca a implementação por dentro e confirma que o teste segue verde"
+        ],
+        "resultado": "O teste deixa de grudar no detalhe e passa a prender só o comportamento."
+      },
+      {
+        "titulo": "Asserção frouxa que não prova nada",
+        "contexto": "O teste afirma expect(resultado).toBeTruthy() sobre um valor de verdade qualquer.",
+        "passos": [
+          "Fecha a asserção com o valor exato que o requisito determina",
+          "Quebra o comportamento de propósito e confirma que o teste falha",
+          "Afirma o tipo de erro que o chamador trata, não o texto da mensagem"
+        ],
+        "resultado": "A asserção volta a ter dentes: o defeito quebrado derruba o teste."
+      }
+    ]
+  },
+  "no-prose": {
+    "exemplos": [
+      {
+        "titulo": "Regra solta que vira lint",
+        "contexto": "O AGENTS.md do projeto repete dez vezes que ninguém deve gravar direto no banco.",
+        "passos": [
+          "Classifica cada afirmação: código, regra mecânica ou julgamento humano",
+          "Converte a regra mecânica em lint e confirma que ele falha de verdade",
+          "Apaga do AGENTS.md a prosa que o lint agora garante sozinho"
+        ],
+        "resultado": "No MCode vale para AGENTS.md e CLAUDE.md; .cursor/rules não existe aqui."
+      },
+      {
+        "titulo": "O texto que sobrevive à ablação",
+        "contexto": "Depois de codificar o que dava, sobraram três frases de política no AGENTS.md.",
+        "passos": [
+          "Escolhe uma tarefa real do repo e uma régua objetiva de avaliação",
+          "Compara o texto completo contra a versão mínima, com replicatas novas",
+          "A ablação cega final exige um judge de outro modelo, que o MCode não tem"
+        ],
+        "resultado": "Aqui dá para reduzir e codificar; a prova cega completa fica fora do alcance."
+      }
+    ]
+  },
+  "no-comments": {
+    "exemplos": [
+      {
+        "titulo": "Comentário que mente sobre o código",
+        "contexto": "O comentário aumenta o buffer está ao lado de um código que nunca mexe em buffer.",
+        "passos": [
+          "Relê cada comentário do diff e confere o símbolo que ele nomeia",
+          "Deletar o que é falso; o que for verdade fica, sem repetir o código",
+          "Sem o subagente comment-sicko do Cursor, a revisão fica na própria sessão"
+        ],
+        "resultado": "No MiniMax Code a revisão sai manual, com os mesmos critérios da skill."
+      },
+      {
+        "titulo": "Restrição que vira regra verificável",
+        "contexto": "Um do not remove segura uma linha que ninguém entende e ninguém consegue remover.",
+        "passos": [
+          "Roda /why na linha para descobrir o motivo real do aviso",
+          "Propõe o check mais barato: tipo, teste ou lint de CI",
+          "Com a aprovação do dono, aplica o check e apaga o comentário"
+        ],
+        "resultado": "A restrição vira máquina, e o aviso some do código sem perder o motivo."
+      }
+    ]
+  },
+  "make-bot-ui": {
+    "exemplos": [
+      {
+        "titulo": "Botão que acorda o bot de plantão",
+        "contexto": "Um painel local precisa acordar um bot com um JSON e responder HTTP 200.",
+        "passos": [
+          "Sobe um servidor local que guarda a credencial e faz o POST do JSON",
+          "No MCode, o servidor chama message_bot ou dispatch_tasks do MiniMax Bot",
+          "Testa com um payload inofensivo e só anuncia a URL após o HTTP 200"
+        ],
+        "resultado": "A página e o servidor funcionam; só o webhook do Cursor não existe aqui."
+      },
+      {
+        "titulo": "Segredo e tailnet sem painel de Routines",
+        "contexto": "A página precisa ficar acessível na rede local, sem vazar a chave do webhook.",
+        "passos": [
+          "Guarda a chave no servidor; nunca no navegador nem no chat",
+          "Faz o bind em 0.0.0.0 para os peers do tailnet alcançarem a porta",
+          "Pega o hostname com tailscale status e o IP com tailscale ip -4"
+        ],
+        "resultado": "Sem update_state nem Cmd+Shift+I, chave e IP saem por outro caminho."
+      }
+    ]
+  }
+}
