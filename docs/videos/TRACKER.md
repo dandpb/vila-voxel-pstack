@@ -6,11 +6,11 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 ## Progresso Geral
 
 - **Total de skills:** `60` (`37 sim`, `22 parcial`, `1 nao` no MiniMax Code)
-- **Publicados na Vila (`[✅]`):** `1 / 60` (`tdd`)
-- **Roteiros em revisão (`[~]`):** `4 / 60` (Onda 1: `poteto-mode`, `architect`, `blast-radius`, `unslop`)
+- **Publicados na Vila (`[✅]`):** `2 / 60` (`tdd`, `poteto-mode`)
+- **Roteiros em revisão (`[~]`):** `58 / 60` (restante das Ondas 1 a 7 — **100% dos 60 roteiros escritos e auditados**)
 - **Roteiros aprovados aguardando render (`[✓]`):** `0 / 60`
 - **Renderizados aguardando integração (`[▶]`):** `0 / 60`
-- **Pendentes (`[ ]`):** `55 / 60`
+- **Pendentes de roteiro (`[ ]`):** `0 / 60`
 
 ### Legenda de Status
 - `[ ]` **Pendente** — ainda sem história/roteiro escrito
@@ -35,7 +35,7 @@ Fecha a "jornada típica" de 5 skills destacada no mapa de interações (`poteto
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `poteto-mode` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
+| `poteto-mode` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.38 MB)** | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
 | `architect` | Ponte do Paralelismo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/architect.md](./scripts/architect.md) |
 | `blast-radius` | Laboratório de Verificação | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/blast-radius.md](./scripts/blast-radius.md) |
 | `unslop` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/unslop.md](./scripts/unslop.md) |
@@ -48,13 +48,13 @@ Skills de alto uso para dividir trabalho em subagentes/arenas e investigar/expli
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `swarm` | Ponte do Paralelismo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `arena` | Ponte do Paralelismo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `interrogate` | Ponte do Paralelismo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `figure-it-out` | Ponte do Paralelismo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `how` | Casa de Explicação e Contexto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `why` | Casa de Explicação e Contexto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `teach` | Casa de Explicação e Contexto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `swarm` | Ponte do Paralelismo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/swarm.md](./scripts/swarm.md) |
+| `arena` | Ponte do Paralelismo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/arena.md](./scripts/arena.md) |
+| `interrogate` | Ponte do Paralelismo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/interrogate.md](./scripts/interrogate.md) |
+| `figure-it-out` | Ponte do Paralelismo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/figure-it-out.md](./scripts/figure-it-out.md) |
+| `how` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/how.md](./scripts/how.md) |
+| `why` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/why.md](./scripts/why.md) |
+| `teach` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/teach.md](./scripts/teach.md) |
 
 ---
 
@@ -64,16 +64,16 @@ Configuração de fluxo pessoal, roteamento, TypeScript, documentação e limpez
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `poteto-help` | Torre do Modo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `setup-pstack` | Torre do Modo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `automate-me` | Torre do Modo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `reflect` | Torre do Modo | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `correct` | Torre do Modo | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `sharpen` | Torre do Modo | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `typescript-best-practices` | Oficina de Código e Texto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `technical-writing` | Oficina de Código e Texto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `no-prose` | Oficina de Código e Texto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `no-comments` | Oficina de Código e Texto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `poteto-help` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/poteto-help.md](./scripts/poteto-help.md) |
+| `setup-pstack` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/setup-pstack.md](./scripts/setup-pstack.md) |
+| `automate-me` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/automate-me.md](./scripts/automate-me.md) |
+| `reflect` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/reflect.md](./scripts/reflect.md) |
+| `correct` | Torre do Modo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/correct.md](./scripts/correct.md) |
+| `sharpen` | Torre do Modo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/sharpen.md](./scripts/sharpen.md) |
+| `typescript-best-practices` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/typescript-best-practices.md](./scripts/typescript-best-practices.md) |
+| `technical-writing` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/technical-writing.md](./scripts/technical-writing.md) |
+| `no-prose` | Oficina de Código e Texto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/no-prose.md](./scripts/no-prose.md) |
+| `no-comments` | Oficina de Código e Texto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/no-comments.md](./scripts/no-comments.md) |
 
 ---
 
@@ -83,40 +83,40 @@ Provas executáveis/formais, benchmarks, tradução de vocabulário e retomada d
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `create-verification-skill` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `maintain-verification-skill` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `statechart` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `bro` | Casa de Explicação e Contexto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `in-your-own-words` | Casa de Explicação e Contexto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `reframe` | Casa de Explicação e Contexto | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `ketchup` | Casa de Explicação e Contexto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `ketchup-video` | Casa de Explicação e Contexto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `recall` | Casa de Explicação e Contexto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `show-me-your-work` | Casa de Explicação e Contexto | `parcial` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `create-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/create-verification-skill.md](./scripts/create-verification-skill.md) |
+| `maintain-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/maintain-verification-skill.md](./scripts/maintain-verification-skill.md) |
+| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/create-formal-verification-skill.md](./scripts/create-formal-verification-skill.md) |
+| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/maintain-formal-verification-skill.md](./scripts/maintain-formal-verification-skill.md) |
+| `statechart` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/statechart.md](./scripts/statechart.md) |
+| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/benchmark-checklist.md](./scripts/benchmark-checklist.md) |
+| `bro` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/bro.md](./scripts/bro.md) |
+| `in-your-own-words` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/in-your-own-words.md](./scripts/in-your-own-words.md) |
+| `reframe` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/reframe.md](./scripts/reframe.md) |
+| `ketchup` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/ketchup.md](./scripts/ketchup.md) |
+| `ketchup-video` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/ketchup-video.md](./scripts/ketchup-video.md) |
+| `recall` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/recall.md](./scripts/recall.md) |
+| `show-me-your-work` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/show-me-your-work.md](./scripts/show-me-your-work.md) |
 
 ---
 
 ## Onda 5 — Praça dos Princípios (`12`)
 
-Princípios fundacionais de pensamento e design antes de escrever código. Sugestão de formato visual: micro-parábolas rápidas (`30–35 s`) comparando "como costuma dar errado" vs. "regra aplicada".
+Princípios fundacionais de pensamento e design antes de escrever código. Formato visual: micro-parábolas rápidas comparando "como costuma dar errado" vs. "regra aplicada".
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `principle-foundational-thinking` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-model-the-domain` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-type-system-discipline` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-attack-the-premise` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-redesign-from-first-principles` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-exhaust-the-design-space` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-experience-first` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-never-block-on-the-human` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-laziness-protocol` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-subtract-before-you-add` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-minimize-reader-load` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-fix-root-causes` | Praça dos Princípios | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `principle-foundational-thinking` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-foundational-thinking.md](./scripts/principle-foundational-thinking.md) |
+| `principle-model-the-domain` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-model-the-domain.md](./scripts/principle-model-the-domain.md) |
+| `principle-type-system-discipline` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-type-system-discipline.md](./scripts/principle-type-system-discipline.md) |
+| `principle-attack-the-premise` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-attack-the-premise.md](./scripts/principle-attack-the-premise.md) |
+| `principle-redesign-from-first-principles` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-redesign-from-first-principles.md](./scripts/principle-redesign-from-first-principles.md) |
+| `principle-exhaust-the-design-space` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-exhaust-the-design-space.md](./scripts/principle-exhaust-the-design-space.md) |
+| `principle-experience-first` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-experience-first.md](./scripts/principle-experience-first.md) |
+| `principle-never-block-on-the-human` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-never-block-on-the-human.md](./scripts/principle-never-block-on-the-human.md) |
+| `principle-laziness-protocol` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-laziness-protocol.md](./scripts/principle-laziness-protocol.md) |
+| `principle-subtract-before-you-add` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-subtract-before-you-add.md](./scripts/principle-subtract-before-you-add.md) |
+| `principle-minimize-reader-load` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-minimize-reader-load.md](./scripts/principle-minimize-reader-load.md) |
+| `principle-fix-root-causes` | Praça dos Princípios | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-fix-root-causes.md](./scripts/principle-fix-root-causes.md) |
 
 ---
 
@@ -126,18 +126,18 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `principle-prove-it-works` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-sequence-verifiable-units` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-build-the-lever` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-encode-lessons-in-structure` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-guard-the-context-window` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-make-operations-idempotent` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-separate-before-serializing-shared-state` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-migrate-callers-then-delete-legacy-apis` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-outcome-oriented-execution` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-boundary-discipline` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-explain-the-number` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
-| `principle-test-behavior-not-implementation` | Bairro da Execução | `sim` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `principle-prove-it-works` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-prove-it-works.md](./scripts/principle-prove-it-works.md) |
+| `principle-sequence-verifiable-units` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-sequence-verifiable-units.md](./scripts/principle-sequence-verifiable-units.md) |
+| `principle-build-the-lever` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-build-the-lever.md](./scripts/principle-build-the-lever.md) |
+| `principle-encode-lessons-in-structure` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-encode-lessons-in-structure.md](./scripts/principle-encode-lessons-in-structure.md) |
+| `principle-guard-the-context-window` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-guard-the-context-window.md](./scripts/principle-guard-the-context-window.md) |
+| `principle-make-operations-idempotent` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-make-operations-idempotent.md](./scripts/principle-make-operations-idempotent.md) |
+| `principle-separate-before-serializing-shared-state` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-separate-before-serializing-shared-state.md](./scripts/principle-separate-before-serializing-shared-state.md) |
+| `principle-migrate-callers-then-delete-legacy-apis` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-migrate-callers-then-delete-legacy-apis.md](./scripts/principle-migrate-callers-then-delete-legacy-apis.md) |
+| `principle-outcome-oriented-execution` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-outcome-oriented-execution.md](./scripts/principle-outcome-oriented-execution.md) |
+| `principle-boundary-discipline` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-boundary-discipline.md](./scripts/principle-boundary-discipline.md) |
+| `principle-explain-the-number` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-explain-the-number.md](./scripts/principle-explain-the-number.md) |
+| `principle-test-behavior-not-implementation` | Bairro da Execução | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/principle-test-behavior-not-implementation.md](./scripts/principle-test-behavior-not-implementation.md) |
 
 ---
 
@@ -145,9 +145,9 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `make-bot-ui` | Oficina de Código e Texto | `nao` | ⬜ | ⬜ | ⬜ | ⬜ | `[ ]` Pendente | — |
+| `make-bot-ui` | Oficina de Código e Texto | `nao` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/make-bot-ui.md](./scripts/make-bot-ui.md) |
 
-*(Observação para `make-bot-ui`: explicar a ideia de página webhook que acorda um bot com segurança e deixar transparente que a implementação depende de Cursor Automations e não roda aqui.)*
+*(Observação para `make-bot-ui`: o roteiro ensina a arquitetura segura de página local + servidor com segredo protegido para acordar o bot via webhook, deixando transparente na narração e na tela que a skill exige Cursor Automations e não roda no MiniMax Code.)*
 
 ---
 
@@ -155,4 +155,6 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 
 | Data | O que foi feito | Estado após a sessão | Próximo passo recomendado |
 | --- | --- | --- | --- |
-| `2026-12-05` | Piloto `tdd` renderizado (`5.63 MB`, `39.47 s`, `-14.9 LUFS`), integrado na sala 3D + modal 9:16 e aprovado na Rodada 4 (`5.6 → 9.3/10`). Criados [PLAYBOOK.md](./PLAYBOOK.md), este `TRACKER.md`, arquivo do piloto `tdd.md` e os **4 roteiros da Onda 1** (`poteto-mode`, `architect`, `blast-radius`, `unslop`). | `1/60` publicado · `4/60` roteiros prontos para revisão · `55/60` pendentes | Revisar os 4 roteiros da Onda 1; após ok do usuário, marcar `[✓]` e renderizar a Onda 1 em lote (parametrizando o estúdio reutilizável) ou seguir escrevendo os roteiros da Onda 2 (`swarm`, `arena`, `interrogate`, `figure-it-out`, `how`, `why`, `teach`). |
+| `2026-12-05` | Piloto `tdd` renderizado (`5.63 MB`, `39.47 s`, `-14.9 LUFS`), integrado na sala 3D + modal 9:16 e aprovado na Rodada 4 (`5.6 → 9.3/10`). Criados [PLAYBOOK.md](./PLAYBOOK.md), este `TRACKER.md`, ficha `tdd.md` e os **4 roteiros da Onda 1** (`poteto-mode`, `architect`, `blast-radius`, `unslop`). | `1/60` publicado · `4/60` roteiros prontos para revisão · `55/60` pendentes | Revisar Onda 1 ou continuar redigindo as Ondas 2 a 7. |
+| `2026-12-05` | Escritos e auditados os **55 roteiros restantes** (Ondas 2 a 7) em paralelo via `script-writer`: média de ~116 palavras por vídeo, todos respeitando falas limpas para TTS, limitações reais `sim`/`parcial`/`nao`, storyboards 9:16 e Look-Check. | `1/60` publicado · `59/60` roteiros prontos para revisão (**60/60 roteiros concluídos**, `0` pendentes) | Revisar/ajustar os roteiros que quiser; em seguida marcar os aprovados como `[✓]` e iniciar a renderização espaçada em lote pela **Onda 1** (`poteto-mode`, `architect`, `blast-radius`, `unslop`) seguindo as Etapas 2–7 do [PLAYBOOK.md](./PLAYBOOK.md). |
+| `2026-12-06` | Vídeo #1 da Onda 1 (`poteto-mode`) gerado (`37.67 s`, `4.38 MB`, `-14.9 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Torre do Modo + modal 9:16. | `2/60` publicados (`tdd`, `poteto-mode`) · `58/60` roteiros em revisão | Renderizar próximo da Onda 1: `architect`, depois `blast-radius` e `unslop`. |

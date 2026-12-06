@@ -31,6 +31,7 @@
 | 13.3–29.5s | Virada `/tdd` | 4–7 | Painel `/tdd` abre o teste de `parsePrice`, roda em vermelho exato (`Esperado: 300 / Recebido: 299`), corrige a conta e vira para painel verde |
 | 29.5–39.5s | Payoff | 8–9 | Escudo verde de regressão barra nova mudança quebrada antes do merge; fechamento com slogan final |
 
-## Notas de validação incorporadas no Playbook
-- Na 1ª versão, a moeda sobrepunha `"CADÊ O CENTAVO?!"` e monitores tocavam as bordas laterais em `9:16`. Subir o recibo, reduzir/abaixar a moeda e recuar as câmeras resolveu no re-render.
-- Re-encode de `CRF 19 (1080×1920, 20 MB)` para `CRF 24 slow (720×1280, 5.63 MB)` reduziu em 72% o peso de rede mantendo nitidez no modal e no totem 3D.
+## Look-Check e notas incorporadas no Playbook
+- [x] Moeda dourada posicionada abaixo de `"CADÊ O CENTAVO?!"` sem sobreposição.
+- [x] Monitores e cabeçalhos com margem horizontal folgada em `1080×1920` (câmeras recuadas).
+- [x] Re-encode de `CRF 19 (1080×1920, 20 MB)` para `CRF 24 slow (720×1280, 5.63 MB)` mantendo nitidez no modal e no totem 3D.

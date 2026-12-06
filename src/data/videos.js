@@ -8,6 +8,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como usar /tdd: escrever um teste barato que falha pelo motivo exato, corrigir o cálculo e travar a regressão em verde.',
     aspect: '9/16',
   },
+  'poteto-mode': {
+    src: './videos/poteto-mode.mp4',
+    poster: './videos/poteto-mode-poster.jpg',
+    title: 'poteto-mode · Sem chute no escuro',
+    note: 'Curta animado (9:16) mostrando como /poteto-mode escolhe o playbook certo, exige evidência real antes de editar e entrega respostas curtas e verificadas.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {
