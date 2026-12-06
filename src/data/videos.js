@@ -22,6 +22,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como /architect compara duas formas de módulo antes da implementação para evitar condicionais espalhadas no checkout.',
     aspect: '9/16',
   },
+  'blast-radius': {
+    src: './videos/blast-radius.mp4',
+    poster: './videos/blast-radius-poster.jpg',
+    title: 'blast-radius · O que quebra fora do diff',
+    note: 'Curta animado (9:16) mostrando como /blast-radius descobre efeitos colaterais fora do diff e prova o fato de segurança com execução real.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {
