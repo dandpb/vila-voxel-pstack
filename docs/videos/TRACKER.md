@@ -6,8 +6,8 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 ## Progresso Geral
 
 - **Total de skills:** `60` (`37 sim`, `22 parcial`, `1 nao` no MiniMax Code)
-- **Publicados na Vila (`[✅]`):** `4 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`)
-- **Roteiros em revisão (`[~]`):** `56 / 60` (restante das Ondas 1 a 7 — **100% dos 60 roteiros escritos e auditados**)
+- **Publicados na Vila (`[✅]`):** `5 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop` — **Onda 1 100% concluída!**)
+- **Roteiros em revisão (`[~]`):** `55 / 60` (restante das Ondas 2 a 7 — **100% dos 60 roteiros escritos e auditados**)
 - **Roteiros aprovados aguardando render (`[✓]`):** `0 / 60`
 - **Renderizados aguardando integração (`[▶]`):** `0 / 60`
 - **Pendentes de roteiro (`[ ]`):** `0 / 60`
@@ -38,7 +38,7 @@ Fecha a "jornada típica" de 5 skills destacada no mapa de interações (`poteto
 | `poteto-mode` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.38 MB)** | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
 | `architect` | Ponte do Paralelismo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (5.27 MB)** | [scripts/architect.md](./scripts/architect.md) |
 | `blast-radius` | Laboratório de Verificação | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.63 MB)** | [scripts/blast-radius.md](./scripts/blast-radius.md) |
-| `unslop` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/unslop.md](./scripts/unslop.md) |
+| `unslop` | Oficina de Código e Texto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.34 MB)** | [scripts/unslop.md](./scripts/unslop.md) |
 
 ---
 
@@ -160,3 +160,4 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `2026-12-06` | Vídeo #1 da Onda 1 (`poteto-mode`) gerado (`37.67 s`, `4.38 MB`, `-14.9 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Torre do Modo + modal 9:16. | `2/60` publicados (`tdd`, `poteto-mode`) · `58/60` roteiros em revisão | Renderizar próximo da Onda 1: `architect`, depois `blast-radius` e `unslop`. |
 | `2026-12-06` | Vídeo #2 da Onda 1 (`architect`) gerado (`43.70 s`, `5.27 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Ponte do Paralelismo + modal 9:16. | `3/60` publicados (`tdd`, `poteto-mode`, `architect`) · `57/60` roteiros em revisão | Renderizar próximo da Onda 1: `blast-radius`, depois `unslop`. |
 | `2026-12-06` | Vídeo #3 da Onda 1 (`blast-radius`) gerado (`42.62 s`, `4.63 MB`, `-14.5 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D do Laboratório de Verificação + modal 9:16. | `4/60` publicados (`tdd`, `poteto-mode`, `architect`, `blast-radius`) · `56/60` roteiros em revisão | Renderizar próximo da Onda 1: `unslop`. |
+| `2026-12-06` | Vídeo #4 da Onda 1 (`unslop`) gerado (`44.87 s`, `4.34 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Oficina de Código e Texto + modal 9:16, concluindo **100% da Onda 1**. | `5/60` publicados (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`) · `55/60` roteiros em revisão | Iniciar Onda 2 (Paralelismo & Explicação Core): `swarm`, `arena`, `interrogate`... |

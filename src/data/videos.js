@@ -29,6 +29,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como /blast-radius descobre efeitos colaterais fora do diff e prova o fato de segurança com execução real.',
     aspect: '9/16',
   },
+  unslop: {
+    src: './videos/unslop.mp4',
+    poster: './videos/unslop-poster.jpg',
+    title: 'unslop · Tira a cara de IA do texto',
+    note: 'Curta animado (9:16) mostrando como /unslop remove jargão vazio, elogio de robô e travessões em excesso mantendo o sentido real do texto.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {
