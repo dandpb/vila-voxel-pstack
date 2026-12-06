@@ -3,8 +3,9 @@
 - **Skill:** `create-verification-skill`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.5/10 · 1 rodada)` (`44.53 s` · `4.24 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [create-verification-skill.mp4](../../../public/videos/create-verification-skill.mp4) · [create-verification-skill-poster.jpg](../../../public/videos/create-verification-skill-poster.jpg)
+- **Duração medida:** `44.53 s` (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `create-verification-skill · Roteiro de prova real`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /create-verification-skill cria e testa uma skill que dirige o app como o usuário, respeitando o limite do caminho .cursor no MiniMax Code.`
 
@@ -25,14 +26,14 @@
 9. Prova rodando ao vivo vale mais que promessa no README.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Terminal 3D exibe `deploy OK` verde, mas caixa de produção ao lado solta fumaça e apita erro | `FUNCIONA MESMO?` | Beep de sucesso + alarme curto |
-| 5–13s | Problema | 2 | Agente voxel improvisando comandos aleatórios no teclado; arquivos temporários se acumulam na mesa | `TESTE SOLTO` | Digitação caótica |
-| 13–31s | Virada `/create-verification-skill` | 3–8 | Placa `/create-verification-skill` surge; blueprint se monta em 6 blocos (`Launch` → `Doctor` → `Drive` → `Evidence` → `Cleanup` → `Helpers`); robô executa o fluxo inteiro, salva carimbo `EVIDÊNCIA` e varre lixo temporário; selo lateral discreto mostra `.cursor/skills` | `1. MAPEIA APP` · `2. GERA ROTEIRO` · `3. PROVA AO VIVO` | Snap modular + clique câmera + vassoura |
-| 31–38s | Payoff | 9 | Carimbo `EVIDÊNCIA INTACTA` brilha sobre mesa limpa ao lado do selo de limite MCode | `PROVA REALIZADA` | Acorde de confirmação |
+| 0–3,8s | Gancho | 1 | Monitor na praça exibe `FUNCIONA MESMO?` (`DEPLOY OK VERDE!` · `Fumaça e erro em produção` · `E SEM ROTEIRO DE PROVA?`) | `FUNCIONA MESMO?` · `DEPLOY OK VERDE!` | Pluck atento |
+| 3,8–8,7s | Problema | 2 | No escritório, `TESTE IMPROVISADO` e `SEM PILOTO REAL` viram alarme vermelho no frame 178 (`FALHA NA ENTREGA! ✖` / `CAOS NO TESTE! ✖`) | `TESTE SOLTO SEM LIMPEZA` → `QUEBROU EM PRODUÇÃO! ✖` | Whoosh + batida grave + buzzer |
+| 8,7–40,5s | Virada `/create-verification-skill` | 3–8 | No Laboratório de Verificação (`/create-verification-skill`), exibe `CREATE-VERIFICATION`, `1. ENTREVISTA O REPO`, `2. GERA ROTEIRO + MAPA`, `3. PROVA AO VIVO E LIMPA` e em `34,5s` o card âmbar `PARCIAL NO MCODE` (`✖ .cursor/skills não registra só`) | `1. ENTREVISTA O REPO` · `2. GERA ROTEIRO + MAPA` · `3. PROVA AO VIVO E LIMPA` · `PARCIAL NO MCODE` | Whoosh + stamps + key clicks |
+| 40,5–44,5s | Payoff | 9 | No frame 1215 vira esmeralda `PROVA AO VIVO ✓` com luz dourada e selo `PRONTO ✓` | `PROVA AO VIVO ✓` · `ZERO PROMESSA NO README ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Os 6 blocos do fluxo (`Launch`, `Doctor`, `Drive`, `Evidence`, `Cleanup`, `Helpers`) empilhados em 2 colunas estreitas com margem horizontal segura em `1080×1920`.
-- [ ] Selo informativo `.cursor/skills` no ato da Virada posicionado abaixo do card central sem colidir com o robô nem cortar na borda.
-- [ ] Carimbo final `EVIDÊNCIA INTACTA` legível no centro superior mesmo em miniatura no totem da sala.
+- [x] Telas `TESTE IMPROVISADO` e `SEM PILOTO REAL` alinhadas com zero sobreposição no impacto do frame 178.
+- [x] Card `PARCIAL NO MCODE` citando `.cursor/skills` sem colidir com o robô nem cortar nas bordas de `1080×1920`.
+- [x] Painel final `PROVA AO VIVO ✓` e totem `MAPEIA` → `AO VIVO` → `PARCIAL` → `PRONTO ✓` legíveis na miniatura.

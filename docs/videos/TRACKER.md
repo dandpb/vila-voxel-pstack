@@ -6,8 +6,8 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 ## Progresso Geral
 
 - **Total de skills:** `60` (`37 sim`, `22 parcial`, `1 nao` no MiniMax Code)
-- **Publicados na Vila (`[✅]`):** `22 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`, `swarm`, `arena`, `interrogate`, `figure-it-out`, `how`, `why`, `teach`, `poteto-help`, `setup-pstack`, `automate-me`, `reflect`, `correct`, `sharpen`, `typescript-best-practices`, `technical-writing`, `no-prose`, `no-comments` — **Ondas 1, 2 e 3 100% concluídas**)
-- **Roteiros em revisão (`[~]`):** `38 / 60` (Ondas 4 a 7 — **100% dos 60 roteiros escritos e auditados**)
+- **Publicados na Vila (`[✅]`):** `35 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`, `swarm`, `arena`, `interrogate`, `figure-it-out`, `how`, `why`, `teach`, `poteto-help`, `setup-pstack`, `automate-me`, `reflect`, `correct`, `sharpen`, `typescript-best-practices`, `technical-writing`, `no-prose`, `no-comments`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`, `benchmark-checklist`, `bro`, `in-your-own-words`, `reframe`, `ketchup`, `ketchup-video`, `recall`, `show-me-your-work` — **Ondas 1, 2, 3 e 4 100% concluídas**)
+- **Roteiros em revisão (`[~]`):** `25 / 60` (Ondas 5 a 7 — **100% dos 60 roteiros escritos e auditados**)
 - **Roteiros aprovados aguardando render (`[✓]`):** `0 / 60`
 - **Integrados aguardando revisão independente (`[▶]`):** `0 / 60`
 - **Pendentes de roteiro (`[ ]`):** `0 / 60`
@@ -83,19 +83,19 @@ Provas executáveis/formais, benchmarks, tradução de vocabulário e retomada d
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `create-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/create-verification-skill.md](./scripts/create-verification-skill.md) |
-| `maintain-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/maintain-verification-skill.md](./scripts/maintain-verification-skill.md) |
-| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/create-formal-verification-skill.md](./scripts/create-formal-verification-skill.md) |
-| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/maintain-formal-verification-skill.md](./scripts/maintain-formal-verification-skill.md) |
-| `statechart` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/statechart.md](./scripts/statechart.md) |
-| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/benchmark-checklist.md](./scripts/benchmark-checklist.md) |
-| `bro` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/bro.md](./scripts/bro.md) |
-| `in-your-own-words` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/in-your-own-words.md](./scripts/in-your-own-words.md) |
-| `reframe` | Casa de Explicação e Contexto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/reframe.md](./scripts/reframe.md) |
-| `ketchup` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/ketchup.md](./scripts/ketchup.md) |
-| `ketchup-video` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/ketchup-video.md](./scripts/ketchup-video.md) |
-| `recall` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/recall.md](./scripts/recall.md) |
-| `show-me-your-work` | Casa de Explicação e Contexto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/show-me-your-work.md](./scripts/show-me-your-work.md) |
+| `create-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.24 MB · 9.5/10)** | [scripts/create-verification-skill.md](./scripts/create-verification-skill.md) |
+| `maintain-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.10 MB · 9.5/10)** | [scripts/maintain-verification-skill.md](./scripts/maintain-verification-skill.md) |
+| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.44 MB · 9.5/10)** | [scripts/create-formal-verification-skill.md](./scripts/create-formal-verification-skill.md) |
+| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.35 MB · 9.5/10)** | [scripts/maintain-formal-verification-skill.md](./scripts/maintain-formal-verification-skill.md) |
+| `statechart` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.06 MB · 9.5/10)** | [scripts/statechart.md](./scripts/statechart.md) |
+| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.31 MB · 9.5/10)** | [scripts/benchmark-checklist.md](./scripts/benchmark-checklist.md) |
+| `bro` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.32 MB · 9.6/10)** | [scripts/bro.md](./scripts/bro.md) |
+| `in-your-own-words` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.91 MB · 9.6/10)** | [scripts/in-your-own-words.md](./scripts/in-your-own-words.md) |
+| `reframe` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.11 MB · 9.6/10)** | [scripts/reframe.md](./scripts/reframe.md) |
+| `ketchup` | Casa de Explicação e Contexto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.12 MB · 9.6/10)** | [scripts/ketchup.md](./scripts/ketchup.md) |
+| `ketchup-video` | Casa de Explicação e Contexto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.12 MB · 9.6/10)** | [scripts/ketchup-video.md](./scripts/ketchup-video.md) |
+| `recall` | Casa de Explicação e Contexto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.99 MB · 9.6/10)** | [scripts/recall.md](./scripts/recall.md) |
+| `show-me-your-work` | Casa de Explicação e Contexto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.99 MB · 9.6/10)** | [scripts/show-me-your-work.md](./scripts/show-me-your-work.md) |
 
 ---
 
@@ -165,3 +165,4 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `2026-12-06` | Vídeo #2 da Onda 2 (`arena`) gerado (`41.87 s`, `4.24 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e revalidado na sala 3D após ajuste de auto-shrink no painel `COM QUEM CONVERSA` em `src/room.js` (aguardando R2 independente após cota 429). | `6` aprovados/commitados + `arena` (R2 pendente) | Rodar revisão independente em lote + commit ao resetar a cota. |
 | `2026-12-06` | Onda 2 concluída e aprovada em lote via `/critico-otimizacao-entrega` (`8.5 → 9.8/10` em 2 rodadas com avaliador independente `research`): `arena` (4.24 MB), `interrogate` (4.47 MB), `figure-it-out` (4.38 MB), `how` (4.26 MB), `why` (4.33 MB) e `teach` (4.31 MB) — **100% da Onda 2 (7/7)** validada nas 6 salas 3D + 6 modais `9:16` + `npm run check`/`npm run build`. | `12/60` publicados (**Ondas 1 e 2 100% concluídas** · `6` commitados + `6` prontos para commit/push na `main`) · `48/60` roteiros em revisão | Commitar e enviar o lote da Onda 2 na `main`; iniciar a Onda 3. |
 | `2026-12-06` | **Onda 3 100% concluída (10/10)** e aprovada em revisão independente via `/critico-otimizacao-entrega`: Sub-lote 3A Torre do Modo (`8.4 → 9.6/10`, 2 rodadas: `poteto-help`, `setup-pstack`, `automate-me`, `reflect`, `correct`, `sharpen`) + Sub-lote 3B Oficina de Código e Texto (`9.7/10`, 1 rodada: `typescript-best-practices`, `technical-writing`, `no-prose`, `no-comments`), com 20 capturas no navegador + `npm run check`/`npm run build` limpos. | `22/60` publicados (**Ondas 1, 2 e 3 100% concluídas**) · `38/60` roteiros em revisão | Iniciar Onda 4 — Verificação Avançada & Contexto (`13` skills). |
+| `2026-12-06` | **Onda 4 100% concluída (13/13)** e aprovada em revisão independente via `/critico-otimizacao-entrega`: Sub-lote 4A Laboratório de Verificação (`9.5/10`, 1 rodada: 6 skills) + Sub-lote 4B Casa de Explicação e Contexto (`8.6 → 9.6/10`, 2 rodadas: 7 skills + correção `src/data/skills.js:1262` `Certain` → `certos` + polimento visual em `in-your-own-words`, `reframe`, `recall`), com 26 capturas de navegador na R1 + `npm run check`/`npm run build` limpos. | `35/60` publicados (**Ondas 1, 2, 3 e 4 100% concluídas**) · `25/60` roteiros em revisão | Iniciar Onda 5 — Praça dos Princípios (`12` skills). |

@@ -3,8 +3,9 @@
 - **Skill:** `bro`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`44.13 s` · `4.32 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [bro.mp4](../../../public/videos/bro.mp4) · [bro-poster.jpg](../../../public/videos/bro-poster.jpg)
+- **Duração medida:** `44.13 s` (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `bro · Traduz jargão para língua humana`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /bro reescreve apenas a última mensagem do agente em palavras simples do dia a dia, sem inventar informação nova.`
 
@@ -23,14 +24,14 @@
 8. Mensagem complicada virou frase clara em dois segundos.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Balão de fala gigante cheio de engrenagens e palavras `MIDDLEWARE IDEMPOTENTE` cai sobre a cabeça de um dev voxel | `QUE LÍNGUA É ESSA?` | Impacto cômico |
-| 5–10s | Problema | 2 | Dev aperta os olhos tentando ler bloco denso de erro de tipos `X não atribuível a Y` | `SÓ QUERIA ENTENDER` | Ruído de estática |
-| 10–29s | Virada `/bro` | 3–7 | Placa `/bro` passa como um filtro luminoso na frente do último balão; termos pesados se dissolvem em nuvem e sai uma frase curta limpa: `SE FALHAR NO MEIO, NÃO COBRA 2X` + `VALOR NÃO CABE NO CAMPO`; cadeado indica `SÓ ÚLTIMA MSG` | `1. SÓ ÚLTIMA MSG` · `2. TIRA JARGÃO` · `3. MESMO SENTIDO` | Varredura limpa + pop leve |
-| 29–35s | Payoff | 8 | Dev dá joinha aliviado ao lado do cartão traduzido brilhando em verde | `PORTUGUÊS CLARO` | Ding simpático |
+| 0–7,2s | Gancho | 1 | Monitor na praça exibe `QUE LÍNGUA É ESSA?` (`MIDDLEWARE IDEMPOTENTE...` · `Em escritas parciais no PR` · `QUE CAMPO QUEBROU NO BUILD?`) | `QUE LÍNGUA É ESSA?` · `MIDDLEWARE IDEMPOTENTE...` | Pluck atento |
+| 7,2–13,5s | Problema | 2 | No escritório, `SÓ QUERIA ENTENDER` e `BLOCO CIFRADO` viram alarme vermelho no frame 302 (`BLOQUEOU O TIME! ✖` / `SÓ RUÍDO! ✖`) | `RESPOSTA EM JARGÃO PURO` → `NINGUÉM ENTENDE! ✖` | Whoosh + batida grave + buzzer |
+| 13,5–34,5s | Virada `/bro` | 3–6 | Na Casa de Explicação e Contexto (`/bro`), exibe `SKILL /BRO`, `1. SÓ ÚLTIMA MENSAGEM`, `2. LIMPA O JARGÃO` (`Se falhar no meio, não cobra 2x ✓`) e `3. PORTUGUÊS DIRETO` | `1. SÓ ÚLTIMA MENSAGEM` · `2. LIMPA O JARGÃO` · `3. PORTUGUÊS DIRETO` | Whoosh + stamps + key clicks |
+| 34,5–44,1s | Payoff | 7–8 | No frame 1034 vira esmeralda `PORTUGUÊS CLARO ✓`; no frame 1195 entra luz dourada e selo `PRONTO ✓` | `PORTUGUÊS CLARO ✓` · `CLAREZA IMEDIATA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Balão de jargão inicial e cartão traduzido centralizados com folga lateral de pelo menos 10% em `1080×1920`.
-- [ ] Filtro `/bro` desliza verticalmente sem esconder o texto antes da transição ficar legível.
-- [ ] Frase traduzida final cabe em no máximo 2 linhas legíveis no totem da sala `bro`.
+- [x] Telas `SÓ QUERIA ENTENDER` e `BLOCO CIFRADO` alinhadas com zero sobreposição no frame 302.
+- [x] Cartões `1. SÓ ÚLTIMA MENSAGEM`, `2. LIMPA O JARGÃO` e `3. PORTUGUÊS DIRETO` sem corte de margem em `1080×1920`.
+- [x] Painel final `PORTUGUÊS CLARO ✓` e totem `FILTRO` → `TRADUZ` → `SENTIDO` → `PRONTO ✓` legíveis na miniatura.

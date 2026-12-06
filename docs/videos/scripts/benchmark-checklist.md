@@ -3,8 +3,9 @@
 - **Skill:** `benchmark-checklist`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.5/10 · 1 rodada)` (`45.63 s` · `4.31 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [benchmark-checklist.mp4](../../../public/videos/benchmark-checklist.mp4) · [benchmark-checklist-poster.jpg](../../../public/videos/benchmark-checklist-poster.jpg)
+- **Duração medida:** `45.63 s` (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `benchmark-checklist · Auditoria de números de performance`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /benchmark-checklist valida ganhos de velocidade com repetições alternadas, conta de teto e verificação de erros.`
 
@@ -25,14 +26,14 @@
 9. Número honesto vem com faixa, limite e evidência.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Troféu gigante `+30% RÁPIDO!` brilha em cima de um cronômetro com apenas `1 RUN` escrito na base | `1 RUN SÓ?` | Fanfarra falsa cortada |
-| 5–10s | Problema | 2 | Barra de gráfico pula loucamente de `+30%` para `-5%` enquanto erros vermelhos escapam por baixo da mesa | `RUÍDO E ERRO` | Ruído estático |
-| 10–31s | Virada `/benchmark-checklist` | 3–8 | Placa `/benchmark-checklist` abre barra de orçamento (`10% DO RUN -> MÁX 11%`); alterna blocos A e B 5 vezes (`A-B-A-B-A`), exibe mediana + faixa estreita e contador `0 ERROS`; selo lateral discreto indica `uptime/strace = Linux` | `1. CHECA TETO` · `2. 5X ALTERNADO` · `3. CONTA ERROS` | Tick de cronômetro x5 + carimbo |
-| 31–38s | Payoff | 9 | Placa final `MEDIANA + FAIXA` substitui o troféu inflado com selo verde confiável | `NÚMERO CONFIÁVEL` | Som de confirmação |
+| 0–5,2s | Gancho | 1 | Monitor na praça exibe `1 RUN SÓ?` (`TROFÉU +30% NO PR!` · `Sem checar variação ou erro` · `GANHO REAL OU SORTE?`) | `1 RUN SÓ?` · `TROFÉU +30% NO PR!` | Pluck atento |
+| 5,2–10,5s | Problema | 2 | No escritório, `SOLTOU +30% NO PR` e `FALHAS OCULTAS` viram alarme vermelho no frame 228 (`PASSOU VERGONHA! ✖` / `CONTA NÃO FECHA! ✖`) | `BENCHMARK DE 1 RODADA` → `NÚMERO INFLADO! ✖` | Whoosh + batida grave + buzzer |
+| 10,5–41,7s | Virada `/benchmark-checklist` | 3–8 | No Laboratório (`/benchmark-checklist`), exibe `BENCHMARK-CHECKLIST`, `1. CONFERE O SCRIPT`, `2. TETO DA LEI DE AMDAHL` (`10% -> máx ~11% total`), `3. 5X ALTERNADO A-B-A-B-A` e em `36,4s` o card âmbar `PARCIAL NO WINDOWS` (`uptime, top e strace são Linux`) | `1. CONFERE O SCRIPT` · `2. TETO DA LEI DE AMDAHL` · `3. 5X ALTERNADO A-B-A-B-A` · `PARCIAL NO WINDOWS` | Whoosh + stamps + key clicks |
+| 41,7–45,6s | Payoff | 9 | No frame 1251 vira esmeralda `NÚMERO CONFIÁVEL ✓` com luz dourada e selo `PRONTO ✓` | `NÚMERO CONFIÁVEL ✓` · `EVIDÊNCIA HONESTA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Barra de proporção da Lei de Amdahl (`10% -> máx 11%`) centralizada e com rótulos curtos sem encostar nas bordas de `1080×1920`.
-- [ ] Alternância `A B A B A` das 5 rodadas visível em sequência horizontal compacta ou vertical sem cortar os quadradinhos.
-- [ ] Selo `Linux: uptime / strace` posicionado abaixo do gráfico sem cobrir o número da mediana.
+- [x] Teto de Amdahl (`Parte de 10% -> máx ~11% total`) e alternância `5X ALTERNADO A-B-A-B-A` legíveis com margem lateral em `1080×1920`.
+- [x] Card âmbar `PARCIAL NO WINDOWS` (`uptime, top e strace são Linux`) sem sobrepor os painéis vizinhos.
+- [x] Painel final `NÚMERO CONFIÁVEL ✓` e totem `PRONTO ✓` legíveis em miniatura.

@@ -3,8 +3,9 @@
 - **Skill:** `ketchup-video`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~34–38 s (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`43.83 s` · `4.12 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [ketchup-video.mp4](../../../public/videos/ketchup-video.mp4) · [ketchup-video-poster.jpg](../../../public/videos/ketchup-video-poster.jpg)
+- **Duração medida:** `43.83 s` (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `ketchup-video · Resumo em vídeo de slides`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /ketchup-video transforma resumos longos em slides visuais com legenda, respeitando a necessidade de ffmpeg instalado.`
 
@@ -25,14 +26,14 @@
 9. Sem vídeo quebrado, você recebe clareza na hora.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Celular 3D exibe parede cinza infinita de texto sobre `INCIDENTE LOGIN 2H` | `TEXTÃO NO CELULAR` | Rolagem rápida |
-| 5–10s | Problema | 2 | Slides desconexos voam tortos tentando explicar tudo ao mesmo tempo | `VÍDEO CONFUSO` | Papel voando |
-| 10–31s | Virada `/ketchup-video` | 3–8 | Placa `/ketchup-video` fixa 1 tela evolutiva em até `10 SLIDES` com legenda clara no rodapé; faz check de `ffmpeg` — quando dá `X`, troca elegantemente para cards de imagens + caixa `DECISÃO PENDENTE` | `1. ATÉ 10 SLIDES` · `2. LEGENDA CLARA` · `3. CHECA FFMPEG` | Clique projetor + bip de checagem |
-| 31–38s | Payoff | 9 | Player limpo (ou deck de imagens) fecha com a frase-chave brilhando em destaque | `CLAREZA NA HORA` | Acorde suave |
+| 0–4,4s | Gancho | 1 | Monitor na praça exibe `TEXTÃO NO CELULAR!` (`INCIDENTE DUROU 2 HORAS` · `Resumo enorme para ler` · `COMO EXPLICAR SEM PAREDÃO?`) | `TEXTÃO NO CELULAR!` · `INCIDENTE DUROU 2 HORAS` | Pluck atento |
+| 4,4–9,5s | Problema | 2 | No escritório, `PAREDÃO DE TEXTO` e `SLIDES SOLTOS` viram alarme vermelho no frame 200 (`RESUMO IGNORADO! ✖` / `ERRO AO EXPORTAR! ✖`) | `RESUMO LONGO DEMAIS` → `NINGUÉM LÊ TUDO! ✖` | Whoosh + batida grave + buzzer |
+| 9,5–39,8s | Virada `/ketchup-video` | 3–8 | Na Casa de Explicação (`/ketchup-video`), exibe `KETCHUP-VIDEO`, `1. UMA FRASE CENTRAL`, `2. ATÉ 10 SLIDES EM CADEIA`, `3. LEGENDAS GRANDES` e em `28,1s` o card âmbar `PARCIAL: CHECA FFMPEG` (`Faltou? Entrega imagens + decisões ✓`) | `1. UMA FRASE CENTRAL` · `2. ATÉ 10 SLIDES EM CADEIA` · `3. LEGENDAS GRANDES` · `PARCIAL: CHECA FFMPEG` | Whoosh + stamps + key clicks |
+| 39,8–43,8s | Payoff | 9 | No frame 1194 vira esmeralda `CLAREZA NA HORA ✓` com luz dourada e selo `PRONTO ✓` | `CLAREZA NA HORA ✓` · `HISTÓRIA CLARA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Moldura do celular no Gancho e do projetor de slides na Virada com folga horizontal em `1080×1920`.
-- [ ] Legenda simulada no rodapé do slide demonstrativo não colide com a barra de check `ffmpeg`.
-- [ ] Contador `ATÉ 10 SLIDES` visível acima do quadro sem cortar no topo.
+- [x] Moldura do monitor no Gancho e telas de slides na Virada com folga horizontal em `1080×1920`.
+- [x] Cards `2. ATÉ 10 SLIDES EM CADEIA`, `3. LEGENDAS GRANDES` e `PARCIAL: CHECA FFMPEG` sem colisões.
+- [x] Painel final `CLAREZA NA HORA ✓` e totem `PRONTO ✓` legíveis na miniatura.

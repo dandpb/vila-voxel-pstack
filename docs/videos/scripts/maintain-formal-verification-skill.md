@@ -3,8 +3,9 @@
 - **Skill:** `maintain-formal-verification-skill`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.5/10 · 1 rodada)` (`45.20 s` · `4.35 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [maintain-formal-verification-skill.mp4](../../../public/videos/maintain-formal-verification-skill.mp4) · [maintain-formal-verification-skill-poster.jpg](../../../public/videos/maintain-formal-verification-skill-poster.jpg)
+- **Duração medida:** `45.20 s` (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `maintain-formal-verification-skill · Realinhar prova formal`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /maintain-formal-verification-skill atualiza modelos formais após refatorações e distingue drift do modelo de bug real no código.`
 
@@ -25,14 +26,14 @@
 9. Prova atualizada evita falsa segurança depois da refatoração.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Selo `PROVADO` brilhando sobre um bloco fantasma transparente enquanto o bloco real ao lado mudou de forma | `MODELO VELHO!` | Brilho falso + som oco |
-| 5–10s | Problema | 2 | Função `lease()` se parte em 2 caixas em outro arquivo; fio que ligava ao modelo fica solto no ar | `CÓDIGO MUDOU` | Estalo de fio solto |
-| 10–31s | Virada `/maintain-formal-verification-skill` | 3–8 | Placa `/maintain-formal-verification-skill` puxa histórico de commits, reconstrói o modelo em cima das 2 caixas novas, faz teste de alarme e depois passa um contraexemplo passo a passo apontando `DRIFT` vs `BUG NO COMMIT`; ícone discreto lembra `TLC / Lean 4` externo | `1. LÊ COMMITS` · `2. TESTA ALARME` · `3. DRIFT OU BUG?` | Varredura + beep + seta dupla |
-| 31–38s | Payoff | 9 | Veredito nítido na tela com o commit culpado ou selo verde sincronizado com o código atual | `MODELO SINCRONIZADO` | Clique firme |
+| 0–4,4s | Gancho | 1 | Monitor na praça exibe `MODELO VELHO!` (`SELO DE MÊS PASSADO...` · `Código mudou após refactor` · `FIO DO MODELO FICOU SOLTO!`) | `MODELO VELHO!` · `FIO DO MODELO FICOU SOLTO!` | Pluck atento |
+| 4,4–9,4s | Problema | 2 | No escritório, `PROVADO ANTIGO` (`lease() virou 2 funções`) e `FALHOU AO RODAR` viram alarme vermelho no frame 199 (`ENGANA O TIME! ✖` / `PARADO NO ESCURO! ✖`) | `CÓDIGO MUDOU · MODELO PAROU` → `FALSA SEGURANÇA! ✖` | Whoosh + batida grave + buzzer |
+| 9,4–40,7s | Virada `/maintain-formal-verification-skill` | 3–8 | No Laboratório (`/maintain-formal-verification-skill`), exibe `MAINTAIN FORMAL`, `1. LÊ COMMITS E REALINHA`, `2. QUEBRA DE PROPÓSITO`, `3. DRIFT OU BUG NOVO?` e em `35,0s` o card âmbar `PARCIAL: TOOLCHAIN` (`TLC (Java) ou Lean 4`) | `1. LÊ COMMITS E REALINHA` · `2. QUEBRA DE PROPÓSITO` · `3. DRIFT OU BUG NOVO?` · `PARCIAL: TOOLCHAIN` | Whoosh + stamps + key clicks |
+| 40,7–45,2s | Payoff | 9 | No frame 1220 vira esmeralda `MODELO SINCRONIZADO ✓` com luz dourada e selo `PRONTO ✓` | `MODELO SINCRONIZADO ✓` · `PROVA ATUALIZADA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Fio solto entre o modelo antigo e as duas funções novas visível com folga vertical entre topo e base.
-- [ ] Bifurcação final `DRIFT DO MODELO` vs `BUG NO COMMIT` empilhada ou lado a lado compacto sem encostar nas bordas de `1080×1920`.
-- [ ] Ícone de toolchain externa (`TLC / Lean 4`) legível sem disputar foco com o passo a passo do contraexemplo.
+- [x] Telas `PROVADO ANTIGO` e `FALHOU AO RODAR` alinhadas com zero sobreposição no frame 199.
+- [x] Bifurcação `3. DRIFT OU BUG NOVO?` e card `PARCIAL: TOOLCHAIN` legíveis com margem segura em `1080×1920`.
+- [x] Painel final `MODELO SINCRONIZADO ✓` e totem `PRONTO ✓` nítidos sem disputa com os personagens.

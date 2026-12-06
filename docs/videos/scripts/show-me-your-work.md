@@ -3,8 +3,9 @@
 - **Skill:** `show-me-your-work`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~34–38 s (112 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`41.83 s` · `3.99 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [show-me-your-work.mp4](../../../public/videos/show-me-your-work.mp4) · [show-me-your-work-poster.jpg](../../../public/videos/show-me-your-work-poster.jpg)
+- **Duração medida:** `41.83 s` (112 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `show-me-your-work · Log TSV de decisões e provas`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /show-me-your-work registra decisões e evidências em tabela TSV append-only, explicando as adaptações necessárias no Windows e MiniMax Code.`
 
@@ -24,14 +25,14 @@
 8. Trilha clara transforma revisão cega em confiança.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Bloco enorme `PR MIGRAÇÃO +2000` cai na mesa do revisor voxel que arregala os olhos | `COMO CONFIAR?` | Baque pesado |
-| 5–10s | Problema | 2 | Caixa preta opaca gira mostrando só o resultado final, escondendo todas as escolhas dentro | `CAIXA PRETA` | Zumbido fechado |
-| 10–31s | Virada `/show-me-your-work` | 3–7 | Placa `/show-me-your-work` abre tabela TSV rolável com colunas curtas (`DECISÃO`, `MOTIVO`, `COMMIT`); linha errada ganha nova linha verde embaixo sem apagar a anterior (`APPEND-ONLY`); selo lateral mostra `BASH -> TSV DIRETO` no Windows/MCode | `1. TABELA TSV` · `2. SÓ CRESCE` · `3. PROVA REAL` | Máquina de escrever + carimbo |
-| 31–38s | Payoff | 8 | Caixa preta vira cubo de vidro transparente com todas as decisões iluminadas e selo `AUDITÁVEL` | `DECISÃO AUDITÁVEL` | Som cristalino |
+| 0–4,3s | Gancho | 1 | Monitor na praça exibe `COMO CONFIAR?` (`PR GIGANTE APÓS A NOITE` · `Só código pronto na tela` · `POR QUE DECIDIU ASSIM?`) | `COMO CONFIAR?` · `PR GIGANTE APÓS A NOITE` | Pluck atento |
+| 4,3–8,8s | Problema | 2 | No escritório, `SÓ RESULTADO FINAL` e `HISTÓRICO APAGADO` viram alarme vermelho no frame 189 (`MEDO DE MERGEAR! ✖` / `ZERO RASTREIO! ✖`) | `CAIXA PRETA AUTOMÁTICA` → `REVISÃO CEGA! ✖` | Whoosh + batida grave + buzzer |
+| 8,8–38,0s | Virada `/show-me-your-work` | 3–7 | Na Casa de Explicação (`/show-me-your-work`), exibe `SHOW-ME-YOUR-WORK`, `1. LINHA POR DECISÃO`, `2. HISTÓRICO SÓ CRESCE`, `3. AUDITORIA FINAL NO REPO` e em `31,1s` o card âmbar `PARCIAL WIN / MCODE` (`✓ Escreva direto no TSV padrão`) | `1. LINHA POR DECISÃO` · `2. HISTÓRICO SÓ CRESCE` · `3. AUDITORIA FINAL NO REPO` · `PARCIAL WIN / MCODE` | Whoosh + stamps + key clicks |
+| 38,0–41,8s | Payoff | 8 | No frame 1140 vira esmeralda `TRILHA AUDITÁVEL ✓` com luz dourada e selo `PRONTO ✓` | `TRILHA AUDITÁVEL ✓` · `CAIXA DE VIDRO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Tabela TSV simplificada em no máximo 3 colunas visíveis por tela (`DECISÃO`, `MOTIVO`, `EVIDÊNCIA`) para não cortar nas margens de `1080×1920`.
-- [ ] Regra `NUNCA APAGA (APPEND-ONLY)` demonstrada com riscado leve na linha antiga e nova linha verde logo abaixo sem sobreposição.
-- [ ] Aviso `Windows / MCode: TSV direto` posicionado no rodapé sem cobrir a última linha da tabela.
+- [x] Colunas e regras da tabela TSV resumidas sem cortar nas margens de `1080×1920`.
+- [x] Cartões `2. HISTÓRICO SÓ CRESCE` (`APPEND-ONLY`) e `PARCIAL WIN / MCODE` nítidos e sem sobreposição.
+- [x] Painel final `TRILHA AUDITÁVEL ✓` e totem `PRONTO ✓` legíveis na miniatura da sala.

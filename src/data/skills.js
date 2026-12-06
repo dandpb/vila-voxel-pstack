@@ -1259,7 +1259,7 @@ export const SKILLS = {
     "gatilho": [
       "/reframe",
       "como se chama isso na área?",
-      "reescreve minha descrição com os termos Certain"
+      "reescreve minha descrição com os termos certos"
     ]
   },
   "ketchup": {

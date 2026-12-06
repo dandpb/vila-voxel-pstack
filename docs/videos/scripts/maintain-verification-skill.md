@@ -3,8 +3,9 @@
 - **Skill:** `maintain-verification-skill`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~36–39 s (124 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.5/10 · 1 rodada)` (`43.13 s` · `4.10 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [maintain-verification-skill.mp4](../../../public/videos/maintain-verification-skill.mp4) · [maintain-verification-skill-poster.jpg](../../../public/videos/maintain-verification-skill-poster.jpg)
+- **Duração medida:** `43.13 s` (124 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `maintain-verification-skill · Auditoria de verificação`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /maintain-verification-skill separa erro de documentação, falha no harness e bug real sem esconder defeitos.`
 
@@ -25,14 +26,14 @@
 9. Roteiro vivo acompanha o código e não esconde bugs.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Lupa voxel procura botão `COPIAR` num painel de cobrança redesenhado e encontra só espaço vazio | `CADÊ O BOTÃO?` | Pop + erro seco |
-| 5–11s | Problema | 2 | Luz vermelha pisca com três etiquetas embaralhadas: `DOC?`, `TESTE?`, `BUG?` | `FALHA MISTERIOSA` | Alarme confuso |
-| 11–31s | Virada `/maintain-verification-skill` | 3–8 | Placa `/maintain-verification-skill` organiza 3 caixas verticais (`DOC VELHA`, `FURO HARNESS`, `BUG REAL`); cada falha cai na caixa certa; checklist de 5 features fica verde ao vivo com pasta `.cursor/skills/verify-*` indicada como caminho manual no MCode | `1. LÊ CÓDIGO` · `2. SEPARA EM 3` · `3. RODA AO VIVO` | Triagem mecânica + carimbos |
-| 31–38s | Payoff | 9 | Painel final exibe status `CLEAN / CHANGED` com selo de evidência preservada | `COBERTURA HONESTA` | Ding limpo |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `CADÊ O BOTÃO?` (`TELA DE COBRANÇA MUDOU` · `Roteiro busca botão Copiar` · `APP QUEBROU OU DOC VELHA?`) | `CADÊ O BOTÃO?` · `TELA DE COBRANÇA MUDOU` | Pluck atento |
+| 4,7–9,6s | Problema | 2 | No escritório, `ROTEIRO ENVELHECIDO` e `CAUSAS MISTURADAS` viram alarme vermelho no frame 207 (`COBERTURA CEGA! ✖` / `MAQUIA DEFEITO! ✖`) | `DOC? HARNESS? BUG REAL?` → `FALHA MISTERIOSA! ✖` | Whoosh + batida grave + buzzer |
+| 9,6–39,1s | Virada `/maintain-verification-skill` | 3–8 | No Laboratório (`/maintain-verification-skill`), exibe `MAINTAIN-VERIFICATION`, `1. SEPARA EM 3 CAIXAS`, `2. DOCTOR + TESTE AO VIVO`, `3. LIMPA SEM APAGAR` e em `33,5s` o card âmbar `PARCIAL NO MCODE` (`✖ .cursor/skills não lê sozinho`) | `1. SEPARA EM 3 CAIXAS` · `2. DOCTOR + TESTE AO VIVO` · `3. LIMPA SEM APAGAR` · `PARCIAL NO MCODE` | Whoosh + stamps + key clicks |
+| 39,1–43,1s | Payoff | 9 | No frame 1172 vira esmeralda `ROTEIRO VIVO ✓` com luz dourada e selo `PRONTO ✓` | `ROTEIRO VIVO ✓` · `COBERTURA HONESTA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] As 3 caixas de classificação (`DOC VELHA`, `FURO HARNESS`, `BUG REAL`) alinhadas em coluna vertical com folga lateral em `1080×1920`.
-- [ ] Aviso de caminho manual `.cursor/skills/verify-*/` visível sem sobrepor a lista das 5 features testadas.
-- [ ] Texto `CADÊ O BOTÃO?` no gancho bem acima da tela de cobrança para a lupa não cobrir as letras.
+- [x] Telas `ROTEIRO ENVELHECIDO` e `CAUSAS MISTURADAS` alinhadas com zero sobreposição no impacto do frame 207.
+- [x] Aviso `PARCIAL NO MCODE` e as 3 etapas de triagem legíveis sem encostar nas bordas de `1080×1920`.
+- [x] Totem `TRIAGEM` → `AO VIVO` → `PARCIAL` → `PRONTO ✓` legível mesmo em miniatura.

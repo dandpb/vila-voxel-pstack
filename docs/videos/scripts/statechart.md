@@ -3,8 +3,9 @@
 - **Skill:** `statechart`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (121 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.5/10 · 1 rodada)` (`44.17 s` · `4.06 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [statechart.mp4](../../../public/videos/statechart.mp4) · [statechart-poster.jpg](../../../public/videos/statechart-poster.jpg)
+- **Duração medida:** `44.17 s` (121 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `statechart · Mapa visual de provas e modelos`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) traduzindo TLA+ e Lean 4 em fluxogramas Mermaid legíveis para achar o caminho exato onde o sistema quebra.`
 
@@ -25,14 +26,14 @@
 9. Matemática pesada vira mapa claro na tela.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Bloco denso de símbolos matemáticos gira sobre a mesa enquanto um dev voxel coça a cabeça assustado | `SÓ TEXTO BRUTO?` | Zumbido pesado |
-| 5–10s | Problema | 2 | Pergaminho infinito de log cinza cai sem parar escondendo um ícone vermelho de `2X COBRANÇA` | `BUG ESCONDIDO` | Papel desenrolando |
-| 10–32s | Virada `/statechart` | 3–8 | Placa `/statechart` suga o texto bruto e projeta 2 cartões limpos em Mermaid: primeiro `PEDIDO` → `PAGO` → `2X PAGO!` em caminho curto vermelho; depois árvore verde de lemas Lean 4 com 1 nó amarelo aberto; rodapé mostra `Node 22 + Java + Lean 4` | `1. LINGUAGEM REAL` · `2. CAMINHO DO BUG` · `3. ÁRVORE DE PROVA` | Sopro mágico + nós conectando |
-| 32–39s | Payoff | 9 | Diagrama Mermaid brilhante se encaixa no relatório `report.md` com rota do bug destacada em neon | `MAPA CLARO` | Acorde cristalino |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `SÓ TEXTO BRUTO?` (`TLA+ E LEAN 4 SEM DESENHO` · `Log enorme esconde a falha` · `COMO ACHAR A COBRANÇA 2X?`) | `SÓ TEXTO BRUTO?` · `TLA+ E LEAN 4 SEM DESENHO` | Pluck atento |
+| 4,7–10,1s | Problema | 2 | No escritório, `LOG INFINITO` e `PROVA TRAVADA` viram alarme vermelho no frame 214 (`BUG ESCONDIDO! ✖` / `TRAVA REVISÃO! ✖`) | `ESPECIFICAÇÃO SEM MAPA` → `DEV FECHA A ABA! ✖` | Whoosh + batida grave + buzzer |
+| 10,1–40,6s | Virada `/statechart` | 3–8 | No Laboratório (`/statechart`), exibe `SKILL STATECHART`, `1. FLUXOGRAMA MERMAID` (`PEDIDO -> PAGO -> 2X PAGO!`), `2. MAPA DE LEMAS LEAN 4`, `3. RELATÓRIO REPORT.MD` e em `35,6s` o card âmbar `PARCIAL: DEPENDÊNCIAS` (`Node 22 + Java + mise + Lean 4`) | `1. FLUXOGRAMA MERMAID` · `2. MAPA DE LEMAS LEAN 4` · `3. RELATÓRIO REPORT.MD` · `PARCIAL: DEPENDÊNCIAS` | Whoosh + stamps + key clicks |
+| 40,6–44,2s | Payoff | 9 | No frame 1218 vira esmeralda `MAPA CLARO NA TELA ✓` com luz dourada e selo `PRONTO ✓` | `MAPA CLARO NA TELA ✓` · `MATEMÁTICA VISÍVEL ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Nós do diagrama Mermaid (`PEDIDO`, `PAGO`, `2X PAGO`) com no máximo 2 palavras e fonte grande o bastante para ler no totem da sala.
-- [ ] Árvore de lemas Lean 4 centralizada em no máximo 3 níveis verticais para não vazar nas bordas de `1080×1920`.
-- [ ] Nota de dependências (`Node 22 + Java + Lean 4`) ancorada no rodapé seguro sem encostar nos nós do diagrama.
+- [x] Fluxo curto `PEDIDO -> PAGO -> 2X PAGO!` centralizado com margem folgada dentro do monitor em `1080×1920`.
+- [x] Cards `2. MAPA DE LEMAS LEAN 4`, `3. RELATÓRIO REPORT.MD` e `PARCIAL: DEPENDÊNCIAS` sem corte lateral nem colisão com o totem.
+- [x] Selo final `MAPA CLARO NA TELA ✓` e totem `MERMAID` → `LEAN 4` → `PARCIAL` → `PRONTO ✓` nítidos.

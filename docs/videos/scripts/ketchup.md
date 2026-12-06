@@ -3,8 +3,9 @@
 - **Skill:** `ketchup`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~33–37 s (109 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`43.40 s` · `4.12 MB` · `-14.4 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [ketchup.mp4](../../../public/videos/ketchup.mp4) · [ketchup-poster.jpg](../../../public/videos/ketchup-poster.jpg)
+- **Duração medida:** `43.40 s` (109 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `ketchup · Resumo rápido e decisões pendentes`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /ketchup resume o que mudou desde a última mensagem em linguagem simples e destaca as decisões esperando você.`
 
@@ -25,14 +26,14 @@
 9. Voltou do café? Leia e decida na hora.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–5s | Gancho | 1 | Dev voxel volta segurando xícara de café enquanto torre gigante de `50 MSGS` cai sobre o monitor | `50 MENSAGENS!` | Xícara + cascata de notificação |
-| 5–10s | Problema | 2 | Três cards de PR giram sem ordem e 1 alerta vermelho pisca perdido no meio | `O QUE EU DECIDO?` | Alerta confuso |
-| 10–31s | Virada `/ketchup` | 3–8 | Placa `/ketchup` comprime as 50 mensagens em 1 cartão enxuto: resumo simples no topo e bloco `DECISÃO: ORDEM DOS 3 PRS` com recomendação verde embaixo; selo lateral discreto cita limite `/visualize` e estado PR/CI do Cursor | `1. SÓ O QUE MUDOU` · `2. SEM HASHES` · `3. SUA DECISÃO` | Sopro compressor + carimbo |
-| 31–38s | Payoff | 9 | Dev dá um clique confirmando a ordem recomendada e os 3 PRs alinham em fila verde | `DECISÃO EM 30S` | Clique firme + acorde |
+| 0–4,5s | Gancho | 1 | Monitor na praça exibe `50 MENSAGENS!` (`VOLTOU DO CAFÉ AGORA...` · `3 PRs + 1 teste vermelho` · `O QUE DECIDIR PRIMEIRO?`) | `50 MENSAGENS!` · `3 PRs + 1 teste vermelho` | Pluck atento |
+| 4,5–9,3s | Problema | 2 | No escritório, `CHAT ACUMULADO` e `PRS SEM ORDEM` viram alarme vermelho no frame 199 (`PERDIDO NO FIO! ✖` / `TRAVA O MERGE! ✖`) | `FILA GIGANTE DE MENSAGENS` → `DECISÃO TRAVADA! ✖` | Whoosh + batida grave + buzzer |
+| 9,3–39,0s | Virada `/ketchup` | 3–8 | Na Casa de Explicação (`/ketchup`), exibe `SKILL /KETCHUP`, `1. RECOLHE SEM CODAR`, `2. LINGUAGEM HUMANA`, `3. DECISÕES + RECOMENDAÇÃO` e em `29,6s` o card âmbar `PARCIAL NO MCODE` (`✖ Sem /visualize nem painel PR Cursor`) | `1. RECOLHE SEM CODAR` · `2. LINGUAGEM HUMANA` · `3. DECISÕES + RECOMENDAÇÃO` · `PARCIAL NO MCODE` | Whoosh + stamps + key clicks |
+| 39,0–43,4s | Payoff | 9 | No frame 1171 vira esmeralda `DECISÃO NA HORA ✓` com luz dourada e selo `PRONTO ✓` | `DECISÃO NA HORA ✓` · `ATUALIZADO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Torre inicial `50 MSGS` dimensionada para não tampar o título `50 MENSAGENS!` no topo de `1080×1920`.
-- [ ] Cartão resumido do `/ketchup` com texto curto por linha e margens laterais livres.
-- [ ] Selo discreto da limitação do Cursor posicionado no rodapé sem colidir com o bloco `SUA DECISÃO`.
+- [x] Telas `CHAT ACUMULADO` e `PRS SEM ORDEM` dimensionadas sem tampar títulos em `1080×1920`.
+- [x] Cartões `3. DECISÕES + RECOMENDAÇÃO` e `PARCIAL NO MCODE` com margens laterais livres.
+- [x] Selo final `DECISÃO NA HORA ✓` e totem `PRONTO ✓` nítidos sem colisão.
