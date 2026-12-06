@@ -3,8 +3,9 @@
 - **Skill:** `teach`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`43.23 s` · `4.31 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [teach.mp4](../../../public/videos/teach.mp4) · [teach-poster.jpg](../../../public/videos/teach-poster.jpg)
+- **Duração medida:** `43.23 s` (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `teach · Diagrama simples e sem palestra`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /teach combina como e por que funciona para ensinar um subsistema em etapas visuais e conversa sob demanda.`
 
@@ -24,14 +25,14 @@
 9. Em poucos passos, você domina o fluxo inteiro sem se afogar em código!
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Bloco enorme `PAGAMENTO (800L)` cai na mesa e o dev pisca com cara de sono | `800 LINHAS? SOCORRO` | Bocejo curto + baque |
-| 4–12s | Problema | 2–3 | Rolo gigante de pergaminho cheio de jargão desenrola até o chão enquanto um cursor tenta ler linha por linha sem sair do lugar | `TEXTÃO CANSA` | Papel desenrolando |
-| 12–31s | Virada `/teach` | 4–8 | Placa `/teach` funde dois feixes (`HOW` + `WHY`) num quadro limpo; aparecem 4 blocos em degraus (`ENTRA` → `FALHA` → `REPETE` → `RESPONDE`) e um cartão de escolha `QUER DETALHAR?` | `1. HOW + WHY` · `2. FLUXO EM ETAPAS` · `3. SOB DEMANDA` | Chime duplo + snap dos blocos |
-| 31–38s | Payoff | 9 | Dev sorri apontando para o diagrama compacto de 4 etapas enquanto o bloco gigante fica organizado embaixo | `ENTENDEU DE PRIMEIRA` | Acorde alegre |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `MÓDULO DE PAGAMENTO` (`2.400 LINHAS!` · `Ninguém tem tempo p/ palestra` · `COMO ENTENDER RÁPIDO?`) | `MÓDULO DE PAGAMENTO` · `2.400 LINHAS!` · `COMO ENTENDER RÁPIDO?` | Pluck atento |
+| 4,7–13,5s | Problema | 2–3 | No escritório, `TEXTÃO COM JARGÃO` e `LINHA POR LINHA` viram alarme vermelho no frame 325: `PERDIDO NOS DETALHES! ✖` / `TRAVADO NO CÓDIGO! ✖` (`DETALHE DEMAIS ✖`, `SEM MAPA MENTAL ✖`) | `EXPLICAR NO MODO ANTIGO` → `PERDIDO NOS DETALHES! ✖` · `TRAVADO NO CÓDIGO! ✖` | Whoosh + batida grave + buzzer |
+| 13,5–33,5s | Virada `/teach` | 4–7 | Na Casa de Explicação (`/teach · ENSINO VISUAL`), `SKILL TEACH` apresenta `1. COMO + PORQUÊ JUNTOS`, `2. PROBLEMA NA PRÁTICA` e `3. FLUXO EM 4 ETAPAS` (`[1] Entra -> [2] Falha -> [3] Retry -> [4] Responde OK ✓`) com `type` no teclado e totem `ENSINO / HOW + WHY / VISUAL` → `4 ETAPAS / DIAGRAMA / PASSO A PASSO` | `SKILL TEACH` · `1. COMO + PORQUÊ JUNTOS` · `2. PROBLEMA NA PRÁTICA` · `3. FLUXO EM 4 ETAPAS` | Whoosh + stamps + key clicks |
+| 33,5–43,2s | Payoff | 8–9 | No frame 1004 vira esmeralda `ESSENCIAL PRIMEIRO ✓` (`FLUXO DOMINADO ✓`) + totem `DOMINADO ✓ / ESSENCIAL / SOB DEMANDA`; no frame 1139 cai selo `PRONTO ✓` sobre o totem com os devs comemorando | `ESSENCIAL PRIMEIRO ✓` · `FLUXO DOMINADO ✓` · `DOMINADO ✓ / PRONTO ✓` | Stamp + chimes cristalinos |
 
 ## Look-Check obrigatório antes do render total
-- [ ] O pergaminho de textão do Ato 2 não cobre o texto superior `TEXTÃO CANSA` ao desenrolar.
-- [ ] Os 4 degraus do fluxo (`ENTRA`, `FALHA`, `REPETE`, `RESPONDE`) distribuídos verticalmente com margem lateral segura em `1080×1920`.
-- [ ] Dev e quadro do diagrama escalonados em profundidade para não cortar nem o personagem nem o cartão `QUER DETALHAR?`.
+- [x] Paineis `TEXTÃO COM JARGÃO` e `LINHA POR LINHA` cabem em `1080×1920` sem sobrepor texto nem personagem durante o shake do alarme.
+- [x] Etapas `[1] Entra -> [2] Falha -> [3] Retry -> [4] Responde OK ✓` e pergunta `Detalhar retry ou resposta?` bem centralizadas dentro das margens.
+- [x] Personagens escalonados em profundidade e fontes `30px+` legíveis em `720×1280` e no totem da sala `teach`.

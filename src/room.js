@@ -190,8 +190,15 @@ export function createRoom(THREE, id, { software = false, reducedMotion = false 
       if (!list.length) { ctx.fillStyle = 'rgba(255,248,232,.55)'; ctx.fillText('nenhuma', 30, y); return y + 30; }
       const shown = list.slice(0, 3);
       for (const other of shown) {
+        const label = '• ' + other;
+        let sz = 18;
+        ink(ctx, sz, 500);
+        while (sz > 13 && ctx.measureText(label).width > w - 54) {
+          sz -= 1;
+          ink(ctx, sz, 500);
+        }
         ctx.fillStyle = pal.light;
-        ctx.fillText('• ' + other, 30, y);
+        ctx.fillText(label, 30, y, w - 54);
         y += 26;
       }
       if (list.length > shown.length) {

@@ -3,8 +3,9 @@
 - **Skill:** `why`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`43.00 s` · `4.33 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [why.mp4](../../../public/videos/why.mp4) · [why-poster.jpg](../../../public/videos/why-poster.jpg)
+- **Duração medida:** `43.00 s` (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `why · História real em commits e PRs`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /why rastreia commits e PRs para explicar por que uma regra existe e separar fato registrado de inferência.`
 
@@ -24,14 +25,14 @@
 9. Antes de apagar um código estranho, descubra por que ele existe!
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Bloco laranja `RETRY x3` pulsa sobre uma linha de checkout com um ponto de interrogação gigante | `BUG OU REGRA?` | Pop inquisitivo |
-| 4–12s | Problema | 2–3 | Lupa passa no código atual e só mostra engrenagens sem história; mão com tesoura aproxima do `RETRY x3` e um alarme vermelho pisca | `CÓDIGO NÃO CONTA` | Tic-tac + alerta |
-| 12–30s | Virada `/why` | 4–7 | Placa `/why` abre linha do tempo em profundidade com nós de `COMMIT` e cartão `PR #142`; destaca citação verde (`FATO NO PR`) separada de etiqueta amarela (`INFERÊNCIA`) | `1. COMMIT + PR` · `2. CITA AUTOR` · `3. FATO VS PALPITE` | Páginas virando + carimbo |
-| 30–37s | Payoff | 8–9 | Tesoura some; bloco `RETRY x3` recebe selo azul `PROTEGE O CLIENTE` e fica firme no checkout | `HISTÓRIA ANTES DO CORTE` | Sino suave de confirmação |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `CHECKOUT · RETRY x3` (`BUG OU REGRA?` · `for (let t = 0; t < 3; t++)` · `POR QUE EXISTE?`) | `CHECKOUT · RETRY x3` · `BUG OU REGRA?` · `POR QUE EXISTE?` | Pluck inquisitivo |
+| 4,7–13,8s | Problema | 2–3 | No escritório, `CÓDIGO ATUAL` (`Mostra COMO roda`) e `APAGAR NO ESCURO` escalam no frame 325 para alarme vermelho `APAGOU REGRA DE NEGÓCIO!` / `QUEBROU VENDA! ✖` (`CLIENTE SEM RETRY ✖`, `COMPRA PERDIDA ✖`, `ROLLBACK! ✖`) | `CÓDIGO NÃO CONTA HISTÓRIA` → `APAGOU REGRA DE NEGÓCIO!` · `QUEBROU VENDA! ✖` | Whoosh + batida grave + buzzer |
+| 13,8–33,5s | Virada `/why` | 4–7 | Na Casa de Explicação (`/why · HISTÓRIA DO GIT`), `SKILL WHY` busca `1. COMMIT + PULL REQUEST` (`$ git log -S "retry < 3"` · `Commit 9a4f · PR #142`), destaca `2. CITA O AUTOR ORIGINAL` e separa `3. FATO VS INFERÊNCIA` (`✓ FATO NO PR` vs `? PALPITE`) com totem `GIT LOG` → `FATO VS / PALPITE` | `SKILL WHY` · `1. COMMIT + PULL REQUEST` · `2. CITA O AUTOR ORIGINAL` · `3. FATO VS INFERÊNCIA` | Whoosh + key clicks + stamps |
+| 33,5–43,0s | Payoff | 8–9 | No frame 1006 vira verde `PROTEGE O CLIENTE ✓` (`HISTÓRIA ANTES DO CORTE!`) + totem `REGRA ✓ / PROTEGIDO`; no frame 1151 luz dourada e selo `PRONTO ✓` sobre o totem | `PROTEGE O CLIENTE ✓` · `HISTÓRIA ANTES DO CORTE!` · `REGRA ✓ / PRONTO ✓` | Stamp + chimes cristalinos |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Os nós da linha do tempo (`COMMIT` e `PR #142`) alinhados ao centro em `1080×1920` sem cortar badges laterais.
-- [ ] Separação visual clara entre `FATO NO PR` e `INFERÊNCIA` sem sobreposição da lupa ou da tesoura.
-- [ ] Texto do gancho `BUG OU REGRA?` sem colisão com o bloco `RETRY x3` em nenhum frame.
+- [x] Painéis de `COMMIT + PR #142` e `FATO VS INFERÊNCIA` alinhados sem cortar texto nem badges laterais em `1080×1920`.
+- [x] Separação visual clara entre `✓ FATO NO PR` e `? PALPITE` e totem `FATO VS / PALPITE / SEPARADO` sem sobreposição de personagens.
+- [x] Gancho `CHECKOUT · RETRY x3` / `BUG OU REGRA?` e card esmeralda `PROTEGE O CLIENTE ✓` nítidos em `720×1280` e no totem da sala `why`.

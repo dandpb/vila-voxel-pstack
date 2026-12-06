@@ -3,8 +3,9 @@
 - **Skill:** `figure-it-out`
 - **Bairro:** Ponte do Paralelismo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~34–38 s (110 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`44.17 s` · `4.38 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [figure-it-out.mp4](../../../public/videos/figure-it-out.mp4) · [figure-it-out-poster.jpg](../../../public/videos/figure-it-out-poster.jpg)
+- **Duração medida:** `44.18 s` de narração / `44.17 s` no MP4 (110 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`, fallback `fíguer it áut,` / `isquíma` / `MiniMáx Côude` em `gen_tts.py`)
 - **Título no catálogo (`videos.js`):** `figure-it-out · Playbook sob medida com rigor`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /figure-it-out separa decisões irreversíveis de passos simples e cria um fluxo verificável com trilha de decisões.`
 
@@ -27,12 +28,12 @@
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
 | Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Bloco gigante `40 ROTAS` cai diante de uma prateleira de moldes vazios onde nenhum encaixa | `NENHUM MOLDE SERVE` | Baque metálico |
-| 4–12s | Problema | 2–3 | À esquerda, fila sem mapa colide; à direita, duas portas: cofre pesado `SCHEMA DB` (mão única) vs porta giratória `BOTÃO UI` (tem volta) | `BANCO: SEM VOLTA` · `TELA: TEM VOLTA` | Porta pesada + gira leve |
-| 12–30s | Virada `/figure-it-out` | 4–8 | Placa `/figure-it-out` acende mapa com linha do tempo: bloco `DONE = 40/40 OK`, escudo de teste montado antes, e cubinhos pequenos passando um por um (1 falha e volta, próximo avança) | `1. RISCO` · `2. TESTE ANTES` · `3. FATIAS` | Cliques de trilha + revert rápido |
-| 30–36s | Payoff | 9 | As 40 rotas viram blocos alinhados ligados por uma fita luminosa de `TRILHA AUDITÁVEL` | `PLANO AUDITÁVEL` | Som de conclusão limpo |
+| 0–3,9s | Gancho | 1 | Monitor na praça exibe `40 ROTAS ANTIGAS` com alerta `NENHUM MOLDE SERVE!` e `E AGORA?` | `40 ROTAS ANTIGAS` · `NENHUM MOLDE SERVE!` · `E AGORA?` | Pluck inocente |
+| 3,9–14,6s | Problema | 2–3 | Comparativo entre `TELA: TEM VOLTA` (`EXAGERADO TRAVA!`) e `SCHEMA DB` (`BANCO: SEM VOLTA!` / `SCHEMA DB: TRAVOU!` no frame 350) | `IMPROVISO OU TRAVA` → `BANCO: SEM VOLTA!` · `DADO PERDIDO ✖` | Whoosh + batida grave + buzzer |
+| 14,6–39,2s | Virada `/figure-it-out` | 4–8 | Na Ponte (`/figure-it-out · SOB MEDIDA`), calibra risco (`1. DONE + CALIBRA RISCO`), cria harness e fatias digitando (`2. TESTE ANTES + FATIAS`), aplica `3. HIPÓTESE + REVERSÃO` e registra limite `parcial` (`4. MODO LOCAL (MCODE)`) | `SKILL FIGURE-IT-OUT` · `1. DONE + CALIBRA RISCO` · `2. TESTE ANTES + FATIAS` · `3. HIPÓTESE + REVERSÃO` · `4. MODO LOCAL (MCODE)` | Whoosh + stamp + key clicks + stamps |
+| 39,2–44,2s | Payoff | 9 | No frame 1177, luz dourada + tela verde `PLANO AUDITÁVEL ✓` + pedestal `40 / 40 ✓ / AUDITÁVEL` + selo `PRONTO ✓` entram em uníssono com devs em Z escalonado | `PLANO AUDITÁVEL ✓` · `SEGURO E AUDITÁVEL!` · `40 / 40 ✓ / AUDITÁVEL` · `PRONTO ✓` | Stamp + chime cristalino |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Comparativo visual `SCHEMA DB` vs `BOTÃO UI` cabe com folga horizontal em `1080×1920` sem cortar rótulos.
-- [ ] Animação da fatia que falha e reverte fica claramente visível no centro sem ser encoberta pelos textos superiores.
-- [ ] Texto `40/40 OK` e `PLANO AUDITÁVEL` bem contrastados para leitura imediata no totem da sala `figure-it-out`.
+- [x] Comparativo visual `TELA: TEM VOLTA` vs `SCHEMA DB` e devs em `Z` (`0.72` / `1.02`) cabem com folga horizontal em `1080×1920` sem cortar rótulos.
+- [x] Efeitos `fxBurst` mantidos acima do painel (`[33.52, 3.68]`) sem cobrir texto em `qa_sheet.jpg`.
+- [x] Texto `PLANO AUDITÁVEL ✓` e `40 / 40 ✓` bem contrastados para leitura imediata no totem da sala `figure-it-out`.

@@ -3,8 +3,9 @@
 - **Skill:** `arena`
 - **Bairro:** Ponte do Paralelismo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`41.87 s` · `4.24 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [arena.mp4](../../../public/videos/arena.mp4) · [arena-poster.jpg](../../../public/videos/arena-poster.jpg)
+- **Duração medida:** `41.88 s` de narração / `41.87 s` no MP4 (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`, fallback `uórk-tri` / `MiniMáx Côude` em `gen_tts.py`)
 - **Título no catálogo (`videos.js`):** `arena · Compete, avalia e enxerta o melhor`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /arena cria critérios claros, compara soluções em pastas separadas e combina as melhores partes numa base vencedora.`
 
@@ -27,12 +28,12 @@
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
 | Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Tela de `Cadastro` pisca travada no botão `FINALIZAR` com dois balões de opinião apontando para lados opostos | `QUAL É O MELHOR?` | Clique travado |
-| 4–12s | Problema | 2–3 | Dois blocos de código colidem no centro tentando se fundir à força e soltam faíscas vermelhas | `MISTURA QUEBRA TUDO` | Batida seca + erro |
-| 12–30s | Virada `/arena` | 4–7 | Painel `/arena` abre placa de `RUBRICA (4 CRITÉRIOS)`; 3 pódios em profundidade (`pasta-a`, `pasta-b`, `pasta-c`) constroem protótipos com divisórias entre eles | `1. RUBRICA` · `2. PASTAS ISOLADAS` · `3. MESMO MODELO` | Gongo de arena + pop |
-| 30–37s | Payoff | 8–9 | Pódio `B` recebe coroa verde e puxa um bloco dourado de `A` e outro de `C`, formando um módulo sólido e alinhado | `CAMPEÃ REFORÇADA` | Encaixe magnético + fanfarra leve |
+| 0–3,5s | Gancho | 1 | Monitor na praça exibe `CADASTRO TRAVADO` com pergunta `QUAL É O MELHOR?` (`FINAL vs PASSO A PASSO`) e `TIME DIVIDIDO!` | `CADASTRO TRAVADO` · `QUAL É O MELHOR?` · `TIME DIVIDIDO!` | Pluck inocente |
+| 3,5–12,7s | Problema | 2–3 | À esquerda, `NO CHUTE` (`SEM CRITÉRIO...` → `APOSTA CEGA! ✖`); à direita, `MISTURA NA MÃO` explode em `FLUXO QUEBROU! ✖` no frame 295 | `DUAS IDEIAS OPOSTAS` → `MISTURA QUEBRA TUDO!` · `FLUXO QUEBROU! ✖` | Whoosh + batida grave + buzzer |
+| 12,7–31,4s | Virada `/arena` | 4–7 | Na Ponte (`/arena · DISPUTA PARALELA`), define `1. RUBRICA (3–6 CRITÉRIOS)`, constrói em `2. PASTAS ISOLADAS` (`pasta-a/`, `pasta-b/`, `pasta-c/`) com dev digitando (`type`), e registra limite `parcial` (`✖ Sem git worktree automático`, `✓ MESMO MODELO EM PASTAS!`) | `SKILL ARENA` · `1. RUBRICA (3–6 CRITÉRIOS)` · `2. PASTAS ISOLADAS` · `3. MODO LOCAL (MCODE)` · `PARCIAL / SÓ LOCAL` | Whoosh + stamp + key clicks + stamp |
+| 31,4–41,9s | Payoff | 8–9 | No frame 943, luz clara + tela verde `CAMPEÃ REFORÇADA ✓` + pedestal `BASE B ✓ / ENXERTO ✓` viram em uníssono; no frame 1093 cai selo `PRONTO ✓` com os dois devs em Z escalonado | `CAMPEÃ REFORÇADA ✓` · `MELHOR BASE + ENXERTO!` · `BASE B ✓ / ENXERTO ✓` · `PRONTO ✓` | Stamp + chime cristalino |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Os 3 pódios (`pasta-a`, `pasta-b`, `pasta-c`) dispostos em diagonal/profundidade (`Z`) sem encostar nas bordas de `1080×1920`.
-- [ ] Placa de `RUBRICA` posicionada no terço superior sem sobrepor a cabeça ou os blocos da base vencedora durante o enxerto.
-- [ ] Texto curto das etiquetas de pasta e do selo `CAMPEÃ REFORÇADA` legível na miniatura do totem da sala `arena`.
+- [x] Colunas `NO CHUTE` / `MISTURA NA MÃO`, cartões `pasta-a/b/c` e devs escalonados em `Z` (`0.72` / `1.02`) cabem dentro das margens de `1080×1920` sem cortar rótulos nem cobrir texto.
+- [x] Efeitos `fxBurst` posicionados fora do letreiro e do pedestal (`[30.72, 1.35]` e `[33.52, 3.68]`) para nunca sobrepor texto em `qa_sheet.jpg`.
+- [x] Etiquetas `pasta-a/b/c`, pedestal `32px+` e selo `CAMPEÃ REFORÇADA ✓` legíveis em `720×1280` e no totem da sala `arena`.

@@ -3,8 +3,9 @@
 - **Skill:** `interrogate`
 - **Bairro:** Ponte do Paralelismo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~36–40 s (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`44.90 s` · `4.47 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [interrogate.mp4](../../../public/videos/interrogate.mp4) · [interrogate-poster.jpg](../../../public/videos/interrogate-poster.jpg)
+- **Duração medida:** `44.90 s` (118 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`, fallback `inté-rrogueite` / `uórk-tri` / `MiniMáx Côude` em `gen_tts.py`)
 - **Título no catálogo (`videos.js`):** `interrogate · Stress test com prova real`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /interrogate coloca adversários para tentar quebrar uma mudança e só aceita falhas reproduzidas com comando real.`
 
@@ -27,12 +28,12 @@
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
 | Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Cofre luminoso `TOKEN CACHE` gira no centro enquanto setas de alerta rondam ao redor | `AGUENTA ATAQUE?` | Zumbido tenso |
-| 4–12s | Problema | 2–3 | Um revisor carimba `LGTM!` de olhos fechados; outro segura balão enorme `ACHO QUE QUEBRA` que explode em fumaça vazia | `LGTM CEGO` · `PALPITE SEM PROVA` | Carimbo fofo + estouro de bolha |
-| 12–31s | Virada `/interrogate` | 4–8 | Placa `/interrogate` fixa card `INTENÇÃO DO DIFF` no topo; 2 robôs adversários disparam comandos no terminal contra o cofre: um gera `FAIL` vermelho reproduzido e fica; outro sem `repro` vira poeira e some | `1. TRAVA INTENÇÃO` · `2. RODA REPRO` · `3. ZERO PALPITE` | Teclado rápido + buzzer de repro + poof |
-| 31–38s | Payoff | 9 | Relatório final limpo exibe apenas `1 BUG PROVADO` (ou card `0 ACHADOS REAIS` ao lado) com log de comando anexado | `SÓ BUG COMPROVADO` | Clique de trava segura |
+| 0–4,5s | Gancho | 1 | Monitor na praça exibe `TOKEN CACHE` com alerta `AGUENTA ATAQUE?` e `TESTAR ANTES DO MERGE!` | `TOKEN CACHE` · `AGUENTA ATAQUE?` · `PR #184 · AuthCache` | Pluck tenso |
+| 4,5–13,8s | Problema | 2–3 | À esquerda, `LGTM CEGO` (`OLHO FECHADO...` → `PASSOU PANO! ✖`); à direita, `PALPITE TEÓRICO` explode em `ERRO EM PROD! ✖` no frame 335 | `REVISÃO SEM PROVA` → `BUG VAI PRA PRODUÇÃO!` · `TOKEN VAZOU ✖` | Whoosh + batida grave + buzzer |
+| 13,8–33,8s | Virada `/interrogate` | 4–8 | Na Ponte (`/interrogate · PROVA REAL`), `1. TRAVA A INTENÇÃO`, atacantes digitam (`type`) e rodam `2. ATAQUE COM REPRO` (`$ npm test token-revoke → FAIL`), e exibe limite `parcial` (`✖ Sem worktree automático`, `✓ EXIGÊNCIA DE PROVA FIRME!`) | `SKILL INTERROGATE` · `1. TRAVA A INTENÇÃO` · `2. ATAQUE COM REPRO` · `3. MODO LOCAL (MCODE)` · `PARCIAL / SÓ LOCAL` | Whoosh + stamp + key clicks + stamp |
+| 33,8–44,9s | Payoff | 9 | No frame 1016, luz clara + painel verde `SÓ BUG COMPROVADO ✓` + pedestal `PROVADO / REPRO ✓` viram em uníssono; no frame 1194 cai selo `PRONTO ✓` | `SÓ BUG COMPROVADO ✓` · `ZERO PALPITE NO ESCURO!` · `PROVADO / REPRO ✓` · `PRONTO ✓` | Stamp + chime cristalino |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Card `INTENÇÃO DO DIFF` no topo respeita a zona segura vertical de `1080×1920` sem colidir com o cofre `TOKEN CACHE`.
-- [ ] Os 2 robôs adversários ficam escalonados em profundidade e dentro das margens laterais ao disparar contra o cofre.
-- [ ] Saída do terminal (`FAIL` vs descartado) com contraste alto e fontes grandes para continuar legível no totem da sala `interrogate`.
+- [x] Colunas `LGTM CEGO` / `PALPITE TEÓRICO` e devs escalonados em `Z` (`0.72` / `1.02`) cabem com folga em `1080×1920` sem colidir nem cobrir texto.
+- [x] Efeitos `fxBurst` posicionados fora do letreiro e do pedestal (`[30.72, 1.35]` e `[33.52, 3.68]`).
+- [x] Terminal `FAIL: token revogado ainda loga!`, pedestal `32px+` e selo `SÓ BUG COMPROVADO ✓` nítidos em `720×1280` e no totem da sala `interrogate`.

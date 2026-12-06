@@ -3,8 +3,9 @@
 - **Skill:** `how`
 - **Bairro:** Casa de Explicação e Contexto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~36–40 s (117 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.8/10 · 2 rodadas)` (`43.33 s` · `4.26 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [how.mp4](../../../public/videos/how.mp4) · [how-poster.jpg](../../../public/videos/how-poster.jpg)
+- **Duração medida:** `43.33 s` (117 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `how · Modelo mental do subsistema`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /how mapeia rota, serviço, banco e sessão para explicar como um subsistema funciona e onde cada código deve morar.`
 
@@ -25,14 +26,14 @@
 9. Você ganha o desenho mental do sistema e já sabe onde mexer!
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Envelope brilhante `MAGIC LINK` flutua sobre uma caixa escura com ponto de interrogação | `COMO ISSO RODA?` | Whoosh curioso |
-| 4–12s | Problema | 2–3 | Personagem abre 6 pastas flutuantes perdidas e tenta enfiar um módulo novo numa caixa solta `helpers_3` que balança | `CAÇA-ARQUIVOS` · `LUGAR ERRADO` | Gavetas batendo + alerta |
-| 12–31s | Virada `/how` | 4–8 | Placa `/how` acende uma lanterna `EXPLORE` que ilumina 4 estações verticais ligadas por cabo luminoso: `ROTA` → `SERVIÇO` → `BANCO` → `COOKIE`; seta aponta para a estação dona | `1. TRAJETO` · `2. ORDEM E ESTADO` · `3. DONO CERTO` | Pulsos em cascata |
-| 31–38s | Payoff | 9 | Caixa escura vira maquete transparente limpa; personagem encaixa a peça nova exatamente no módulo certo com clique verde | `MODELO MENTAL PRONTO` | Encaixe limpo |
+| 0–4,0s | Gancho | 1 | Monitor na praça exibe `MAGIC LINK` (`COMO ISSO RODA?` · `Clique -> Token -> Cookie` · `PROJETO NOVO!`) | `MAGIC LINK` · `COMO ISSO RODA?` · `PROJETO NOVO!` | Pluck curioso |
+| 4,0–13,0s | Problema | 2–3 | No escritório, `PASTA A PASTA` (`SEM O FLUXO...`) e `ONDE COLOCAR?` escalam para alarme vermelho `CÓDIGO NO LUGAR ERRADO!` e `LUGAR ERRADO! ✖` (`helpers_2/ ✖`, `DUPLICADO ✖`, `SEM PADRÃO ✖`) | `CAÇA-ARQUIVOS NO CHUTE` → `CÓDIGO NO LUGAR ERRADO!` · `LUGAR ERRADO! ✖` | Whoosh + batida grave + buzzer |
+| 13,0–38,7s | Virada `/how` | 4–8 | Na Casa de Explicação (`/how · MODELO MENTAL`), `SKILL HOW` apresenta `1. TRAJETO COMPLETO` (`ROTA -> SERVIÇO -> BANCO -> COOKIE`), `2. ORDEM E ESTADO`, `3. DONO DO CÓDIGO NOVO` (`src/auth/session.ts`) e limite `4. MODO LOCAL (MCODE)` (`PARCIAL / SÓ LOCAL`) | `SKILL HOW` · `1. TRAJETO COMPLETO` · `2. ORDEM E ESTADO` · `3. DONO DO CÓDIGO NOVO` · `4. MODO LOCAL (MCODE)` · `EXPLORE` | Whoosh + key clicks + stamps |
+| 38,7–43,3s | Payoff | 9 | Luz dourada + painel verde `MODELO MENTAL PRONTO ✓` + `DONO CERTO DEFINIDO!` + totem `MAPA ✓ / DONO OK ✓` e selo `PRONTO ✓` caindo sobre o totem (f1160) | `MODELO MENTAL PRONTO ✓` · `DONO CERTO DEFINIDO!` · `MAPA ✓ / PRONTO ✓` | Stamp + chime cristalino |
 
 ## Look-Check obrigatório antes do render total
-- [ ] As 4 estações verticais (`ROTA`, `SERVIÇO`, `BANCO`, `COOKIE`) cabem com folga entre o título superior e o rodapé em `1080×1920`.
-- [ ] O personagem em destaque no Ato 2 e Ato 4 não tampa as setas do diagrama nem o texto `DONO CERTO`.
-- [ ] Rótulos das estações em caixa alta e fonte grossa para leitura clara no totem da sala `how`.
+- [x] As 4 estações do trajeto (`ROTA`, `SERVIÇO`, `BANCO`, `COOKIE`) cabem com folga entre o título superior e o rodapé em `1080×1920`.
+- [x] Personagens escalonados em profundidade (`Z = 0.72` / `1.02`) e `fxBurst` externos sem tampar textos nem o totem `EXPLORE`.
+- [x] Rótulos em caixa alta, contraste reforçado e fontes `32px+` nítidos em `720×1280` e no totem da sala `how`.
