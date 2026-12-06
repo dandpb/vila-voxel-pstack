@@ -15,6 +15,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como /poteto-mode escolhe o playbook certo, exige evidência real antes de editar e entrega respostas curtas e verificadas.',
     aspect: '9/16',
   },
+  architect: {
+    src: './videos/architect.mp4',
+    poster: './videos/architect-poster.jpg',
+    title: 'architect · Desenha antes de codar',
+    note: 'Curta animado (9:16) mostrando como /architect compara duas formas de módulo antes da implementação para evitar condicionais espalhadas no checkout.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {

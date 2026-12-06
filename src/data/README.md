@@ -14,7 +14,7 @@ Static catalog, usage-example, and skill-video data layer for the 60-skill ecosy
 - `[skills.js:ARESTAS]` — Exported array of 45 directed edge objects (`{ de, para, tipo, nota }`) with `tipo` in `'invoca' | 'alimenta' | 'substitui' | 'exige'`.
 - `[skills.js:PLAYBOOKS]` — Exported array of 22 playbook objects (`{ id, nome, pt }`).
 - `[skills.js:RESUMO]` — Exported summary object `{ total: 60, sim: 37, parcial: 22, nao: 1, blocos: 7, arestas: 45 }`.
-- `[videos.js:VIDEOS]` — Exported dictionary keyed by skill ID mapping to `{ src: string, poster?: string, title: string, note: string, aspect: '9/16' | '16/9' }` (currently registers `tdd` and `poteto-mode` pointing to `./videos/<id>.mp4` and `./videos/<id>-poster.jpg`).
+- `[videos.js:VIDEOS]` — Exported dictionary keyed by skill ID mapping to `{ src: string, poster?: string, title: string, note: string, aspect: '9/16' | '16/9' }` (currently registers `tdd`, `poteto-mode`, and `architect` pointing to `./videos/<id>.mp4` and `./videos/<id>-poster.jpg`).
 - `[videos.js:videoDe]` — Exported function `videoDe(id)` returning `VIDEOS[id] || null`.
 
 ## Invariants

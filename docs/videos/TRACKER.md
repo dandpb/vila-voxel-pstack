@@ -6,8 +6,8 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 ## Progresso Geral
 
 - **Total de skills:** `60` (`37 sim`, `22 parcial`, `1 nao` no MiniMax Code)
-- **Publicados na Vila (`[✅]`):** `2 / 60` (`tdd`, `poteto-mode`)
-- **Roteiros em revisão (`[~]`):** `58 / 60` (restante das Ondas 1 a 7 — **100% dos 60 roteiros escritos e auditados**)
+- **Publicados na Vila (`[✅]`):** `3 / 60` (`tdd`, `poteto-mode`, `architect`)
+- **Roteiros em revisão (`[~]`):** `57 / 60` (restante das Ondas 1 a 7 — **100% dos 60 roteiros escritos e auditados**)
 - **Roteiros aprovados aguardando render (`[✓]`):** `0 / 60`
 - **Renderizados aguardando integração (`[▶]`):** `0 / 60`
 - **Pendentes de roteiro (`[ ]`):** `0 / 60`
@@ -36,7 +36,7 @@ Fecha a "jornada típica" de 5 skills destacada no mapa de interações (`poteto
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `poteto-mode` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.38 MB)** | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
-| `architect` | Ponte do Paralelismo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/architect.md](./scripts/architect.md) |
+| `architect` | Ponte do Paralelismo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (5.27 MB)** | [scripts/architect.md](./scripts/architect.md) |
 | `blast-radius` | Laboratório de Verificação | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/blast-radius.md](./scripts/blast-radius.md) |
 | `unslop` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/unslop.md](./scripts/unslop.md) |
 
@@ -158,3 +158,4 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `2026-12-05` | Piloto `tdd` renderizado (`5.63 MB`, `39.47 s`, `-14.9 LUFS`), integrado na sala 3D + modal 9:16 e aprovado na Rodada 4 (`5.6 → 9.3/10`). Criados [PLAYBOOK.md](./PLAYBOOK.md), este `TRACKER.md`, ficha `tdd.md` e os **4 roteiros da Onda 1** (`poteto-mode`, `architect`, `blast-radius`, `unslop`). | `1/60` publicado · `4/60` roteiros prontos para revisão · `55/60` pendentes | Revisar Onda 1 ou continuar redigindo as Ondas 2 a 7. |
 | `2026-12-05` | Escritos e auditados os **55 roteiros restantes** (Ondas 2 a 7) em paralelo via `script-writer`: média de ~116 palavras por vídeo, todos respeitando falas limpas para TTS, limitações reais `sim`/`parcial`/`nao`, storyboards 9:16 e Look-Check. | `1/60` publicado · `59/60` roteiros prontos para revisão (**60/60 roteiros concluídos**, `0` pendentes) | Revisar/ajustar os roteiros que quiser; em seguida marcar os aprovados como `[✓]` e iniciar a renderização espaçada em lote pela **Onda 1** (`poteto-mode`, `architect`, `blast-radius`, `unslop`) seguindo as Etapas 2–7 do [PLAYBOOK.md](./PLAYBOOK.md). |
 | `2026-12-06` | Vídeo #1 da Onda 1 (`poteto-mode`) gerado (`37.67 s`, `4.38 MB`, `-14.9 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Torre do Modo + modal 9:16. | `2/60` publicados (`tdd`, `poteto-mode`) · `58/60` roteiros em revisão | Renderizar próximo da Onda 1: `architect`, depois `blast-radius` e `unslop`. |
+| `2026-12-06` | Vídeo #2 da Onda 1 (`architect`) gerado (`43.70 s`, `5.27 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Ponte do Paralelismo + modal 9:16. | `3/60` publicados (`tdd`, `poteto-mode`, `architect`) · `57/60` roteiros em revisão | Renderizar próximo da Onda 1: `blast-radius`, depois `unslop`. |
