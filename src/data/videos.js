@@ -36,6 +36,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como /unslop remove jargão vazio, elogio de robô e travessões em excesso mantendo o sentido real do texto.',
     aspect: '9/16',
   },
+  swarm: {
+    src: './videos/swarm.mp4',
+    poster: './videos/swarm-poster.jpg',
+    title: 'swarm · Trabalhadores paralelos com relatório único',
+    note: 'Curta animado (9:16) mostrando como /swarm define o critério de pronto, divide 12 rotas da API em fatias paralelas e consolida tudo numa única tabela.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {

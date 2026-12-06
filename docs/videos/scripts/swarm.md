@@ -3,8 +3,9 @@
 - **Skill:** `swarm`
 - **Bairro:** Ponte do Paralelismo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (112 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado` (`42.37 s` · `4.20 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [swarm.mp4](../../../public/videos/swarm.mp4) · [swarm-poster.jpg](../../../public/videos/swarm-poster.jpg)
+- **Duração medida:** `42.36 s` de narração / `42.37 s` no MP4 (112 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`, fallback `suôrme` / `MiniMáx Côude` em `gen_tts.py`)
 - **Título no catálogo (`videos.js`):** `swarm · Trabalhadores paralelos com relatório único`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /swarm define o critério de pronto, divide 12 rotas da API em fatias paralelas e consolida tudo numa única tabela.`
 
@@ -27,12 +28,12 @@
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
 | Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Pilha vertical de 12 cartões `API /route` gira acima de um relógio de deploy pulsando | `12 ROTAS SEM AUTH?` | Alarme curto |
-| 4–12s | Problema | 2–3 | À esquerda, 1 robô tenta carregar os 12 cartões e tropeça; à direita, 4 robôs jogam folhas de log soltas que cobrem a mesa | `1 LENTO` · `SOLTO VIRA CAOS` | Papel voando + erro |
-| 12–30s | Virada `/swarm` | 4–7 | Placa `/swarm` fixa carimbo `PASS / ISSUES / BLOCKED`; 4 robôs em profundidade recebem 3 cartões cada em caixas coloridas locais (sem ícone de nuvem) e entregam fichas limpas | `1. CRITÉRIO` · `2. 4 FATIAS` · `3. SÓ LOCAL` | Carimbo + cliques rápidos |
-| 30–37s | Payoff | 8–9 | As 4 fichas se encaixam numa única tabela luminosa central com 12 linhas curtas e status verde/amarelo | `1 RELATÓRIO ÚNICO` | Acorde limpo de sucesso |
+| 0–4,4s | Gancho | 1 | Monitor na praça exibe pilha de `12 ROTAS DA API` com alerta `AUDITAR AUTH!` e prazo `ANTES DO DEPLOY!` | `12 ROTAS DA API` · `AUDITAR AUTH!` · `ANTES DO DEPLOY!` | Pluck inocente |
+| 4,4–13,2s | Problema | 2–3 | À esquerda, `1 EM FILA` (`MUITO LENTO...` → `PERDE O FOCO! ✖`); à direita, `RODANDO SOLTO` estoura em `CAOS DE TEXTO! ✖` no frame 310 | `1 AGENTE EM FILA` → `SOLTO VIRA CAOS!` · `CAOS DE TEXTO! ✖` | Whoosh + batida grave + buzzer |
+| 13,2–32,0s | Virada `/swarm` | 4–7 | Na Ponte (`/swarm · PARALELISMO`), exibe regra `PASS / ISSUES / BLOCKED`, divide `4 FATIAS FECHADAS` com dev digitando (`type`), e registra limite `parcial` no MiniMax Code (`✖ Sem environment: cloud`, `✖ Sem model slug nomeado`, `✓ MESMA DIVISÃO LOCAL!`) | `SKILL SWARM` · `1. REGRA DE PRONTO` · `2. 4 FATIAS FECHADAS` · `3. MODO LOCAL (MCODE)` · `PARCIAL / SÓ LOCAL` | Whoosh + stamp + key clicks + stamp |
+| 32,0–42,4s | Payoff | 8–9 | No frame 960, luz clara + tabela única `1 RELATÓRIO ÚNICO ✓` + pedestal `12 / 12 / TABELA ✓` viram em uníssono; no frame 1104 cai selo `PRONTO ✓` com os dois devs em Z escalonado | `1 RELATÓRIO ÚNICO ✓` · `12 ROTAS · 1 TABELA` · `12 / 12 / TABELA ✓` · `PRONTO ✓` | Stamp + chime cristalino |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Os 12 cartões de rota e os 4 robôs escalonados em profundidade (`Z`) cabem dentro das margens laterais de `1080×1920` sem cortar braços ou texto.
-- [ ] Nenhum papel de log voador do Ato 2 cruza na frente do card de texto superior (`SOLTO VIRA CAOS`).
-- [ ] A tabela final consolidada usa colunas curtas (`ROTA | STATUS`) legíveis tanto em `720×1280` quanto no totem da sala `swarm`.
+- [x] Colunas `1 EM FILA` / `RODANDO SOLTO` e os devs escalonados em `Z` (`0.72` / `1.02`) cabem nas margens laterais de `1080×1920` sem cortes nem oclusão de texto.
+- [x] Efeitos `fxBurst` mantidos acima do painel (`y = FLOOR + 3.35..3.45`) sem cruzar nenhum card ou monitor lateral em `qa_sheet.jpg`.
+- [x] Tabela final consolidada usa colunas curtas (`ROTA | STATUS`) e pedestal `32px+` legíveis em `720×1280` e no totem 3D.
