@@ -3,8 +3,9 @@
 - **Skill:** `no-comments`
 - **Bairro:** Oficina de Código e Texto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~36–40 s (121 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.7/10 · 1 rodada)` (`43.37 s` · `4.18 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [no-comments.mp4](../../../public/videos/no-comments.mp4) · [no-comments-poster.jpg](../../../public/videos/no-comments-poster.jpg)
+- **Duração medida:** `43.37 s` (121 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `no-comments · Limpa código antes do review`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /no-comments apaga comentários falsos e converte avisos do tipo do not remove em checagens verificáveis, explicando a falta do subagente do Cursor.`
 
@@ -25,14 +26,14 @@
 9. Comentário falso sai; regra séria vira checagem automática.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Etiqueta verde `"AUMENTA O BUFFER"` colada numa caixa de código escrita `formatDate()` | `COMENTÁRIO QUE MENTE` | Buzzer de mentira |
-| 4–12s | Problema | 2 | Corrente com placa `"DO NOT REMOVE"` prende uma engrenagem parada enquanto dois devs coçam a cabeça | `AVISO MISTERIOSO` | Corrente rangendo |
-| 12–31s | Virada `/no-comments` | 3–8 | Pente `/no-comments` arranca etiqueta falsa do diff; aponta lanterna `/why` na corrente, revela o motivo e oferece 3 travas (`TIPO`, `TESTE`, `LINT CI`); após joinha do dev, instala `TESTE` no lugar da corrente; nota discreta `SEM SUBAGENTE COMMENT-SICKO` | `1. CONFIRA O DIFF` · `2. RODA /WHY` · `3. VIRA CHECK` | Rasgo de etiqueta + clique de trava |
-| 31–39s | Payoff | 9 | Código limpo sem etiquetas inúteis e sinal verde `TESTE ATIVO` ao lado | `CÓDIGO LIMPO E SEGURO` | Ding limpo |
+| 0–4,9s | Gancho | 1 | Monitor na praça exibe `AUMENTA O BUFFER?` (`NO FORMATDATE()?!` · `Comentário mente sobre código` · `E O “DO NOT REMOVE”?`) | `AUMENTA O BUFFER?` · `NO FORMATDATE()?!` | Pluck atento |
+| 4,9–9,1s | Problema | 2 | No escritório, `MENTIRA NO DIFF` e `DO NOT REMOVE` escalam no frame 201 para alarme vermelho `ENGANA A REVISÃO! ✖` / `TRAVADO NO ESCURO! ✖` | `COMENTÁRIO FALSO OU PRESO` → `ENGANA A REVISÃO! ✖` | Whoosh + batida grave + buzzer |
+| 9,1–38,6s | Virada `/no-comments` | 3–8 | Na Oficina (`/no-comments · OFICINA`), exibe `SKILL NO-COMMENTS`, `1. PENTE FINO NO DIFF`, `2. RODA /WHY NA TRAVA` (`Tipo \| Teste \| Lint CI ✓`) e `3. MODO LOCAL (MCODE)` (`✖ Sem comment-sicko do Cursor`), com totem `PARCIAL / NA SESSÃO / MESMA REGRA` | `SKILL NO-COMMENTS` · `1. PENTE FINO NO DIFF` · `2. RODA /WHY NA TRAVA` · `3. MODO LOCAL (MCODE)` | Whoosh + key clicks + stamps |
+| 38,6–43,4s | Payoff | 9 | No frame 1159 vira esmeralda `CÓDIGO LIMPO ✓` (`Regra séria vira teste no CI ✓` · `CHECAGEM AUTOMÁTICA ✓`) + selo `PRONTO ✓` | `CÓDIGO LIMPO ✓` · `CHECAGEM AUTOMÁTICA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Etiqueta `"AUMENTA O BUFFER"` e caixa `formatDate()` grandes e sem sobrepor o título `COMENTÁRIO QUE MENTE`.
-- [ ] Os 3 botões de trava (`TIPO`, `TESTE`, `LINT CI`) dispostos com margem horizontal segura em `1080×1920`.
-- [ ] Nota `SEM SUBAGENTE COMMENT-SICKO` posicionada na faixa inferior sem colidir com o card `CÓDIGO LIMPO E SEGURO`.
+- [x] Monitor `NO FORMATDATE()?!` e cabeçalho sem sobrepor texto nem atores em `1080×1920`.
+- [x] Painel `2. RODA /WHY NA TRAVA` (`Tipo | Teste | Lint CI ✓`) centralizado com margem segura em toda a cena.
+- [x] Aviso de modo local `PARCIAL / NA SESSÃO` e card `CÓDIGO LIMPO ✓` legíveis no totem da sala `no-comments`.

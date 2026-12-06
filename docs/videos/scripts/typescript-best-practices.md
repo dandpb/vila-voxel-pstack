@@ -3,8 +3,9 @@
 - **Skill:** `typescript-best-practices`
 - **Bairro:** Oficina de Código e Texto
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~34–38 s (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.7/10 · 1 rodada)` (`41.97 s` · `4.13 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [typescript-best-practices.mp4](../../../public/videos/typescript-best-practices.mp4) · [typescript-best-practices-poster.jpg](../../../public/videos/typescript-best-practices-poster.jpg)
+- **Duração medida:** `41.97 s` (113 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `typescript-best-practices · Erro no tipo, não em produção`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /typescript-best-practices troca default silencioso por never exaustivo e substitui casting as Order por parse de schema.`
 
@@ -23,14 +24,14 @@
 8. Erro pego no compilador não derruba cliente em produção.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Bloco roxo `ESTADO 5` cai no funil de um `switch` e some num alçapão escrito `default` | `SUMIU NO DEFAULT` | Queda no alçapão |
-| 4–12s | Problema | 2 | Pacote quebrado passa pela catraca aberta com crachá falso `as Order` e acende sirene de produção | `AS ORDER CEGO` | Sirene curta + erro |
-| 12–30s | Virada `/typescript-best-practices` | 3–7 | Escudo azul `/typescript-best-practices` fecha o alçapão com placa `never` (compilador aponta linha vermelha na hora) e troca o crachá da porta por scanner `unknown` + `parseOrder()` | `1. UNIÃO + NEVER` · `2. UNKNOWN NA PORTA` · `3. SCHEMA VALIDA` | Trava metálica + bip de scanner |
-| 30–37s | Payoff | 8 | Código compila verde apenas após tratar o 5º estado; pacote inválido para na porta com erro claro | `TRAVA NO COMPILADOR` | Ding cristalino |
+| 0–5,2s | Gancho | 1 | Monitor na praça exibe `SUMIU NO DEFAULT!` (`NOVO ESTADO DE UPLOAD` · `Switch engoliu em silêncio` · `E O JSON QUEBRADO?`) | `SUMIU NO DEFAULT!` · `NOVO ESTADO DE UPLOAD` | Pluck atento |
+| 5,2–10,7s | Problema | 2 | No escritório, `DEFAULT SILENCIOSO` e `RES.JSON() AS ORDER` escalam no frame 230 para `EXPLODIU EM PRODUÇÃO! ✖` / `INVADIU PRODUÇÃO! ✖` | `SEM TRAVA NO COMPILADOR` → `EXPLODIU EM PRODUÇÃO! ✖` | Whoosh + batida grave + buzzer |
+| 10,7–38,0s | Virada `/typescript-best-practices` | 3–7 | Na Oficina (`/typescript-best-practices`), exibe `SKILL TYPESCRIPT`, `1. UNIÃO + NEVER`, `2. UNKNOWN NA PORTA` (personagem digita no teclado), `3. PARSER COM SCHEMA` (`OrderSchema.parse`) e vira esmeralda `TRAVADO NO TIPO ✓` no frame 975 | `SKILL TYPESCRIPT` · `1. UNIÃO + NEVER` · `2. UNKNOWN NA PORTA` · `3. PARSER COM SCHEMA` · `TRAVADO NO TIPO ✓` | Whoosh + key clicks + chimes |
+| 38,0–42,0s | Payoff | 8 | No frame 1141 luz dourada + `ZERO CRASH EM PRODUÇÃO ✓` + totem `COMPILA / SEGURO ✓` e selo `PRONTO ✓` | `TRAVADO NO TIPO ✓` · `ZERO CRASH EM PRODUÇÃO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Blocos de código curtos (`kind`, `never`, `unknown`) centralizados com folga lateral sem cortar caracteres em `1080×1920`.
-- [ ] Sirene de produção e pacote quebrado no Ato 2 posicionados abaixo do título `AS ORDER CEGO`.
-- [ ] Selo final `TRAVA NO COMPILADOR` legível mesmo no tamanho reduzido do totem da sala `typescript-best-practices`.
+- [x] Blocos de código curtos (`type State = ...`, `unknown`, `OrderSchema.parse`) centralizados com folga lateral sem cortar caracteres em `1080×1920`.
+- [x] Impacto vermelho do Ato 2 e painéis roxos posicionados sem sobrepor personagens nem bordas.
+- [x] Selo final `TRAVADO NO TIPO ✓` / `PRONTO ✓` nítido em `720×1280` e no totem da sala `typescript-best-practices`.

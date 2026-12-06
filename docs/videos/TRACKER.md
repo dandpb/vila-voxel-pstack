@@ -6,8 +6,8 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 ## Progresso Geral
 
 - **Total de skills:** `60` (`37 sim`, `22 parcial`, `1 nao` no MiniMax Code)
-- **Publicados na Vila (`[✅]`):** `12 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`, `swarm`, `arena`, `interrogate`, `figure-it-out`, `how`, `why`, `teach`)
-- **Roteiros em revisão (`[~]`):** `48 / 60` (Ondas 3 a 7 — **100% dos 60 roteiros escritos e auditados**)
+- **Publicados na Vila (`[✅]`):** `22 / 60` (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`, `swarm`, `arena`, `interrogate`, `figure-it-out`, `how`, `why`, `teach`, `poteto-help`, `setup-pstack`, `automate-me`, `reflect`, `correct`, `sharpen`, `typescript-best-practices`, `technical-writing`, `no-prose`, `no-comments` — **Ondas 1, 2 e 3 100% concluídas**)
+- **Roteiros em revisão (`[~]`):** `38 / 60` (Ondas 4 a 7 — **100% dos 60 roteiros escritos e auditados**)
 - **Roteiros aprovados aguardando render (`[✓]`):** `0 / 60`
 - **Integrados aguardando revisão independente (`[▶]`):** `0 / 60`
 - **Pendentes de roteiro (`[ ]`):** `0 / 60`
@@ -64,16 +64,16 @@ Configuração de fluxo pessoal, roteamento, TypeScript, documentação e limpez
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `poteto-help` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/poteto-help.md](./scripts/poteto-help.md) |
-| `setup-pstack` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/setup-pstack.md](./scripts/setup-pstack.md) |
-| `automate-me` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/automate-me.md](./scripts/automate-me.md) |
-| `reflect` | Torre do Modo | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/reflect.md](./scripts/reflect.md) |
-| `correct` | Torre do Modo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/correct.md](./scripts/correct.md) |
-| `sharpen` | Torre do Modo | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/sharpen.md](./scripts/sharpen.md) |
-| `typescript-best-practices` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/typescript-best-practices.md](./scripts/typescript-best-practices.md) |
-| `technical-writing` | Oficina de Código e Texto | `sim` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/technical-writing.md](./scripts/technical-writing.md) |
-| `no-prose` | Oficina de Código e Texto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/no-prose.md](./scripts/no-prose.md) |
-| `no-comments` | Oficina de Código e Texto | `parcial` | ✅ | ⬜ | ⬜ | ⬜ | `[~]` Roteiro em revisão | [scripts/no-comments.md](./scripts/no-comments.md) |
+| `poteto-help` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.05 MB · 9.6/10)** | [scripts/poteto-help.md](./scripts/poteto-help.md) |
+| `setup-pstack` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.19 MB · 9.6/10)** | [scripts/setup-pstack.md](./scripts/setup-pstack.md) |
+| `automate-me` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.91 MB · 9.6/10)** | [scripts/automate-me.md](./scripts/automate-me.md) |
+| `reflect` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.06 MB · 9.6/10)** | [scripts/reflect.md](./scripts/reflect.md) |
+| `correct` | Torre do Modo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.96 MB · 9.6/10)** | [scripts/correct.md](./scripts/correct.md) |
+| `sharpen` | Torre do Modo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.18 MB · 9.6/10)** | [scripts/sharpen.md](./scripts/sharpen.md) |
+| `typescript-best-practices` | Oficina de Código e Texto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.13 MB · 9.7/10)** | [scripts/typescript-best-practices.md](./scripts/typescript-best-practices.md) |
+| `technical-writing` | Oficina de Código e Texto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.04 MB · 9.7/10)** | [scripts/technical-writing.md](./scripts/technical-writing.md) |
+| `no-prose` | Oficina de Código e Texto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.24 MB · 9.7/10)** | [scripts/no-prose.md](./scripts/no-prose.md) |
+| `no-comments` | Oficina de Código e Texto | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.18 MB · 9.7/10)** | [scripts/no-comments.md](./scripts/no-comments.md) |
 
 ---
 
@@ -164,3 +164,4 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `2026-12-06` | Vídeo #1 da Onda 2 (`swarm`) gerado (`42.37 s`, `4.20 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e validado na sala 3D da Ponte do Paralelismo + modal 9:16. | `6/60` publicados (`tdd`, `poteto-mode`, `architect`, `blast-radius`, `unslop`, `swarm`) · `54/60` roteiros em revisão | Renderizar próximo da Onda 2: `arena`, depois `interrogate`... |
 | `2026-12-06` | Vídeo #2 da Onda 2 (`arena`) gerado (`41.87 s`, `4.24 MB`, `-14.6 LUFS`, `0` freeze/black), integrado em `src/data/videos.js` e revalidado na sala 3D após ajuste de auto-shrink no painel `COM QUEM CONVERSA` em `src/room.js` (aguardando R2 independente após cota 429). | `6` aprovados/commitados + `arena` (R2 pendente) | Rodar revisão independente em lote + commit ao resetar a cota. |
 | `2026-12-06` | Onda 2 concluída e aprovada em lote via `/critico-otimizacao-entrega` (`8.5 → 9.8/10` em 2 rodadas com avaliador independente `research`): `arena` (4.24 MB), `interrogate` (4.47 MB), `figure-it-out` (4.38 MB), `how` (4.26 MB), `why` (4.33 MB) e `teach` (4.31 MB) — **100% da Onda 2 (7/7)** validada nas 6 salas 3D + 6 modais `9:16` + `npm run check`/`npm run build`. | `12/60` publicados (**Ondas 1 e 2 100% concluídas** · `6` commitados + `6` prontos para commit/push na `main`) · `48/60` roteiros em revisão | Commitar e enviar o lote da Onda 2 na `main`; iniciar a Onda 3. |
+| `2026-12-06` | **Onda 3 100% concluída (10/10)** e aprovada em revisão independente via `/critico-otimizacao-entrega`: Sub-lote 3A Torre do Modo (`8.4 → 9.6/10`, 2 rodadas: `poteto-help`, `setup-pstack`, `automate-me`, `reflect`, `correct`, `sharpen`) + Sub-lote 3B Oficina de Código e Texto (`9.7/10`, 1 rodada: `typescript-best-practices`, `technical-writing`, `no-prose`, `no-comments`), com 20 capturas no navegador + `npm run check`/`npm run build` limpos. | `22/60` publicados (**Ondas 1, 2 e 3 100% concluídas**) · `38/60` roteiros em revisão | Iniciar Onda 4 — Verificação Avançada & Contexto (`13` skills). |

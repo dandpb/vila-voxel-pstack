@@ -3,8 +3,9 @@
 - **Skill:** `no-prose`
 - **Bairro:** Oficina de Código e Texto
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~36–40 s (122 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.7/10 · 1 rodada)` (`43.63 s` · `4.24 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [no-prose.mp4](../../../public/videos/no-prose.mp4) · [no-prose-poster.jpg](../../../public/videos/no-prose-poster.jpg)
+- **Duração medida:** `43.63 s` (122 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `no-prose · Troca prosa por trava`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /no-prose converte instruções repetidas de AGENTS.md em lint real e poda texto sem efeito, apontando limites de pastas do Cursor e judge cego.`
 
@@ -24,14 +25,14 @@
 8. Menos texto ignorado e mais regra que a própria máquina garante.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Mural `AGENTS.md` com 10 carimbos `"NÃO GRAVE NO BANCO"` enquanto bot grava direto no cilindro do banco | `10X NO MANUAL E IGNOROU` | Alarme + erro |
-| 4–12s | Problema | 2 | Barra de contexto enche com pergaminhos de texto pesado empurrando o código para fora da mesa | `PROSA GASTA CONTEXTO` | Som de peso + rangido |
-| 12–31s | Virada `/no-prose` | 3–7 | Tesoura `/no-prose` separa blocos em `MECÂNICO` → vira bloco de `LINT` vermelho que barra o bot na hora; compara `TEXTO CHEIO` vs `MÍNIMO` em tarefa real; selo lateral indica `SEM .cursor/rules · SEM JUDGE` | `1. CLASSIFICA` · `2. VIRA LINT` · `3. PODA O RESTO` | Corte seco + trava de lint |
-| 31–39s | Payoff | 8 | Pergaminho gigante encolhe para um cartão fino de 3 frases ao lado do lint ativo | `MENOS PROSA. MAIS TRAVA.` | Ding verde |
+| 0–5,1s | Gancho | 1 | Monitor na praça exibe `10X NO MANUAL...` (`E ELE IGNOROU DE NOVO!` · `“Não grave direto no banco”` · `GASTOU CONTEXTO À TOA!`) | `10X NO MANUAL...` · `GASTOU CONTEXTO À TOA!` | Pluck alerta |
+| 5,1–10,0s | Problema | 2 | No escritório, `AGENTS.MD LOTADO` e `SEM TESTE DE EFEITO` viram alarme vermelho no frame 219: `INSTRUÇÃO IGNORADA! ✖` / `MÁQUINA PASSOU BATIDO! ✖` | `PROSA SEM TRAVA REAL` → `INSTRUÇÃO IGNORADA! ✖` | Whoosh + batida grave + buzzer |
+| 10,0–39,2s | Virada `/no-prose` | 3–7 | Na Oficina (`/no-prose · OFICINA`), exibe `SKILL NO-PROSE`, `1. SEPARA CADA FRASE`, `2. MECÂNICO VIRA LINT` e `3. TESTA CHEIO VS MÍNIMO` (`PARCIAL: SEM JUDGE EXTERNO`) com totem `PARCIAL / AGENTS + / CLAUDE` | `SKILL NO-PROSE` · `1. SEPARA CADA FRASE` · `2. MECÂNICO VIRA LINT` · `3. TESTA CHEIO VS MÍNIMO` | Whoosh + key clicks + stamps |
+| 39,2–43,6s | Payoff | 8 | No frame 1177 vira esmeralda `MENOS PROSA ✓` (`✖ Sem .cursor/rules nem judge` · `ZERO INSTRUÇÃO INÚTIL ✓`) + selo `PRONTO ✓` | `MENOS PROSA ✓` · `ZERO INSTRUÇÃO INÚTIL ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Cilindro do banco e mural `AGENTS.md` posicionados em profundidade (`Z`) para não espremer as laterais em `1080×1920`.
-- [ ] Comparativo `TEXTO CHEIO` vs `MÍNIMO` e selo de limite (`SEM .cursor/rules · SEM JUDGE`) com espaço vertical claro entre eles.
-- [ ] Cartão fino final e ícone de `LINT` legíveis também no totem da sala `no-prose`.
+- [x] Colunas `AGENTS.MD LOTADO` e `SEM TESTE DE EFEITO` espaçadas sem colidir no shake de alarme em `1080×1920`.
+- [x] Cards `2. MECÂNICO VIRA LINT` e `3. TESTA CHEIO VS MÍNIMO` (`PARCIAL: SEM JUDGE EXTERNO`) bem enquadrados sem cobrir totem.
+- [x] Card final `MENOS PROSA ✓` e status `PARCIAL / AGENTS + / CLAUDE` legíveis no totem da sala `no-prose`.

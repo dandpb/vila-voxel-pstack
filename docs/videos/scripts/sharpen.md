@@ -3,8 +3,9 @@
 - **Skill:** `sharpen`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (116 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`43.57 s` · `4.18 MB` · `-14.6 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [sharpen.mp4](../../../public/videos/sharpen.mp4) · [sharpen-poster.jpg](../../../public/videos/sharpen-poster.jpg)
+- **Duração medida:** `43.57 s` (116 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `sharpen · Afia o pedido sem inflar`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /sharpen transforma pedidos vagos em prompts profundos apoiados em dados crus e experimentos medidos.`
 
@@ -23,14 +24,14 @@
 8. Pedido raso gera chute; prompt afiado entrega resultado medido.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Cartão flutuante minúsculo `"FAZ UPLOAD DE VÍDEO"` paira solitário sobre mesa gigante vazia | `PEDIDO VAGO` | Pop oco |
-| 4–12s | Problema | 2 | Pedido vira balão gigante cheio de abas inúteis (`DASHBOARD`, `FILA`, `PLAYER`) prestes a estourar | `ESCOPO INFLADO` | Balão enchendo + estalo |
-| 12–30s | Virada `/sharpen` | 3–6 | Lâmina `/sharpen` desincha o balão e foca um feixe de luz para baixo em 3 camadas: `LOGS + TICKETS`, `MÁQUINA DE ESTADOS`, `PROTÓTIPO MEDIDO`; reescreve o cartão do prompt | `1. DADOS CRUS` · `2. MÉTODO REAL` · `3. PROVA EXTERNA` | Som de amolar + foco óptico |
-| 30–37s | Payoff | 7–8 | Prompt afiado gera gráfico limpo com recomendação medida e botão `VOCÊ DECIDE` | `PROFUNDO, NÃO MAIOR` | Chime cristalino |
+| 0–4,4s | Gancho | 1 | Monitor na praça exibe `FRASE VAGA NO PEDIDO` (`“CRIA UPLOAD DE VÍDEO”` · `Sem contexto ou método` · `O QUE O AGENTE FAZ?`) | `FRASE VAGA NO PEDIDO` · `“CRIA UPLOAD DE VÍDEO”` | Pluck inquisitivo |
+| 4,4–10,5s | Problema | 2 | No escritório, `PEDIDO RASO` e `BALÃO DE ABAS INÚTEIS` viram alarme vermelho no frame 215: `ESCOPO INFLADO NO CHUTE! ✖` / `ESTOUROU ESCOPO! ✖` | `SEM DIREÇÃO REAL` → `ESCOPO INFLADO NO CHUTE! ✖` | Whoosh + batida grave + buzzer |
+| 10,5–38,6s | Virada `/sharpen` | 3–7 | Na Torre do Modo (`/sharpen · MODO`), exibe `SKILL SHARPEN`, `1. OLHAR DE ESPECIALISTA`, `2. DADOS MAIS CRUS` (`Logs de upload · Contratos · Tickets`), `3. MÉTODO E PROVA` e vira esmeralda `PROMPT AFIADO ✓` no frame 996 | `SKILL SHARPEN` · `1. OLHAR DE ESPECIALISTA` · `2. DADOS MAIS CRUS` · `3. MÉTODO E PROVA` · `PROMPT AFIADO ✓` | Whoosh + key clicks + chimes |
+| 38,6–43,6s | Payoff | 8 | No frame 1157 luz dourada + `RESULTADO MEDIDO ✓` + totem `AFIADO / MEDIDO ✓` e selo `PRONTO ✓` | `PROMPT AFIADO ✓` · `RESULTADO MEDIDO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Balão inflado do Ato 2 contido no terço central para não cortar palavras laterais em `1080×1920`.
-- [ ] As 3 camadas verticais (`LOGS + TICKETS`, `MÁQUINA DE ESTADOS`, `PROTÓTIPO MEDIDO`) espaçadas para não colidir com o texto de etapa.
-- [ ] Cartão final `PROFUNDO, NÃO MAIOR` com alto contraste e leitura imediata no totem da sala `sharpen`.
+- [x] Colunas do Ato 2 e títulos de etapa contidos com margem segura nas bordas de `1080×1920`.
+- [x] Itens `1. OLHAR DE ESPECIALISTA`, `2. DADOS MAIS CRUS` e `3. MÉTODO E PROVA` espaçados sem colidir com o totem nem com o ator.
+- [x] Cartão final `PROMPT AFIADO ✓` / `RESULTADO MEDIDO ✓` com alto contraste e leitura imediata no totem da sala `sharpen`.

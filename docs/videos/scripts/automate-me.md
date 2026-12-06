@@ -3,8 +3,9 @@
 - **Skill:** `automate-me`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (117 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`41.30 s` · `3.91 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [automate-me.mp4](../../../public/videos/automate-me.mp4) · [automate-me-poster.jpg](../../../public/videos/automate-me-poster.jpg)
+- **Duração medida:** `41.30 s` (117 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `automate-me · Do histórico à sua skill`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /automate-me minera hábitos repetidos em conversas antigas para gerar uma skill de modo pessoal, apontando que .cursor/skills fica fora do MiniMax Code.`
 
@@ -24,14 +25,14 @@
 8. Mesmo assim, você extrai seu padrão real sem inventar regra no chute.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Dev falando para um megafone repetindo o mesmo cartão `TESTE ANTES DE FECHAR` pela quinta vez | `REPETINDO TODO DIA?` | Eco de megafone |
-| 4–12s | Problema | 2 | Pilha de papel em branco assusta o dev; balão isolado `"FAZ TABELA"` tenta pular para dentro do manual | `MANUAL GIGANTE OU RUÍDO` | Som de papel caindo + erro |
-| 12–31s | Virada `/automate-me` | 3–7 | Esteira `/automate-me` divide 3 blocos de histórico (`FATIA 1`, `FATIA 2`, `FATIA 3`): padrão repetido em 2 fatias passa no filtro verde, pedido único cai na lixeira; card de múltipla escolha fecha rascunho e selo alerta `CURSOR ONLY: .cursor/skills` | `1. FATIA HISTÓRICO` · `2. SÓ O REPETIDO` · `3. RASCUNHO SEU` | Filtro mecânico + pop de aprovação |
-| 31–38s | Payoff | 8 | Cartão enxuto `MEU MODO` brilha na mão do dev, pronto para adaptar ao projeto | `SEU ESTILO SEM CHUTE` | Ding limpo |
+| 0–4,9s | Gancho | 1 | Monitor na praça exibe `REPETINDO TODO DIA?` (`MESMO JEITO DE PEDIR` · `Testa antes de fechar!` · `VIRA SUA SKILL!`) | `REPETINDO TODO DIA?` · `VIRA SUA SKILL!` | Pluck curioso |
+| 4,9–10,2s | Problema | 2 | No escritório, `MANUAL GIGANTE` e `PEDIDO ISOLADO` viram alarme vermelho no frame 220: `REGRA ERRADA! ✖` / `BAGUNÇOU O MODO! ✖` | `MANUAL DO ZERO OU RUÍDO` → `REGRA ERRADA! ✖` | Whoosh + batida grave + buzzer |
+| 10,2–36,3s | Virada `/automate-me` | 3–7 | Na Torre do Modo (`/automate-me · MODO`), exibe `SKILL AUTOMATE-ME`, `1. FATIA O HISTÓRICO`, `2. SÓ O QUE SE REPETE` (`>= 2 fatias -> ENTRA ✓`) e `3. RASCUNHO ENXUTO`, com totem `PARCIAL / SÓ LOCAL / SEM PASTA` | `SKILL AUTOMATE-ME` · `1. FATIA O HISTÓRICO` · `2. SÓ O QUE SE REPETE` · `3. RASCUNHO ENXUTO` | Whoosh + key clicks + stamps |
+| 36,3–41,3s | Payoff | 8 | No frame 1089 vira esmeralda `PADRÃO EXTRAÍDO ✓` (`✖ MCode: sem .cursor/skills` · `SEM REGRA NO CHUTE ✓`) + selo `PRONTO ✓` | `PADRÃO EXTRAÍDO ✓` · `SEM REGRA NO CHUTE ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] As 3 fatias de histórico e o filtro de 2 ocorrências devem ficar alinhados verticalmente sem encostar nas bordas laterais em `1080×1920`.
-- [ ] O balão descartado `"FAZ TABELA"` não pode passar na frente do título principal do Ato 3.
-- [ ] Aviso `CURSOR ONLY: .cursor/skills` legível e separado do card final `MEU MODO`.
+- [x] Painéis `1. FATIA O HISTÓRICO` e `2. SÓ O QUE SE REPETE` alinhados sem cortar caracteres nas bordas de `1080×1920`.
+- [x] Transição limpa do alarme vermelho no Ato 2 sem sobreposição dos personagens no card `3. RASCUNHO ENXUTO`.
+- [x] Aviso de limite `✖ MCode: sem .cursor/skills` e card final `PADRÃO EXTRAÍDO ✓` nítidos em `720×1280` e no totem.

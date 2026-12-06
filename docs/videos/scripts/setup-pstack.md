@@ -3,8 +3,9 @@
 - **Skill:** `setup-pstack`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (115 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`44.17 s` · `4.19 MB` · `-14.7 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [setup-pstack.mp4](../../../public/videos/setup-pstack.mp4) · [setup-pstack-poster.jpg](../../../public/videos/setup-pstack-poster.jpg)
+- **Duração medida:** `44.17 s` (115 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `setup-pstack · Orçamento por papel`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /setup-pstack distribui degraus de raciocínio por papel e atualiza slugs antigos, explicando que ~/.cursor/rules não é lido no MiniMax Code.`
 
@@ -24,14 +25,14 @@
 8. Ainda assim, você define a tabela certa sem torrar raciocínio onde não precisa.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Medidor de energia no máximo treme em cima de um bot que só renomeia uma variável | `MODELO MAX EM TAREFA SIMPLES?` | Alarme de sobrecarga |
-| 4–12s | Problema | 2 | Ficha velha `pstack-models.mdc` cheia de teias pisca vermelho em `# budget: unlimited` e `gemini-4-neon-high` | `REGRAS E SLUGS OBSOLETOS` | Buzzer curto + papel amassado |
-| 12–30s | Virada `/setup-pstack` | 3–7 | Painel `/setup-pstack` abre 3 botões (`LARGE`, `MEDIUM`, `SMALL`), preenche tabela compacta (`CÓDIGO`, `PAINEL`, `MECÂNICO`) com teto `XHIGH`, corrige slug antigo e exibe faixa de aviso `MCode não lê .cursor/rules` | `1. DEGRAU` · `2. TABELA` · `3. ATUALIZA SLUGS` | Cliques de seletor + carimbo |
-| 30–37s | Payoff | 8 | Barras de energia se equilibram: pesada na revisão, leve na tarefa mecânica | `ORÇAMENTO NA MEDIDA` | Acorde verde limpo |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `MODELO MAIS CARO?` (`EM TAREFA SIMPLES?` · `Renomear 1 variável` · `TORRANDO RACIOCÍNIO!`) | `MODELO MAIS CARO?` · `TORRANDO RACIOCÍNIO!` | Pluck alerta |
+| 4,7–10,5s | Problema | 2 | No escritório, `SEM REGRA CLARA` e `ARQUIVO ANTIGO` escalam no frame 219 para `REGRAS OBSOLETAS! ✖` / `TRAVOU A REVISÃO! ✖` | `ORÇAMENTO DESCONTROLADO` → `REGRAS OBSOLETAS! ✖` | Whoosh + batida grave + buzzer |
+| 10,5–38,5s | Virada `/setup-pstack` | 3–7 | Na Torre do Modo (`/setup-pstack · MODO`), exibe `SKILL SETUP-PSTACK`, `1. ESCOLHE O DEGRAU` (`LARGE · MEDIUM · SMALL`, `RACIOCÍNIO SOB MEDIDA`), `2. TABELA POR PAPEL` e `3. ATUALIZA SLUGS`, enquanto o totem troca para `PARCIAL / MCODE / SEM RULES` | `SKILL SETUP-PSTACK` · `1. ESCOLHE O DEGRAU` · `2. TABELA POR PAPEL` · `3. ATUALIZA SLUGS` | Whoosh + key clicks + stamps |
+| 38,5–44,2s | Payoff | 8 | No frame 1156 vira esmeralda `ORÇAMENTO CERTO ✓` (`Aviso: MCode não lê rules` · `SEM TORRAR MODELO ✓`) + totem `PRONTO ✓ / NA MEDIDA` | `ORÇAMENTO CERTO ✓` · `SEM TORRAR MODELO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Tabela de papéis (`CÓDIGO`, `PAINEL`, `MECÂNICO`) dimensionada com folga horizontal para não cortar colunas em `1080×1920`.
-- [ ] Barra de aviso sobre `~/.cursor/rules` posicionada na base segura sem cobrir os 3 botões de degrau.
-- [ ] Títulos `LARGE / MEDIUM / SMALL` e `ORÇAMENTO NA MEDIDA` legíveis também no totem da sala `setup-pstack`.
+- [x] Painéis `1. ESCOLHE O DEGRAU` e `2. TABELA POR PAPEL` dimensionados com folga horizontal sem cortar colunas em `1080×1920`.
+- [x] Totem `PARCIAL / MCODE / SEM RULES` separado do monitor principal sem sobreposição com os personagens.
+- [x] Títulos `LARGE · MEDIUM · SMALL` e `ORÇAMENTO CERTO ✓` legíveis também no totem da sala `setup-pstack`.

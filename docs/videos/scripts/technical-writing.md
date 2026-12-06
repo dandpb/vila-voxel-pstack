@@ -3,8 +3,9 @@
 - **Skill:** `technical-writing`
 - **Bairro:** Oficina de Código e Texto
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–38 s (115 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.7/10 · 1 rodada)` (`42.67 s` · `4.04 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [technical-writing.mp4](../../../public/videos/technical-writing.mp4) · [technical-writing-poster.jpg](../../../public/videos/technical-writing-poster.jpg)
+- **Duração medida:** `42.67 s` (115 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `technical-writing · Clareza em docs e PRs`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /technical-writing separa tutorial, referência e explicação no README e transforma descrições de PR gigantes em briefings diretos.`
 
@@ -23,14 +24,14 @@
 8. Quem revisa lê em um minuto, e quem consulta acha na hora.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Dev tenta ler livro `README` com páginas de tutorial, flags e novela caindo em cascata | `TUDO MISTURADO` | Folhas voando |
-| 4–12s | Problema | 2 | Revisor é soterrado por rolo infinito de `300 LINHAS DE LOG` + hashes `SHA` dentro do PR | `LOG GIGANTE NO PR` | Rolo caindo + suspiro |
-| 12–30s | Virada `/technical-writing` | 3–7 | Organizador `/technical-writing` divide o README em 3 pastas coloridas (`TUTORIAL`, `REFERÊNCIA`, `POR QUÊ`) com placas de link; depois comprime o rolo do PR num cartão de 3 linhas + botão `LINK DO CI` | `1. SEPARA MODOS` · `2. LINK COM DESTINO` · `3. BRIEFING NO PR` | Zíper limpo + snap de pasta |
-| 30–37s | Payoff | 8 | Cronômetro marca `00:45`; revisor lê o briefing inteiro com um aceno verde | `PR LIDO EM 1 MIN` | Ding de relógio |
+| 0–5,0s | Gancho | 1 | Monitor na praça exibe `TUDO MISTURADO!` (`README + LOG NO PR` · `Instalação + história + flags` · `E 300 LINHAS DE LOG?!`) | `TUDO MISTURADO!` · `README + LOG NO PR` | Pluck atento |
+| 5,0–9,9s | Problema | 2 | No escritório, `README MISTURADO` e `PAREDÃO NO PR` (`300 LINHAS DE LOG`) viram alarme vermelho no frame 215: `REVISOR AFOGADO! ✖` / `NÃO DÁ P/ LER! ✖` | `DOC LONGA E LOG GIGANTE` → `REVISOR AFOGADO! ✖` | Whoosh + batida grave + buzzer |
+| 9,9–38,4s | Virada `/technical-writing` | 3–7 | Na Oficina (`/technical-writing`), apresenta `TECHNICAL WRITING`, `1. SEPARA POR FUNÇÃO`, `2. LINK COM DESTINO`, `3. BRIEFING DO PR` (`300 linhas de log -> link do CI ✓`) e vira esmeralda `PR LIDO EM 1 MIN ✓` no frame 1016 | `TECHNICAL WRITING` · `1. SEPARA POR FUNÇÃO` · `2. LINK COM DESTINO` · `3. BRIEFING DO PR` · `PR LIDO EM 1 MIN ✓` | Whoosh + key clicks + chimes |
+| 38,4–42,7s | Payoff | 8 | No frame 1151 luz dourada + `CONSULTA NA HORA ✓` + totem `EM 1 MIN / CLAREZA ✓` e selo `PRONTO ✓` | `PR LIDO EM 1 MIN ✓` · `CONSULTA NA HORA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] As 3 pastas (`TUTORIAL`, `REFERÊNCIA`, `POR QUÊ`) empilhadas ou em triângulo compacto dentro das margens seguras de `1080×1920`.
-- [ ] Rolo de `300 LINHAS DE LOG` no Ato 2 não deve cobrir o rosto do revisor nem cortar o texto superior.
-- [ ] Cartão final de 3 linhas do PR legível em miniatura no totem da sala `technical-writing`.
+- [x] Painéis `1. SEPARA POR FUNÇÃO`, `2. LINK COM DESTINO` e `3. BRIEFING DO PR` dentro das margens seguras de `1080×1920`.
+- [x] Transições e impacto vermelho sem cobrir personagens nem títulos superiores.
+- [x] Selo final `PR LIDO EM 1 MIN ✓` e totem legíveis também em miniatura na sala `technical-writing`.

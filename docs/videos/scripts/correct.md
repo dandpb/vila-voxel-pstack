@@ -3,8 +3,9 @@
 - **Skill:** `correct`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`40.63 s` · `3.96 MB` · `-14.4 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [correct.mp4](../../../public/videos/correct.mp4) · [correct-poster.jpg](../../../public/videos/correct-poster.jpg)
+- **Duração medida:** `40.63 s` (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `correct · Erro repetido vira trava`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /correct investiga erros recorrentes no histórico e os impede com código ou lint que já aponta o conserto.`
 
@@ -23,14 +24,14 @@
 8. Quando a estrutura trava o erro, ninguém precisa lembrar da regra de cabeça.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Dois bots em fila importam o mesmo bloco rachado `legacyHelper.ts` e caem no mesmo buraco | `DE NOVO ESSE IMPORT?!` | Queda cômica + erro |
-| 4–12s | Problema | 2 | Cartaz `NÃO EDITE NA MÃO` no mural é ignorado por bot distraído passando direto | `AVISO NÃO TRAVA` | Assovio + papel rasgando |
-| 12–31s | Virada `/correct` | 3–7 | Detetive `/correct` abre linha do tempo (`COMMITS` + `REVERTS`), tampa o buraco do `legacyHelper` com grade de aço e instala catraca de `LINT` exibindo placa `USE: billing.newHelper()` | `1. LÊ HISTÓRICO` · `2. FECHA CAMINHO` · `3. PROVA NO PASSADO` | Martelo metálico + tranca |
-| 31–38s | Payoff | 8 | Replay rápido do erro antigo bate na catraca, mostra o caminho certo em verde e passa liso | `ERRO IMPOSSÍVEL DE NOVO` | Clique firme + chime |
+| 0–5,0s | Gancho | 1 | Monitor na praça exibe `DE NOVO ESSE IMPORT?!` (`LEGACYHELPER.TS` · `Regra ignorada de novo!` · `COMO TRAVAR ISSO?`) | `DE NOVO ESSE IMPORT?!` · `LEGACYHELPER.TS` | Pluck atento |
+| 5,0–9,3s | Problema | 2 | No escritório, `SÓ BRONCA NO CHAT` e `OUTRO SPRINT` viram alarme vermelho no frame 206: `CAIU NO MESMO BURACO! ✖` / `QUEBROU DE NOVO! ✖` | `AVISO NO CHAT NÃO TRAVA` → `CAIU NO MESMO BURACO! ✖` | Whoosh + batida grave + buzzer |
+| 9,3–35,6s | Virada `/correct` | 3–7 | Na Torre do Modo (`/correct · MODO`), apresenta `SKILL CORRECT`, `1. HISTÓRICO NO REPO`, `2. FECHA O CAMINHO` (personagem digita no teclado), `3. MENSAGEM ENSINA` (`USE: billing.newHelper()`) e `TRAVA COMPROVADA ✓` no frame 909 | `SKILL CORRECT` · `1. HISTÓRICO NO REPO` · `2. FECHA O CAMINHO` · `3. MENSAGEM ENSINA` · `TRAVA COMPROVADA ✓` | Whoosh + key clicks + chimes |
+| 35,6–40,6s | Payoff | 8 | No frame 1069 luz dourada + selo `PRONTO ✓` + `ERRO IMPOSSÍVEL DE NOVO ✓` e totem `TRAVADO / 100% SIM` | `ERRO IMPOSSÍVEL DE NOVO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Bots em fila escalonados em profundidade (`Z`) no Ato 1 para não cortar ombros nem placas nas bordas de `1080×1920`.
-- [ ] Mensagem do lint (`USE: billing.newHelper()`) curta e com fonte grande para leitura no totem da sala `correct`.
-- [ ] Grade de aço no buraco não deve cobrir o texto `2. FECHA CAMINHO` na virada.
+- [x] Personagens escalonados em profundidade (`Z = 0.72` / `1.02`) sem cortar ombros nem placas em `1080×1920`.
+- [x] Mensagem `USE: billing.newHelper()` nítida dentro da moldura com fonte grande para leitura no totem.
+- [x] Cards `2. FECHA O CAMINHO` e `TRAVA COMPROVADA ✓` com alto contraste e margem lateral segura.

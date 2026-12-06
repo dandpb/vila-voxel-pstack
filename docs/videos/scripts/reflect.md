@@ -3,8 +3,9 @@
 - **Skill:** `reflect`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`44.43 s` · `4.06 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [reflect.mp4](../../../public/videos/reflect.mp4) · [reflect-poster.jpg](../../../public/videos/reflect-poster.jpg)
+- **Duração medida:** `44.43 s` (119 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `reflect · Sessão vira melhoria`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /reflect minera lições duráveis da conversa e propõe edições com aprovação prévia, detalhando o limite de destino do Cursor.`
 
@@ -24,14 +25,14 @@
 8. Nada muda sem seu aval, e a sessão de hoje melhora a de amanhã.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Agente roda placa `UNIT TEST` pela terceira vez enquanto dev aponta frustrado para `APP REAL` | `3X O MESMO ERRO` | Buzzer triplo |
-| 4–12s | Problema | 2 | Janela do chat se apaga em fumaça cinza; no dia seguinte surge o mesmo aviso vermelho de erro | `LIÇÃO EVAPOROU` | Vento/sumiço + alerta |
-| 12–31s | Virada `/reflect` | 3–7 | Lupa roxa `/reflect` varre a fita do chat: joga `SHA / v1.2` fora, envia erro de `.md` para caixa `LINT BACKLOG` e abre prancheta com 3 gavetas (`ACEITO`, `REJEITADO`, `BACKLOG`) travadas com cadeado esperando clique; selo lateral indica `.cursor/skills` | `1. MINERA CORREÇÕES` · `2. FILTRA DURÁVEL` · `3. PEDE AVAL` | Escaneamento + clique de gaveta |
-| 31–39s | Payoff | 8 | Dev dá joinha verde no cadeado; gaveta `ACEITO` acende suave enquanto a fila do próximo dia aparece limpa | `HOJE ENSINA AMANHÃ` | Chime positivo |
+| 0–4,7s | Gancho | 1 | Monitor na praça exibe `3X O MESMO ERRO?` (`RODOU O TESTE ERRADO` · `Você corrigiu de novo...` · `VAI EVAPORAR?`) | `3X O MESMO ERRO?` · `VAI EVAPORAR?` | Pluck atento |
+| 4,7–9,7s | Problema | 2 | No escritório, `CHAT FECHOU` e `DIA SEGUINTE` escalam no frame 207 para alarme vermelho `MESMO ERRO AMANHÃ! ✖` / `TROPEÇOU DE NOVO! ✖` | `LIÇÃO EVAPORA NO CHAT` → `MESMO ERRO AMANHÃ! ✖` | Whoosh + batida grave + buzzer |
+| 9,7–39,7s | Virada `/reflect` | 3–7 | Na Torre do Modo (`/reflect · MODO`), exibe `SKILL REFLECT`, `1. MINERA O HISTÓRICO`, `2. FILTRA O DURÁVEL` e `3. ESPERA APROVAÇÃO` (`Aceito \| Rejeitado \| Backlog` 🔒), enquanto o totem indica `PARCIAL / ESPERA / SEU AVAL` | `SKILL REFLECT` · `1. MINERA O HISTÓRICO` · `2. FILTRA O DURÁVEL` · `3. ESPERA APROVAÇÃO` | Whoosh + key clicks + stamps |
+| 39,7–44,4s | Payoff | 8 | No frame 1191 vira esmeralda `HOJE ENSINA AMANHÃ ✓` (`✖ MCode: sem .cursor/skills` · `ZERO BRONCA REPETIDA ✓`) + selo `PRONTO ✓` | `HOJE ENSINA AMANHÃ ✓` · `ZERO BRONCA REPETIDA ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Prancheta com as 3 seções (`ACEITO`, `REJEITADO`, `BACKLOG`) organizada em pilha vertical para caber com folga em `1080×1920`.
-- [ ] Fumaça do chat apagando no Ato 2 não pode encobrir a legenda `LIÇÃO EVAPOROU`.
-- [ ] Cadeado de aprovação humana visível e destacado mesmo na versão reduzida do totem 3D.
+- [x] Seções `Aceito | Rejeitado | Backlog` e `1. MINERA O HISTÓRICO` organizadas com folga dentro das bordas de `1080×1920`.
+- [x] Transições sem sobreposição sobre a legenda do topo no Ato 2 nem nas trocas da Torre do Modo.
+- [x] Cadeado e status `PARCIAL / ESPERA / SEU AVAL` nítidos em `720×1280` e no totem 3D.

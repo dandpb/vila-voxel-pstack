@@ -3,8 +3,9 @@
 - **Skill:** `poteto-help`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[~] Roteiro em revisão`
-- **Duração alvo:** ~35–39 s (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
+- **Status:** `[✅] Publicado (9.6/10 · 2 rodadas)` (`41.60 s` · `4.05 MB` · `-14.5 LUFS` · `0 freeze/black`)
+- **Artefatos gerados:** [poteto-help.mp4](../../../public/videos/poteto-help.mp4) · [poteto-help-poster.jpg](../../../public/videos/poteto-help-poster.jpg)
+- **Duração medida:** `41.60 s` (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `poteto-help · O mapa das 60 skills`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /poteto-help aponta a skill exata e entrega um prompt pronto sem iniciar trabalho por conta própria, com nota sobre atalhos exclusivos do Cursor.`
 
@@ -24,14 +25,14 @@
 8. Perguntou, achou a skill e foi direto ao ponto.
 
 ## Plano de Cenas 9:16 (Storyboard em 4 atos)
-| Tempo est. | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
+| Tempo | Ato | Falas | Ação 3D e Enquadramento (1080×1920) | Texto na tela / Tela 3D | SFX |
 | --- | --- | --- | --- | --- | --- |
-| 0–4s | Gancho | 1 | Dev rodeado por 60 plaquinhas flutuantes girando na Torre do Modo; balão `QUAL PARA PR?` acima da cabeça | `60 SKILLS · QUAL USAR?` | Pop múltiplo + zumbido |
-| 4–12s | Problema | 2 | Agente apressado joga textão enrolado na tela e pega chave inglesa para editar arquivos sem permissão | `CHUTE + EDIÇÃO PRECOCE` | Alerta amarelo + erro curto |
-| 12–30s | Virada `/poteto-help` | 3–6 | Balcão `/poteto-help` acende em azul; exibe ficha com 1 comando (`/blast-radius`), cartão de prompt pronto, link da fonte e selo lateral discreto `CURSOR ONLY: LOOP/MODE` | `1. ACHA A SKILL` · `2. ENTREGA PROMPT` · `3. LIMITE CURSOR` | Ding de balcão + snap técnico |
-| 30–37s | Payoff | 7–8 | Mão do dev pega apenas o cartão do comando certo enquanto o agente espera parado ao fundo | `COMANDO CERTO. ZERO ATROPELO.` | Selo verde |
+| 0–4,9s | Gancho | 1 | Monitor na praça exibe `60 SKILLS NA VILA` (`QUAL PARA PR?` · `Você pergunta no chat...` · `ACHE A SKILL CERTA!`) | `60 SKILLS NA VILA` · `QUAL PARA PR?` | Pluck atento |
+| 4,9–10,6s | Problema | 2 | No escritório, `SEM MAPA` e `AGENTE APRESSADO` viram alarme vermelho no frame 224: `TEXTÃO SEM MAPA! ✖` / `ATROPEOU TUDO! ✖` | `CHUTE + EDIÇÃO PRECOCE` → `TEXTÃO SEM MAPA! ✖` | Whoosh + batida grave + buzzer |
+| 10,6–32,1s | Virada `/poteto-help` | 3–6 | Na Torre do Modo (`/poteto-help · MODO`), exibe `BALCÃO /poteto-help`, `1. APONTA O COMANDO` (`$ /blast-radius`), `2. PROMPT DAS RECEITAS` (`references/recipes.md`) e `3. MODO LOCAL (MCODE)` (`PARCIAL / SÓ LOCAL`) | `BALCÃO /poteto-help` · `1. APONTA O COMANDO` · `2. PROMPT DAS RECEITAS` · `3. MODO LOCAL (MCODE)` | Whoosh + stamps + key clicks |
+| 32,1–41,6s | Payoff | 7–8 | No frame 963 vira esmeralda `ZERO ATROPELO ✓` (`DIRETO AO PONTO ✓`); no frame 1135 luz dourada + selo `PRONTO ✓` | `ZERO ATROPELO ✓` · `DIRETO AO PONTO ✓` · `PRONTO ✓` | Stamp + chimes |
 
 ## Look-Check obrigatório antes do render total
-- [ ] Garantir que as plaquinhas flutuantes do Ato 1 não cubram o texto `60 SKILLS · QUAL USAR?` nem o rosto do dev.
-- [ ] Cartão de prompt pronto e selo `CURSOR ONLY` empilhados verticalmente com margem lateral folgada em `1080×1920`.
-- [ ] Texto `/blast-radius` e títulos das 3 etapas legíveis também em miniatura no totem da sala `poteto-help`.
+- [x] Telas `SEM MAPA` e `AGENTE APRESSADO` alinhadas com zero sobreposição no impacto do frame 224.
+- [x] Cartões `1. APONTA O COMANDO`, `2. PROMPT DAS RECEITAS` e `3. MODO LOCAL (MCODE)` legíveis sem corte de margem em `1080×1920`.
+- [x] Totem `CATÁLOGO` → `PARCIAL / SÓ LOCAL` → `PRONTO ✓` legível também na miniatura da sala `poteto-help`.
