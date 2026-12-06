@@ -262,7 +262,7 @@ export class SoftwareRenderer {
       }
       const face = this._projectPolygon(verts, [0, 1, 3, 2], view, near, fx, fy, cx, cy, perspective, maxDistance);
       if (face) {
-        const color = plane.material.color || background;
+        const color = plane.material.userData?.softwareColor || plane.material.color || background;
         face.color = this._color([srgb(color.r), srgb(color.g), srgb(color.b)], fogAt(face.depth));
         face.opacity = plane.material.transparent ? plane.material.opacity : 1; face.depthWrite = plane.material.depthWrite;
         essential.push(face);

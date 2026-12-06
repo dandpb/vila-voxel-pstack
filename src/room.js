@@ -1,6 +1,7 @@
 import {createVoxelKit} from './voxel-kit.js';
 import {SKILLS, BLOCOS} from './data/skills.js';
 import {exemplosDe} from './data/exemplos.js';
+import {videoDe} from './data/videos.js';
 
 /**
  * Sala de uma skill: o que a casa guarda por dentro.
@@ -52,7 +53,7 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-export function createRoom(THREE, id) {
+export function createRoom(THREE, id, { software = false, reducedMotion = false } = {}) {
   const skill = SKILLS[id];
   if (!skill) throw new Error('Skill sem dados: ' + id);
   const block = BLOCOS.find(b => b.id === skill.cluster);
@@ -88,6 +89,7 @@ export function createRoom(THREE, id) {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 4;
     const material = new THREE.MeshBasicMaterial({map: texture, transparent: true, toneMapped: false});
+    material.userData.softwareColor = new THREE.Color('#14312d');
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
     mesh.userData.voxelRole = 'detail';
     mesh.userData.voxelPreserve = true;
@@ -103,6 +105,10 @@ export function createRoom(THREE, id) {
     lines.forEach((line, i) => ctx.fillText(line, x, y + i * lineHeight));
     return y + lines.length * lineHeight;
   };
+
+  const videoInfo = videoDe(id);
+  const panelW = videoInfo ? 3.45 : 4.3;
+  const panelXs = videoInfo ? [-5.05, -1.4, 2.25] : [-4.6, 0, 4.6];
 
   const banner = panel(11.4, 1.1, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
@@ -120,7 +126,7 @@ export function createRoom(THREE, id) {
   });
   banner.mesh.position.set(0, 5.75, -4.96);
 
-  const quando = panel(4.3, 3.1, (ctx, w, h) => {
+  const quando = panel(panelW, 3.1, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     roundRect(ctx, 2, 2, w - 4, h - 4, 22);
     ctx.fillStyle = 'rgba(17,44,40,.94)'; ctx.fill();
@@ -133,14 +139,25 @@ export function createRoom(THREE, id) {
     const triggers = allTriggers.slice(0, 3);
     if (!triggers.length) { ink(ctx, 24); ctx.fillStyle = 'rgba(255,248,232,.7)'; ctx.fillText('Sem gatilho registrado.', 30, y); y += 36; }
     for (const trigger of triggers) {
-      // Sem corte: o gatilho inteiro cabe na largura do painel.
-      ink(ctx, 20, 500);
-      const width = Math.min(w - 60, ctx.measureText(trigger).width + 30);
-      roundRect(ctx, 30, y - 26, width, 38, 19);
-      ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
-      ctx.fillStyle = '#fff8e8';
-      ctx.fillText(trigger, 45, y);
-      y += 46;
+      // Sem corte: reduz a fonte ou quebra em 2 linhas para caber dentro da pílula em painéis estreitos.
+      let size = 20;
+      do { ink(ctx, size, 500); size--; } while (ctx.measureText(trigger).width + 30 > w - 60 && size >= 13);
+      if (ctx.measureText(trigger).width + 30 <= w - 60) {
+        const width = ctx.measureText(trigger).width + 30;
+        roundRect(ctx, 30, y - 26, width, 38, 19);
+        ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
+        ctx.fillStyle = '#fff8e8';
+        ctx.fillText(trigger, 45, y);
+        y += 46;
+      } else {
+        const lines = wrap(ctx, trigger, w - 90).slice(0, 2);
+        const pillW = Math.min(w - 60, Math.max(...lines.map(l => ctx.measureText(l).width)) + 30);
+        roundRect(ctx, 30, y - 22, pillW, 18 + lines.length * 18, 16);
+        ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
+        ctx.fillStyle = '#fff8e8';
+        lines.forEach((l, idx) => ctx.fillText(l, 45, y + idx * 18));
+        y += 26 + lines.length * 18;
+      }
     }
     if (allTriggers.length > triggers.length) {
       ink(ctx, 18); ctx.fillStyle = 'rgba(255,248,232,.6)';
@@ -155,9 +172,9 @@ export function createRoom(THREE, id) {
       text(ctx, skill.motivo || (skill.cursor_only || []).join('; '), 30, y, w - 60, 26, 4);
     }
   });
-  quando.mesh.position.set(-4.6, 3.55, -4.96);
+  quando.mesh.position.set(panelXs[0], 3.55, -4.96);
 
-  const conversa = panel(4.3, 3.1, (ctx, w, h) => {
+  const conversa = panel(panelW, 3.1, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     roundRect(ctx, 2, 2, w - 4, h - 4, 22);
     ctx.fillStyle = 'rgba(17,44,40,.94)'; ctx.fill();
@@ -187,9 +204,9 @@ export function createRoom(THREE, id) {
     let y = column('USA OU CHAMA', skill.chama || [], 86);
     column('É USADA POR', skill.chamado_por || [], y + 6);
   });
-  conversa.mesh.position.set(4.6, 3.55, -4.96);
+  conversa.mesh.position.set(panelXs[2], 3.55, -4.96);
 
-  const exemplo = panel(4.3, 3.1, (ctx, w, h) => {
+  const exemplo = panel(panelW, 3.1, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     roundRect(ctx, 2, 2, w - 4, h - 4, 22);
     ctx.fillStyle = 'rgba(17,44,40,.94)'; ctx.fill();
@@ -220,7 +237,7 @@ export function createRoom(THREE, id) {
       text(ctx, item.contexto, 30, y + 8, w - 60, 27, 5);
     }
   });
-  exemplo.mesh.position.set(0, 3.55, -4.96);
+  exemplo.mesh.position.set(panelXs[1], 3.55, -4.96);
 
   const plaques = SPOTS.map((x, i) => {
     const p = panel(3.0, 1.45, (ctx, w, h) => {
@@ -276,6 +293,119 @@ export function createRoom(THREE, id) {
   bot.position.set(SPOTS[0], 0, -.85);
   group.add(bot);
 
+  // Tela vertical 9:16 montada na parede do fundo quando a skill possui vídeo curto.
+  let videoCtrl = null;
+  let onVideoLoaded = null, onVideoError = null;
+  if (videoInfo) {
+    const totem = new THREE.Group();
+    totem.position.set(5.35, 3.68, -4.84);
+    const tBox = (w, h, d, color, x, y, z, role = 'structure') => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color, roughness: .78}));
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      m.userData.voxelRole = role;
+      m.userData.voxelPreserve = true;
+      disposables.push(m.geometry, m.material);
+      totem.add(m);
+      return m;
+    };
+    // Moldura voxel vertical (tela 9:16: 1.44 m x 2.56 m, abaixo do banner e acima do pedestal 3)
+    tBox(1.62, 2.74, .16, '#142624', 0, 0, -.04);
+    tBox(1.72, 2.84, .08, pal.accent, 0, 0, -.09, 'glow');
+
+    // Capa inicial (também usada no fallback de erro ou modo software sem desperdício de rede)
+    const coverCv = document.createElement('canvas');
+    coverCv.width = 540; coverCv.height = 960;
+    const cctx = coverCv.getContext('2d');
+    const coverTex = new THREE.CanvasTexture(coverCv);
+    coverTex.colorSpace = THREE.SRGBColorSpace;
+    const drawCover = (statusText) => {
+      cctx.fillStyle = '#14312d'; cctx.fillRect(0, 0, 540, 960);
+      cctx.strokeStyle = pal.accent; cctx.lineWidth = 10; cctx.strokeRect(14, 14, 512, 932);
+      cctx.beginPath(); cctx.arc(270, 390, 82, 0, Math.PI * 2);
+      cctx.fillStyle = pal.base; cctx.fill();
+      cctx.fillStyle = '#17302b';
+      cctx.beginPath(); cctx.moveTo(246, 352); cctx.lineTo(312, 390); cctx.lineTo(246, 428); cctx.closePath(); cctx.fill();
+      cctx.fillStyle = '#fff8e8'; cctx.textAlign = 'center'; cctx.textBaseline = 'middle';
+      cctx.font = '700 32px ' + FONT;
+      const titleLines = wrap(cctx, videoInfo.title || skill.id, 440).slice(0, 3);
+      titleLines.forEach((l, i) => cctx.fillText(l, 270, 540 + i * 44));
+      cctx.font = '600 24px ' + FONT; cctx.fillStyle = pal.light;
+      cctx.fillText(statusText, 270, 740);
+      coverTex.needsUpdate = true;
+    };
+    drawCover(software || reducedMotion ? 'Clique para assistir' : 'Carregando vídeo…');
+
+    const screenMat = new THREE.MeshBasicMaterial({map: coverTex, toneMapped: false});
+    screenMat.userData.softwareColor = new THREE.Color('#183530');
+    const screenGeo = new THREE.PlaneGeometry(1.44, 2.56);
+    const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+    screenMesh.position.set(0, 0, .06);
+    screenMesh.userData.voxelRole = 'detail';
+    screenMesh.userData.voxelPreserve = true;
+    disposables.push(coverTex, screenMat, screenGeo);
+    totem.add(screenMesh);
+
+    let videoEl = null, videoTex = null;
+    if (!software) {
+      videoEl = document.createElement('video');
+      videoEl.crossOrigin = 'anonymous';
+      videoEl.loop = true;
+      videoEl.muted = true;
+      videoEl.playsInline = true;
+      videoEl.preload = 'metadata';
+      videoEl.src = videoInfo.src;
+      videoTex = new THREE.VideoTexture(videoEl);
+      videoTex.colorSpace = THREE.SRGBColorSpace;
+      videoTex.minFilter = THREE.LinearFilter;
+      videoTex.magFilter = THREE.LinearFilter;
+      disposables.push(videoTex);
+
+      onVideoLoaded = () => {
+        screenMat.map = videoTex;
+        screenMat.needsUpdate = true;
+      };
+      onVideoError = () => {
+        drawCover('Vídeo indisponível');
+        screenMat.map = coverTex;
+        screenMat.needsUpdate = true;
+      };
+      videoEl.addEventListener('loadeddata', onVideoLoaded);
+      videoEl.addEventListener('error', onVideoError);
+      if (!reducedMotion) videoEl.play().catch(() => {});
+    }
+
+    // Etiqueta na base da moldura (sem encostar no banner do topo)
+    const badgeCv = document.createElement('canvas');
+    badgeCv.width = 480; badgeCv.height = 84;
+    const bctx = badgeCv.getContext('2d');
+    bctx.fillStyle = '#14312d'; bctx.fillRect(0, 0, 480, 84);
+    bctx.strokeStyle = pal.accent; bctx.lineWidth = 6; bctx.strokeRect(4, 4, 472, 76);
+    bctx.fillStyle = '#fff8e8'; bctx.font = '700 30px ' + FONT; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+    bctx.fillText('▶ VÍDEO 9:16 · CLIQUE', 240, 44);
+    const badgeTex = new THREE.CanvasTexture(badgeCv);
+    badgeTex.colorSpace = THREE.SRGBColorSpace;
+    const badgeMat = new THREE.MeshBasicMaterial({map: badgeTex, toneMapped: false});
+    badgeMat.userData.softwareColor = new THREE.Color('#14312d');
+    const badgeGeo = new THREE.PlaneGeometry(1.60, .28);
+    const badgeMesh = new THREE.Mesh(badgeGeo, badgeMat);
+    badgeMesh.position.set(0, -1.58, .06);
+    badgeMesh.userData.voxelRole = 'detail';
+    badgeMesh.userData.voxelPreserve = true;
+    disposables.push(badgeTex, badgeMat, badgeGeo);
+    totem.add(badgeMesh);
+
+    group.add(totem);
+    videoCtrl = {
+      info: videoInfo,
+      element: videoEl,
+      mesh: totem,
+      play() { if (videoEl && !reducedMotion) videoEl.play().catch(() => {}); },
+      pause() { videoEl?.pause(); },
+    };
+  }
+
   const state = {example: 0, step: 0, timer: 0, auto: true, botX: SPOTS[0]};
   function refresh() {
     repaint(exemplo);
@@ -311,6 +441,7 @@ export function createRoom(THREE, id) {
   return {
     group,
     id,
+    video: videoCtrl,
     camera: {position: [0, 3.9, 7.6], target: [0, 2.4, -2], fov: 50},
     get example() { return state.example; },
     get step() { return state.step; },
@@ -340,6 +471,13 @@ export function createRoom(THREE, id) {
       }
     },
     dispose() {
+      if (videoCtrl?.element) {
+        if (onVideoLoaded) videoCtrl.element.removeEventListener('loadeddata', onVideoLoaded);
+        if (onVideoError) videoCtrl.element.removeEventListener('error', onVideoError);
+        videoCtrl.pause();
+        videoCtrl.element.removeAttribute('src');
+        videoCtrl.element.load();
+      }
       for (const item of disposables) item.dispose?.();
       group.traverse(object => {
         if (object.isInstancedMesh) { object.geometry.dispose(); object.material.dispose(); }

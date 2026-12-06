@@ -16,7 +16,7 @@
   <div id="unavailable" hidden><section><h1>Não foi possível abrir o cenário</h1><p>Recarregue para tentar novamente ou use o modo de compatibilidade.</p><button id="retry">Tentar novamente</button><button id="retry-software">Abrir modo de compatibilidade</button></section></div>
   <header class="hud topbar">
     <div class="identity"><span class="crest" aria-hidden="true">♜</span><div><strong id="place-brand">VOXEL</strong><span class="identity-sub" id="place-subtitle">LUGARES PARA EXPLORAR</span></div></div>
-    <div class="top-actions"><button id="skills-toggle" class="tool" aria-label="Abrir lista de skills" aria-expanded="false"><span aria-hidden="true">☰</span><span class="tool-label">Skills</span></button><button id="graph-toggle" class="tool" aria-label="Abrir mapa de interações"><span aria-hidden="true">◈</span><span class="tool-label">Interações</span></button><button id="map-toggle" class="tool" aria-label="Abrir mapa" aria-expanded="false"><span aria-hidden="true">⌖</span><span class="tool-label">Mapa</span></button><button id="help-toggle" class="tool" aria-label="Abrir controles" aria-expanded="false"><span aria-hidden="true">?</span><span class="tool-label">Controles</span></button><button id="fullscreen" class="tool" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button></div>
+    <div class="top-actions"><button id="skills-toggle" class="tool" aria-label="Abrir lista de skills" aria-expanded="false"><span aria-hidden="true">☰</span><span class="tool-label">Skills</span></button><button id="graph-toggle" class="tool" aria-label="Abrir mapa de interações" aria-expanded="false"><span aria-hidden="true">◈</span><span class="tool-label">Interações</span></button><button id="map-toggle" class="tool" aria-label="Abrir mapa" aria-expanded="false"><span aria-hidden="true">⌖</span><span class="tool-label">Mapa</span></button><button id="help-toggle" class="tool" aria-label="Abrir controles" aria-expanded="false"><span aria-hidden="true">?</span><span class="tool-label">Controles</span></button><button id="fullscreen" class="tool" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button></div>
   </header>
   <section class="tour-title" id="tour-title"><div class="location-line"><span></span><b id="intro-kicker">UM NOVO PONTO DE VISTA</b></div><h1 id="intro-title">Um lugar para explorar.</h1><p id="intro-description">Descubra os caminhos em uma pequena paisagem de blocos.</p><button id="enter" class="primary"><b id="enter-label">Começar a caminhada</b> <span class="arrow-icon" aria-hidden="true"></span></button>
     <button id="video-open" class="video-button" type="button"><span aria-hidden="true">▶</span> Ver o vídeo do passeio</button><span class="enter-hint">Você pode interromper o passeio quando quiser.</span></section>
@@ -47,18 +47,21 @@
       </div>
     </div>
   </div>
-  <div id="video-modal" hidden>
+  <div id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-title" hidden>
+    <span class="focus-sentinel" data-focus-sentinel="start" tabindex="0" aria-hidden="true"></span>
     <div class="video-inner">
-      <div class="video-head"><h2>O passeio pela vila</h2><button class="close-panel" id="video-close" aria-label="Fechar vídeo">×</button></div>
+      <div class="video-head"><h2 id="video-title">O passeio pela vila</h2><button class="close-panel" id="video-close" aria-label="Fechar vídeo">×</button></div>
       <video id="tour-video" controls preload="metadata" playsinline src="./passeio.webm"></video>
-      <p class="video-note">Gravação da própria vila: o passeio guiado com os rótulos dos prédios. Na página você também vê o cartão de cada skill e o mapa de interações.</p>
+      <p id="video-note" class="video-note">Gravação da própria vila: o passeio guiado com os rótulos dos prédios. Na página você também vê o cartão de cada skill e o mapa de interações.</p>
     </div>
+    <span class="focus-sentinel" data-focus-sentinel="end" tabindex="0" aria-hidden="true"></span>
   </div>
   <div id="room-bar" class="hud" hidden>
     <button id="room-prev" type="button" aria-label="Passo anterior"><span aria-hidden="true">◀</span></button>
     <div class="room-info"><strong id="room-title"></strong><span id="room-step"></span></div>
     <button id="room-next" type="button" aria-label="Próximo passo"><span aria-hidden="true">▶</span></button>
     <button id="room-auto" type="button" aria-label="Pausar a demonstração"><svg class="ico-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1" width="2.4" height="8" rx=".5"/><rect x="6" y="1" width="2.4" height="8" rx=".5"/></svg><svg class="ico-play" viewBox="0 0 10 10" aria-hidden="true" hidden><path d="M2.4 1.1v7.8L8.7 5z"/></svg></button>
+    <button id="room-video" type="button" class="video-pill" hidden><span aria-hidden="true">▶</span> Vídeo da skill</button>
     <button id="room-exit" type="button" class="primary">Voltar para a vila</button>
     <small id="room-hint" class="room-hint">Esc volta para a vila</small>
   </div>

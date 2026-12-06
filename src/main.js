@@ -16,7 +16,15 @@ const coarse=matchMedia('(pointer: coarse)').matches;
 const state={mode:'tour',tourTime:0,tourPaused:false,paused:false,panel:null,loaded:false,moving:false,quality:'auto',player:{x:0,z:0,yaw:0,pitch:0},keys:new Set(),joystick:{x:0,y:0},distance:0,room:null,roomBack:null,roomKey:''};
 let renderer,world,nav,scene,camera,orbit,sun,animationId,elapsed=0,last=0,lastMap=0,lastLocation='',toastTimer,contextLost=false,lookPointer=null,joyPointer=null,software=false,floorMesh;
 let pois=[],tourDuration=40,tourKeys=[],chapters=[],appearance={},extent=120,presentation=null;
-const look={x:0,y:0};
+const look={x:0,y:0}, roomRaycaster=new THREE.Raycaster(), roomPointer=new THREE.Vector2();
+function hitRoomTotem(e){
+  if(state.mode!=='room'||!state.room?.video?.mesh)return false;
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return false;
+  roomPointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  roomRaycaster.setFromCamera(roomPointer,camera);
+  return roomRaycaster.intersectObject(state.room.video.mesh,true).length>0;
+}
 function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
 function hideToast(){clearTimeout(toastTimer);$('toast').classList.remove('show');}
 // Os botões de pausar e continuar usam ícones desenhados, e não glifos de texto: um glifo
@@ -28,7 +36,7 @@ function exitPointer(){if(document.pointerLockElement===canvas)document.exitPoin
 function setPanel(name){
   const next=state.panel===name?null:name;state.panel=next;clearInput();exitPointer();
   // Um painel por vez: abrir o mapa ou os controles fecha o mapa de interações e a lista.
-  if(next){presentation?.closeGraph();presentation?.closeList();}
+  if(next){presentation?.closeGraph();presentation?.closeList();presentation?.closeCard();}
   $('map-panel').hidden=next!=='map';$('help-panel').hidden=next!=='help';
   $('map-toggle').setAttribute('aria-expanded',String(next==='map'));$('help-toggle').setAttribute('aria-expanded',String(next==='help'));
   if(orbit)orbit.enabled=state.mode==='orbit'&&!next;
@@ -38,8 +46,10 @@ function closePanels(){if(state.panel)setPanel(state.panel);}
 // Casa por dentro: a vila fica escondida e a sala da skill ocupa a cena.
 function exitRoom(){
   if(!state.room)return;
+  presentation?.closeVideo?.();
+  canvas.style.cursor='';
   scene.remove(state.room.group);state.room.dispose();state.room=null;state.roomKey='';
-  world.group.visible=true;floorMesh.visible=true;$('room-bar').hidden=true;
+  world.group.visible=true;floorMesh.visible=true;$('room-bar').hidden=true;$('room-video').hidden=true;
 }
 function leaveRoom(){if(!state.room)return;const back=state.roomBack||'tour';exitRoom();setMode(back);}
 function updateRoomBar(){
@@ -49,6 +59,7 @@ function updateRoomBar(){
   $('room-step').textContent=item?(room.step<3?'Passo '+(room.step+1)+' de 3':'Resultado'):'';
   setIcon($('room-auto'),!room.auto);
   $('room-auto').setAttribute('aria-label',room.auto?'Pausar a demonstração':'Continuar a demonstração');
+  $('room-video').hidden=!room.video;
 }
 function enterRoom(id){
   if(!state.loaded||!id)return;
@@ -57,7 +68,7 @@ function enterRoom(id){
   clearInput();closePanels();exitPointer();state.paused=false;$('paused-overlay').hidden=true;
   state.roomBack=state.mode==='room'?'tour':state.mode;
   let room;
-  try{room=createRoom(THREE,id);}
+  try{room=createRoom(THREE,id,{software,reducedMotion});}
   catch(error){console.error(error);toast('Não foi possível abrir esta casa.');return;}
   state.room=room;scene.add(room.group);world.group.visible=false;floorMesh.visible=false;
   state.mode='room';app.dataset.mode='room';orbit.enabled=false;scene.userData.exploration.mode='room';
@@ -211,6 +222,11 @@ function bindInput(){
   $('room-prev').addEventListener('click',()=>{state.room?.prev();updateRoomBar();});
   $('room-next').addEventListener('click',()=>{state.room?.next();updateRoomBar();});
   $('room-auto').addEventListener('click',()=>{state.room?.setAuto(!state.room.auto);updateRoomBar();});
+  $('room-video').addEventListener('click',()=>{
+    const v=state.room?.video;if(!v)return;
+    v.pause();
+    presentation?.openVideo?.(v.info,{onClose:()=>{if(state.room?.video===v)v.play();}});
+  });
   $('room-exit').addEventListener('click',leaveRoom);
   $('tour-pause').addEventListener('click',()=>{state.tourPaused=!state.tourPaused;setIcon($('tour-pause'),state.tourPaused);$('tour-pause').setAttribute('aria-label',state.tourPaused?'Continuar passeio':'Pausar passeio');});
   $('quality').addEventListener('change',e=>setQuality(e.target.value));
@@ -224,16 +240,32 @@ function bindInput(){
   document.addEventListener('pointerlockerror',()=>toast('Você pode arrastar a cena para olhar ao redor.'));
   const relevant=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
   window.addEventListener('keydown',e=>{
+    if(presentation?.isVideoOpen?.()){
+      if(e.code==='Escape'){e.preventDefault();presentation.closeVideo();}
+      else if(e.code==='Tab'){presentation.trapVideoFocus?.(e);}
+      return;
+    }
+    if(e.code==='Escape'){
+      if(state.panel){closePanels();clearInput();exitPointer();return;}
+      if(presentation?.isGraphOpen?.()){presentation.closeGraph();return;}
+      if(presentation?.isListOpen?.()){presentation.closeList();return;}
+      if(presentation?.current){presentation.closeCard();return;}
+      if(state.mode==='room'){leaveRoom();return;}
+      clearInput();exitPointer();return;
+    }
     if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
-    if(e.code==='Escape'){if(state.mode==='room'){leaveRoom();return;}closePanels();clearInput();exitPointer();return;}
     if(e.code==='KeyE'&&!e.repeat&&state.mode==='walk'&&!state.panel){const near=presentation?.nearest;if(near){e.preventDefault();enterRoom(near);}return;}
     if(e.code==='KeyM'&&!e.repeat){e.preventDefault();setPanel('map');return;}
     if(relevant.has(e.code)&&state.mode==='walk'&&!state.panel&&!state.paused){e.preventDefault();state.keys.add(e.code);}
   });
   window.addEventListener('keyup',e=>state.keys.delete(e.code));
   canvas.addEventListener('pointerdown',e=>{
+    if(state.mode==='room'&&e.button===0&&hitRoomTotem(e)){$('room-video').click();return;}
     if(state.mode!=='walk'||state.panel||state.paused)return;if(e.button!==0)return;
     lookPointer=e.pointerId;look.x=e.clientX;look.y=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(state.mode==='room')canvas.style.cursor=hitRoomTotem(e)?'pointer':'';
   });
   window.addEventListener('pointermove',e=>{
     if(state.mode!=='walk'||state.panel||state.paused)return;
@@ -250,7 +282,7 @@ function bindInput(){
   const endStick=e=>{if(e.pointerId!==joyPointer)return;joyPointer=null;state.joystick.x=state.joystick.y=0;$('stick').style.transform='';};
   $('joystick').addEventListener('pointerup',endStick);$('joystick').addEventListener('pointercancel',endStick);$('joystick').addEventListener('lostpointercapture',endStick);
   window.addEventListener('resize',resize);
-  document.addEventListener('visibilitychange',()=>{clearInput();last=performance.now();});
+  document.addEventListener('visibilitychange',()=>{clearInput();last=performance.now();if(document.hidden)state.room?.video?.pause();else if(!presentation?.isVideoOpen?.())state.room?.video?.play();});
   // Perder o foco só pausa a caminhada quando o mouse está capturado: com o mouse livre os
   // painéis e rótulos continuam clicáveis, e a apresentação não pode ser bloqueada por um overlay.
   window.addEventListener('blur',()=>{const locked=document.pointerLockElement===canvas;clearInput();if(locked&&state.mode==='walk'&&state.loaded){state.paused=true;$('paused-overlay').hidden=false;exitPointer();}});

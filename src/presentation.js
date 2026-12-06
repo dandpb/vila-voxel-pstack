@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {SKILLS, BLOCOS, ARESTAS, PLAYBOOKS, RESUMO} from './data/skills.js';
 import {exemplosDe} from './data/exemplos.js';
+import {videoDe} from './data/videos.js';
 
 const EDGE = {
   invoca: {color: '#ffd27a', label: 'invoca'},
@@ -270,6 +271,18 @@ export function createPresentation({world, actions}) {
     const enter = el('button', 'primary', 'Entrar na casa');
     enter.type = 'button';
     enter.addEventListener('click', () => { if (enterRoom) enterRoom(id); });
+    const skillVideo = videoDe(id);
+    if (skillVideo) {
+      const watchBtn = el('button', 'secondary');
+      watchBtn.type = 'button';
+      const ico = el('span', null, '▶');
+      ico.setAttribute('aria-hidden', 'true');
+      watchBtn.append(ico, document.createTextNode(' Assistir vídeo da skill'));
+      watchBtn.addEventListener('click', () => openVideoModal(skillVideo));
+      foot.append(enter, watchBtn);
+    } else {
+      foot.append(enter);
+    }
     const go = el('button', 'secondary', 'Ir até o prédio');
     go.type = 'button';
     go.addEventListener('click', () => {
@@ -281,7 +294,7 @@ export function createPresentation({world, actions}) {
     const graphButton = el('button', 'secondary', 'Ver no mapa de interações');
     graphButton.type = 'button';
     graphButton.addEventListener('click', () => { openGraph(id); });
-    foot.append(enter, go, graphButton);
+    foot.append(go, graphButton);
 
     cardPanel.append(head, meta, body, foot);
     cardPanel.hidden = false;
@@ -511,7 +524,11 @@ export function createPresentation({world, actions}) {
 
   function openGraph(focusId) {
     if (!graphBuilt) buildGraph();
+    closeList();
+    closeCard();
+    actions.closePanels?.();
     graph.hidden = false;
+    $('graph-toggle')?.setAttribute('aria-expanded', 'true');
     // O aviso flutuante cairia por cima do cabeçalho e dos filtros do mapa.
     actions.hideToast?.();
     if (focusId) {
@@ -519,28 +536,85 @@ export function createPresentation({world, actions}) {
       if (node) { node.classList.add('pulse'); setTimeout(() => node.classList.remove('pulse'), 2400); }
     }
   }
-  function closeGraph() { graph.hidden = true; }
+  function closeGraph() {
+    graph.hidden = true;
+    $('graph-toggle')?.setAttribute('aria-expanded', 'false');
+  }
 
   buildList();
   $('skills-toggle').addEventListener('click', () => {
     const open = listPanel.hidden;
+    if (open) {
+      closeCard();
+      closeGraph();
+      actions.closePanels?.();
+    }
     listPanel.hidden = !open;
     $('skills-toggle').setAttribute('aria-expanded', String(open));
     if (open) { actions.hideToast?.(); $('skills-search').focus(); }
   });
   $('skills-close').addEventListener('click', () => { listPanel.hidden = true; $('skills-toggle').setAttribute('aria-expanded', 'false'); });
   $('graph-toggle').addEventListener('click', () => { graph.hidden ? openGraph(current) : closeGraph(); });
-  const videoModal = $('video-modal'), video = $('tour-video');
-  $('video-open').addEventListener('click', () => { videoModal.hidden = false; video.currentTime = 0; video.play().catch(() => {}); });
-  $('video-close').addEventListener('click', () => { video.pause(); videoModal.hidden = true; });
-  window.addEventListener('keydown', event => { if (event.code === 'Escape' && !videoModal.hidden) { video.pause(); videoModal.hidden = true; } });
+  const videoModal = $('video-modal'), video = $('tour-video'), videoTitle = $('video-title'), videoNote = $('video-note');
+  const TOUR_VIDEO = {
+    src: './passeio.webm',
+    title: 'O passeio pela vila',
+    note: 'Gravação da própria vila: o passeio guiado com os rótulos dos prédios. Na página você também vê o cartão de cada skill e o mapa de interações.',
+    aspect: '16/9',
+  };
+  let onVideoClose = null, lastVideoFocus = null;
+  function openVideoModal(cfg = TOUR_VIDEO, {onClose = null} = {}) {
+    onVideoClose = onClose;
+    lastVideoFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const targetSrc = cfg.src || TOUR_VIDEO.src;
+    const sameSrc = video.getAttribute('src') === targetSrc;
+    if (cfg.poster) video.setAttribute('poster', cfg.poster);
+    else video.removeAttribute('poster');
+    if (!sameSrc || video.error) {
+      video.setAttribute('src', targetSrc);
+      video.load();
+    } else if (video.readyState > 0) {
+      video.currentTime = 0;
+    }
+    if (videoTitle) videoTitle.textContent = cfg.title || TOUR_VIDEO.title;
+    if (videoNote) videoNote.textContent = cfg.note || TOUR_VIDEO.note;
+    videoModal.classList.toggle('portrait', cfg.aspect === '9/16');
+    videoModal.hidden = false;
+    $('video-close')?.focus();
+    video.play().catch(() => {});
+  }
+  function closeVideoModal() {
+    video.pause();
+    videoModal.hidden = true;
+    const cb = onVideoClose;
+    const restore = lastVideoFocus;
+    onVideoClose = null;
+    lastVideoFocus = null;
+    if (restore?.isConnected) restore.focus();
+    if (cb) cb();
+  }
+  function trapVideoFocus(e) {
+    if (!videoModal.contains(document.activeElement)) {
+      e.preventDefault();
+      $('video-close')?.focus();
+    }
+  }
+  videoModal.querySelector('[data-focus-sentinel="start"]')?.addEventListener('focus', () => {
+    if (!videoModal.hidden) video.focus();
+  });
+  videoModal.querySelector('[data-focus-sentinel="end"]')?.addEventListener('focus', () => {
+    if (!videoModal.hidden) $('video-close')?.focus();
+  });
+  $('video-open').addEventListener('click', () => openVideoModal(TOUR_VIDEO));
+  $('video-close').addEventListener('click', closeVideoModal);
+  videoModal.addEventListener('click', event => { if (event.target === videoModal) closeVideoModal(); });
+  video.addEventListener('error', () => {
+    if (!videoModal.hidden && videoNote) videoNote.textContent = 'Não foi possível carregar este vídeo. Verifique sua conexão ou tente novamente.';
+  });
   $('graph-close').addEventListener('click', closeGraph);
   $('location-chip').addEventListener('click', () => {
     const nearest = nearestPoi();
     if (nearest) openCard(nearest);
-  });
-  window.addEventListener('keydown', event => {
-    if (event.code === 'Escape' && !graph.hidden) { closeGraph(); return; }
   });
   // A tecla E entra na casa mais próxima: quem trata isso é o main.js.
 
@@ -611,5 +685,5 @@ export function createPresentation({world, actions}) {
     }
   }
 
-  return {frame, openCard, closeCard, closeList, openGraph, closeGraph, get current() { return current; }, get nearest() { return nearestPoi(); }};
+  return {frame, openCard, closeCard, closeList, openGraph, closeGraph, openVideo: openVideoModal, closeVideo: closeVideoModal, trapVideoFocus, isVideoOpen: () => !videoModal.hidden, isGraphOpen: () => !graph.hidden, isListOpen: () => !listPanel.hidden, get current() { return current; }, get nearest() { return nearestPoi(); }};
 }
