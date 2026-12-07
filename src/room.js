@@ -138,25 +138,39 @@ export function createRoom(THREE, id, { software = false, reducedMotion = false 
     const allTriggers = skill.gatilho || [];
     const triggers = allTriggers.slice(0, 3);
     if (!triggers.length) { ink(ctx, 24); ctx.fillStyle = 'rgba(255,248,232,.7)'; ctx.fillText('Sem gatilho registrado.', 30, y); y += 36; }
+    const maxPillW = w - 60;
+    const maxTextW = maxPillW - 30;
     for (const trigger of triggers) {
       // Sem corte: reduz a fonte ou quebra em 2 linhas para caber dentro da pílula em painéis estreitos.
       let size = 20;
-      do { ink(ctx, size, 500); size--; } while (ctx.measureText(trigger).width + 30 > w - 60 && size >= 13);
-      if (ctx.measureText(trigger).width + 30 <= w - 60) {
+      do { ink(ctx, size, 500); size--; } while (ctx.measureText(trigger).width > maxTextW && size >= 13);
+      if (ctx.measureText(trigger).width <= maxTextW) {
         const width = ctx.measureText(trigger).width + 30;
         roundRect(ctx, 30, y - 26, width, 38, 19);
         ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
         ctx.fillStyle = '#fff8e8';
-        ctx.fillText(trigger, 45, y);
+        ctx.fillText(trigger, 45, y, maxTextW);
         y += 46;
       } else {
-        const lines = wrap(ctx, trigger, w - 90).slice(0, 2);
-        const pillW = Math.min(w - 60, Math.max(...lines.map(l => ctx.measureText(l).width)) + 30);
-        roundRect(ctx, 30, y - 22, pillW, 18 + lines.length * 18, 16);
-        ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
-        ctx.fillStyle = '#fff8e8';
-        lines.forEach((l, idx) => ctx.fillText(l, 45, y + idx * 18));
-        y += 26 + lines.length * 18;
+        const lines = wrap(ctx, trigger, maxTextW).slice(0, 2);
+        if (lines.length === 1) {
+          // Token único sem espaços (ex.: /principle-separate-before-serializing-shared-state): reduz até caber.
+          let fit = 13;
+          while (fit > 9 && ctx.measureText(trigger).width > maxTextW) { fit--; ink(ctx, fit, 500); }
+          const width = Math.min(maxPillW, ctx.measureText(trigger).width + 30);
+          roundRect(ctx, 30, y - 26, width, 38, 19);
+          ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
+          ctx.fillStyle = '#fff8e8';
+          ctx.fillText(trigger, 45, y, maxTextW);
+          y += 46;
+        } else {
+          const pillW = Math.min(maxPillW, Math.max(...lines.map(l => ctx.measureText(l).width)) + 30);
+          roundRect(ctx, 30, y - 22, pillW, 18 + lines.length * 18, 16);
+          ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
+          ctx.fillStyle = '#fff8e8';
+          lines.forEach((l, idx) => ctx.fillText(l, 45, y + idx * 18, maxTextW));
+          y += 26 + lines.length * 18;
+        }
       }
     }
     if (allTriggers.length > triggers.length) {

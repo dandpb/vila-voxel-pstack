@@ -362,7 +362,7 @@ export const SKILLS = {
   },
   "principle-migrate-callers-then-delete-legacy-apis": {
     "id": "principle-migrate-callers-then-delete-legacy-apis",
-    "pt": "Migrar os chamadores e apaga a API antiga na mesma onda, sem camada de compatibilidade.",
+    "pt": "Migra os chamadores e apaga a API antiga na mesma onda, sem camada de compatibilidade.",
     "grupo": "principio",
     "cluster": "execucao",
     "funciona": "sim",
