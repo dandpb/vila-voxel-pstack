@@ -414,6 +414,13 @@ export const VIDEOS = {
     note: 'Curta animado (9:16) mostrando como /principle-test-behavior-not-implementation aponta testes para o contrato público com asserções exatas em vez de prender helpers internos.',
     aspect: '9/16',
   },
+  'make-bot-ui': {
+    src: './videos/make-bot-ui.mp4',
+    poster: './videos/make-bot-ui-poster.jpg',
+    title: 'make-bot-ui · Página segura para webhook (Cursor)',
+    note: 'Curta animado (9:16) explicando o conceito de página local com servidor seguro para acordar um bot por webhook, deixando claro que a skill exige Cursor Automations e não roda no MiniMax Code.',
+    aspect: '9/16',
+  },
 };
 
 export function videoDe(id) {
