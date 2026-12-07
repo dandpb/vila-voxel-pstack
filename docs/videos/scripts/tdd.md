@@ -3,7 +3,7 @@
 - **Skill:** `tdd`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[✅] Publicado` (`9.3 / 10` na revisão crítica; `39.47 s` · `5.63 MB`)
+- **Status:** `[✅] Publicado` (`9.3 / 10` na revisão crítica; `39.47 s` · `5.16 MB` · `-14.9 LUFS` · `yuv420p`)
 - **Artefatos gerados:** [tdd.mp4](../../../public/videos/tdd.mp4) · [tdd-poster.jpg](../../../public/videos/tdd-poster.jpg)
 - **Título no catálogo (`videos.js`):** `TDD na prática · O centavo que sumiu`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como usar /tdd: escrever um teste barato que falha pelo motivo exato, corrigir o cálculo e travar a regressão em verde.`

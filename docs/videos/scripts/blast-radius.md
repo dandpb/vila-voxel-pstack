@@ -3,7 +3,7 @@
 - **Skill:** `blast-radius`
 - **Bairro:** Laboratório de Verificação
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[✅] Publicado (4,63 MB · 42,62 s · -14,5 LUFS · 0 freeze/black)`
+- **Status:** `[✅] Publicado (4,27 MB · 42,63 s · -14,5 LUFS · yuv420p · 0 freeze/black)`
 - **Duração medida:** `42,62 s` (107 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`, fallback `blést rêidius` em `gen_tts.py`)
 - **Título no catálogo (`videos.js`):** `blast-radius · O que quebra fora do diff`
 - **Nota no catálogo (`videos.js`):** `Curta animado (9:16) mostrando como /blast-radius descobre efeitos colaterais fora do diff e prova o fato de segurança com execução real.`

@@ -3,7 +3,7 @@
 - **Skill:** `architect`
 - **Bairro:** Ponte do Paralelismo
 - **Suporte no MiniMax Code:** `sim`
-- **Status:** `[✅] Publicado` (`43.70 s` · `5.27 MB` · `-14.6 LUFS`)
+- **Status:** `[✅] Publicado` (`43.70 s` · `4.85 MB` · `-14.6 LUFS` · `yuv420p`)
 - **Artefatos gerados:** [architect.mp4](../../../public/videos/architect.mp4) · [architect-poster.jpg](../../../public/videos/architect-poster.jpg)
 - **Duração alvo:** ~43.7 s (108 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `architect · Desenha antes de codar`

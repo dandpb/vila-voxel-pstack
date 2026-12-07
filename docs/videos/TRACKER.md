@@ -25,7 +25,7 @@ Processo detalhado, padrões técnicos e lições aprendidas: [PLAYBOOK.md](./PL
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `tdd` | Laboratório de Verificação | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (9.3/10)** | [scripts/tdd.md](./scripts/tdd.md) |
+| `tdd` | Laboratório de Verificação | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (5.16 MB · 9.3/10)** | [scripts/tdd.md](./scripts/tdd.md) |
 
 ---
 
@@ -35,9 +35,9 @@ Fecha a "jornada típica" de 5 skills destacada no mapa de interações (`poteto
 
 | Skill | Bairro | MiniMax Code | Roteiro | TTS | Render | Integrado | Status | Arquivo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `poteto-mode` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.38 MB)** | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
-| `architect` | Ponte do Paralelismo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (5.27 MB)** | [scripts/architect.md](./scripts/architect.md) |
-| `blast-radius` | Laboratório de Verificação | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.63 MB)** | [scripts/blast-radius.md](./scripts/blast-radius.md) |
+| `poteto-mode` | Torre do Modo | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.01 MB)** | [scripts/poteto-mode.md](./scripts/poteto-mode.md) |
+| `architect` | Ponte do Paralelismo | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.85 MB)** | [scripts/architect.md](./scripts/architect.md) |
+| `blast-radius` | Laboratório de Verificação | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.27 MB)** | [scripts/blast-radius.md](./scripts/blast-radius.md) |
 | `unslop` | Oficina de Código e Texto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.34 MB)** | [scripts/unslop.md](./scripts/unslop.md) |
 
 ---
@@ -85,10 +85,10 @@ Provas executáveis/formais, benchmarks, tradução de vocabulário e retomada d
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `create-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.24 MB · 9.5/10)** | [scripts/create-verification-skill.md](./scripts/create-verification-skill.md) |
 | `maintain-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.10 MB · 9.5/10)** | [scripts/maintain-verification-skill.md](./scripts/maintain-verification-skill.md) |
-| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.44 MB · 9.5/10)** | [scripts/create-formal-verification-skill.md](./scripts/create-formal-verification-skill.md) |
-| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.35 MB · 9.5/10)** | [scripts/maintain-formal-verification-skill.md](./scripts/maintain-formal-verification-skill.md) |
+| `create-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.26 MB · 9.5/10)** | [scripts/create-formal-verification-skill.md](./scripts/create-formal-verification-skill.md) |
+| `maintain-formal-verification-skill` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.28 MB · 9.5/10)** | [scripts/maintain-formal-verification-skill.md](./scripts/maintain-formal-verification-skill.md) |
 | `statechart` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.06 MB · 9.5/10)** | [scripts/statechart.md](./scripts/statechart.md) |
-| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.31 MB · 9.5/10)** | [scripts/benchmark-checklist.md](./scripts/benchmark-checklist.md) |
+| `benchmark-checklist` | Laboratório de Verificação | `parcial` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.22 MB · 9.5/10)** | [scripts/benchmark-checklist.md](./scripts/benchmark-checklist.md) |
 | `bro` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.32 MB · 9.6/10)** | [scripts/bro.md](./scripts/bro.md) |
 | `in-your-own-words` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (3.91 MB · 9.6/10)** | [scripts/in-your-own-words.md](./scripts/in-your-own-words.md) |
 | `reframe` | Casa de Explicação e Contexto | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` **Publicado (4.11 MB · 9.6/10)** | [scripts/reframe.md](./scripts/reframe.md) |
@@ -116,7 +116,7 @@ Princípios fundacionais de pensamento e design antes de escrever código. Forma
 | `principle-laziness-protocol` | Praça dos Princípios | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.53 MB · 9.6/10) | [scripts/principle-laziness-protocol.md](./scripts/principle-laziness-protocol.md) |
 | `principle-subtract-before-you-add` | Praça dos Princípios | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.54 MB · 9.6/10) | [scripts/principle-subtract-before-you-add.md](./scripts/principle-subtract-before-you-add.md) |
 | `principle-minimize-reader-load` | Praça dos Princípios | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.60 MB · 9.6/10) | [scripts/principle-minimize-reader-load.md](./scripts/principle-minimize-reader-load.md) |
-| `principle-fix-root-causes` | Praça dos Princípios | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.60 MB · 9.6/10) | [scripts/principle-fix-root-causes.md](./scripts/principle-fix-root-causes.md) |
+| `principle-fix-root-causes` | Praça dos Princípios | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.50 MB · 9.6/10) | [scripts/principle-fix-root-causes.md](./scripts/principle-fix-root-causes.md) |
 
 ---
 
@@ -136,7 +136,7 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `principle-migrate-callers-then-delete-legacy-apis` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.36 MB · 9.8/10) | [scripts/principle-migrate-callers-then-delete-legacy-apis.md](./scripts/principle-migrate-callers-then-delete-legacy-apis.md) |
 | `principle-outcome-oriented-execution` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.61 MB · 9.8/10) | [scripts/principle-outcome-oriented-execution.md](./scripts/principle-outcome-oriented-execution.md) |
 | `principle-boundary-discipline` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.57 MB · 9.8/10) | [scripts/principle-boundary-discipline.md](./scripts/principle-boundary-discipline.md) |
-| `principle-explain-the-number` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.60 MB · 9.8/10) | [scripts/principle-explain-the-number.md](./scripts/principle-explain-the-number.md) |
+| `principle-explain-the-number` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.51 MB · 9.8/10) | [scripts/principle-explain-the-number.md](./scripts/principle-explain-the-number.md) |
 | `principle-test-behavior-not-implementation` | Bairro da Execução | `sim` | ✅ | ✅ | ✅ | ✅ | `[✅]` Publicado (4.44 MB · 9.8/10) | [scripts/principle-test-behavior-not-implementation.md](./scripts/principle-test-behavior-not-implementation.md) |
 
 ---
@@ -169,3 +169,4 @@ Princípios de entrega disciplinada, verificação real, automação e idempotê
 | `2026-12-07` | **Onda 5 — Praça dos Princípios (`12/12`) concluída** e aprovada em revisão independente via `/critico-otimizacao-entrega`: Sub-lote 5A (`8.2 → 9.6/10`, 2 rodadas: 6 skills + auto-shrink de títulos em `src/room.js:232-239` + polimento em `foundational-thinking` e `model-the-domain`) + Sub-lote 5B (`8.7 → 9.6/10`, 2 rodadas: 6 skills + correção `IMPORT QUEBRADO` em `never-block-on-the-human` + `videos.js:323` + sincronização das 12 fichas), com validação ao vivo no navegador + `npm run check`/`npm run build` limpos. | `47/60` publicados (**Ondas 1, 2, 3, 4 e 5 100% concluídas**) · `13/60` roteiros | Iniciar Onda 6 — Bairro da Execução (`12` skills). |
 | `2026-12-07` | **Onda 6 — Bairro da Execução (`12/12`) concluída** e aprovada em revisão independente via `/critico-otimizacao-entrega` na Rodada 1: Sub-lote 6A (`9.6/10`: 6 skills) + Sub-lote 6B (`9.8/10`: 6 skills), com correção em `src/room.js:141-175` (auto-shrink/wrap nas pílulas de `QUANDO USAR` re-verificado ao vivo no navegador), `src/data/skills.js:365`, sincronização das 12 fichas e `npm run check`/`npm run build` limpos. | `59/60` publicados (**Ondas 1 a 6 100% concluídas**) · `1/60` roteiro (`make-bot-ui`) | Executar Onda 7 — Caso Especial (`make-bot-ui`) e fechar `60/60`. |
 | `2026-12-07` | **Onda 7 — Caso Especial (`make-bot-ui`) concluída** (`40.93 s`, `3.94 MB`, `-14.4 LUFS`, `fb=0`, `540×960`) e aprovada em revisão independente via `/critico-otimizacao-entrega` na Rodada 1 (`9.7/10`), validada no navegador (`Oficina de Código e Texto · Não funciona aqui`, aviso vermelho `POR QUE NÃO FUNCIONA AQUI` + modal `9:16` + selo `NÃO RODA NO MCODE ✖`) e com `npm run check`/`npm run build` limpos — encerrando **100% das 60 skills**. | `60/60` publicados (**Todas as 60 skills / Ondas 1–7 100% concluídas**) | Projeto 100% concluído e publicado na `main`. |
+| `2026-12-07` | **Auditoria global `60/60` (Rodada 1 independente + Rodada 2 corrigida):** Rodada 1 (`7.2/10`, avaliador independente `13649b15`) apontou 25 fichas zeradas em `docs/videos/scripts/`, 5 MP4s `> 45 s` e 4 MP4s em `yuvj420p`. Todas as 25 fichas foram restauradas e resincronizadas, os 4 MP4s iniciais (`tdd`, `poteto-mode`, `architect`, `blast-radius`) recodificados para `yuv420p(tv)` e os 5 MP4s acima de `45 s` (`create-formal-verification-skill`, `maintain-formal-verification-skill`, `benchmark-checklist`, `principle-fix-root-causes`, `principle-explain-the-number`) ajustados para `44.39–44.53 s` (`-14.0/-14.1 LUFS`, `fb=0`). Na Rodada 2, o subagente independente atingiu cota `HTTP 429`; aplicadas auto-revisão adversarial (Degrau 3, `8.9/10` — teto sem aprovação externa), auditoria `60/60`, `npm run check` e `npm run build` limpos. | `60/60` publicados (**100% em `yuv420p`, `<= 45 s`, fichas íntegras**) | Opcional: rodar reavaliação externa independente quando a cota resetar. |

@@ -3,7 +3,7 @@
 - **Skill:** `poteto-mode`
 - **Bairro:** Torre do Modo
 - **Suporte no MiniMax Code:** `parcial`
-- **Status:** `[✅] Publicado` (`37.67 s` · `4.38 MB` · `-14.9 LUFS`)
+- **Status:** `[✅] Publicado` (`37.67 s` · `4.01 MB` · `-14.9 LUFS` · `yuv420p`)
 - **Artefatos gerados:** [poteto-mode.mp4](../../../public/videos/poteto-mode.mp4) · [poteto-mode-poster.jpg](../../../public/videos/poteto-mode-poster.jpg)
 - **Duração alvo:** ~36–40 s (114 palavras PT-BR, `pt-BR-AntonioNeural` `+8%`)
 - **Título no catálogo (`videos.js`):** `poteto-mode · Sem chute no escuro`
