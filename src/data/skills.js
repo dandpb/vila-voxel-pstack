@@ -56,7 +56,7 @@ export const SKILLS = {
     "gatilho": [
       "apply type system discipline",
       "/principle-type-system-discipline",
-      "torne o estado inválido unrepresentável"
+      "torne o estado inválido irrepresentável"
     ]
   },
   "principle-attack-the-premise": {

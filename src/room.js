@@ -229,8 +229,14 @@ export function createRoom(THREE, id, { software = false, reducedMotion = false 
     }
     ink(ctx, 20, 700); ctx.fillStyle = pal.accent;
     ctx.fillText('EXEMPLO ' + (state.example + 1) + ' DE ' + exemplos.length, 30, 46);
-    ink(ctx, 30, 700); ctx.fillStyle = '#fff8e8';
-    const y = text(ctx, item.titulo, 30, 88, w - 60, 36, 2);
+    let titleSize = 30;
+    ink(ctx, titleSize, 700);
+    while (titleSize > 20 && wrap(ctx, item.titulo, w - 60).length > 2) {
+      titleSize -= 2;
+      ink(ctx, titleSize, 700);
+    }
+    ctx.fillStyle = '#fff8e8';
+    const y = text(ctx, item.titulo, 30, 86, w - 60, titleSize + 5, 2);
     // O contexto acompanha os passos; quando eles terminam, o resultado toma o lugar.
     if (state.step >= 3) {
       ctx.fillStyle = 'rgba(255,255,255,.22)';
