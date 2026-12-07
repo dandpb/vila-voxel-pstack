@@ -140,9 +140,7 @@ Estas regras vieram diretamente das **4 rodadas de revisão crítica independent
   - Modal `#video-modal` com `role="dialog"`, `aria-modal="true"`, `aria-labelledby="video-title"`, clique no fundo para fechar, retry automático se `video.error`, sentinelas de foco sem bloquear os controles internos de `<video controls>`.
   - `Escape` em camadas (`#video-modal` → `#map-panel`/`#help-panel` → `#graph` → `#skills-panel` → `#card-panel` → `leaveRoom()`), funcionando inclusive quando o foco está em `#skills-search`.
   - Exclusão mútua entre todos os painéis laterais/modais e barra `#room-bar` responsiva em `1280×320` sem cobrir as placas dos 3 pedestais.
-- **Melhorias cosméticas opcionais herdadas da Rodada 4 (`MINOR`, não bloqueantes):**
-  - Em [`index.html`](../../index.html#L50-L58), trocar `aria-hidden="true"` das sentinelas focáveis por ausência do atributo ou usar `inert` nos irmãos quando o modal abrir (evita alerta `aria-hidden-focus` em auditoria automatizada).
-  - Em [`src/presentation.js`](../../src/presentation.js#L556), trocar o callback inline de `#skills-close` por `closeList`.
+  - Sentinelas focáveis em [`index.html`](../../index.html#L50-L58) sem `aria-hidden="true"` (evita alerta `aria-hidden-focus`) e `#skills-close` em [`src/presentation.js`](../../src/presentation.js#L556) ligado diretamente a `closeList`.
 
 ---
 

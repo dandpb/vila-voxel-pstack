@@ -4,3 +4,8 @@ dist/
 .DS_Store
 *.log
 qa/
+.deploy-dist/
+.deploy-source/
+.probe-mp4.mjs
+.recompress-report.json
+.recompress.mjs

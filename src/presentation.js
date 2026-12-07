@@ -553,7 +553,7 @@ export function createPresentation({world, actions}) {
     $('skills-toggle').setAttribute('aria-expanded', String(open));
     if (open) { actions.hideToast?.(); $('skills-search').focus(); }
   });
-  $('skills-close').addEventListener('click', () => { listPanel.hidden = true; $('skills-toggle').setAttribute('aria-expanded', 'false'); });
+  $('skills-close').addEventListener('click', closeList);
   $('graph-toggle').addEventListener('click', () => { graph.hidden ? openGraph(current) : closeGraph(); });
   const videoModal = $('video-modal'), video = $('tour-video'), videoTitle = $('video-title'), videoNote = $('video-note');
   const TOUR_VIDEO = {

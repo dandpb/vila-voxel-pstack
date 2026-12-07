@@ -191,8 +191,6 @@ const ARCH = {
   }
 };
 
-ARCH.principio = ARCH.principle;
-
 function layoutBlock(count) {
   if (count > MAX_PER_BLOCK) throw new Error('Bloco com mais de ' + MAX_PER_BLOCK + ' skills: ' + count);
   const cols = count <= 2 ? count : count <= 6 ? 3 : 4;
