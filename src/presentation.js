@@ -502,13 +502,60 @@ export function createPresentation({world, actions}) {
     summary.textContent = RESUMO.total + ' skills · ' + RESUMO.sim + ' funcionam · ' + RESUMO.parcial + ' funcionam em parte · ' + RESUMO.nao + ' não funciona · ' + edges.length + ' interações tipadas (' + typedPairs + ' pares) de ' + pairs.length + ' relações';
     graphBuilt = true;
 
+    let pinnedHighlight = null;
+    function applyPinnedHighlight() {
+      if (!pinnedHighlight) {
+        for (const path of edgeGroup.children) path.classList.remove('hot', 'dim');
+        for (const node of Object.values(nodeEls)) node.classList.remove('hot', 'dim');
+        return;
+      }
+      const {ids, pairs: routePairs} = pinnedHighlight;
+      for (const path of edgeGroup.children) {
+        const pairMatch = routePairs.some(
+          ([a, b]) => (path.dataset.from === a && path.dataset.to === b) || (path.dataset.from === b && path.dataset.to === a)
+        );
+        const nodeTouch = !routePairs.length && (ids.has(path.dataset.from) || ids.has(path.dataset.to));
+        const hot = pairMatch || nodeTouch;
+        path.classList.toggle('hot', hot);
+        path.classList.toggle('dim', !hot);
+      }
+      for (const [other, node] of Object.entries(nodeEls)) {
+        const hot = ids.has(other);
+        node.classList.toggle('hot', hot);
+        node.classList.toggle('dim', !hot);
+      }
+    }
+    function setPinnedHighlight(nodeIds, routePairs = []) {
+      const ids = new Set(nodeIds || []);
+      if (!ids.size) {
+        clearPinnedHighlight();
+        return;
+      }
+      pinnedHighlight = {ids, pairs: routePairs};
+      applyPinnedHighlight();
+      const clearBtn = $('relate-clear');
+      if (clearBtn) clearBtn.hidden = false;
+    }
+    function clearPinnedHighlight() {
+      pinnedHighlight = null;
+      applyPinnedHighlight();
+      const clearBtn = $('relate-clear');
+      if (clearBtn) clearBtn.hidden = true;
+    }
     function highlight(id, on) {
+      if (!on && pinnedHighlight) {
+        applyPinnedHighlight();
+        return;
+      }
       for (const path of edgeGroup.children) {
         const touches = path.dataset.from === id || path.dataset.to === id;
         path.classList.toggle('hot', on && touches);
         path.classList.toggle('dim', on && !touches);
       }
-      for (const [other, node] of Object.entries(nodeEls)) node.classList.toggle('dim', on && other !== id && !pairs.some(e => (e.de === id && e.para === other) || (e.para === id && e.de === other)));
+      for (const [other, node] of Object.entries(nodeEls)) {
+        node.classList.remove('hot');
+        node.classList.toggle('dim', on && other !== id && !pairs.some(e => (e.de === id && e.para === other) || (e.para === id && e.de === other)));
+      }
     }
     function applyFilter() {
       for (const [id, node] of Object.entries(nodeEls)) {
@@ -520,6 +567,173 @@ export function createPresentation({world, actions}) {
         path.classList.toggle('hidden-node', !visible);
       }
     }
+
+    const relateToggle = $('relate-toggle'), relateLabEl = $('relate-lab'), relateStatus = $('relate-status');
+    const relateFrom = $('relate-from'), relateTo = $('relate-to'), relateRouteBtn = $('relate-route');
+    const relateSearch = $('relate-search'), relateSearchBtn = $('relate-search-btn');
+    const relatePresets = $('relate-presets'), relateCypher = $('relate-cypher'), relateRunBtn = $('relate-run');
+    const relateOutput = $('relate-output'), relateClearBtn = $('relate-clear');
+    let relateLabInstance = null, relateLoading = null;
+
+    if (relateFrom && relateTo) {
+      const sortedIds = Object.keys(SKILLS).sort();
+      for (const id of sortedIds) {
+        const optA = el('option', null, id); optA.value = id;
+        const optB = el('option', null, id); optB.value = id;
+        relateFrom.append(optA);
+        relateTo.append(optB);
+      }
+      if (SKILLS['poteto-mode']) relateFrom.value = 'poteto-mode';
+      if (SKILLS.why) relateTo.value = 'why';
+    }
+
+    const skillChipButton = (id) => {
+      const btn = el('button', 'relate-skill-chip', id);
+      btn.type = 'button';
+      btn.title = SKILLS[id]?.pt || id;
+      btn.addEventListener('click', () => { closeGraph(); openCard(id); });
+      return btn;
+    };
+
+    const renderRelateTable = (columns, rows, elapsedMs, emptyMsg = 'Nenhum resultado.') => {
+      relateOutput.replaceChildren();
+      relateOutput.append(el('div', 'relate-meta', rows.length + ' linha(s) · ' + elapsedMs + ' ms'));
+      if (!rows.length) {
+        relateOutput.append(el('p', 'relate-empty', emptyMsg));
+        return;
+      }
+      const table = el('table', 'relate-table');
+      const thead = el('thead'), headRow = el('tr');
+      for (const col of columns) headRow.append(el('th', null, col));
+      thead.append(headRow);
+      const tbody = el('tbody');
+      for (const row of rows) {
+        const tr = el('tr');
+        for (const col of columns) {
+          const td = el('td');
+          const val = row[col];
+          if (typeof val === 'string' && SKILLS[val]) {
+            td.append(skillChipButton(val));
+          } else if (Array.isArray(val)) {
+            if (!val.length) td.textContent = '—';
+            else val.forEach((item, idx) => {
+              if (idx > 0) td.append(document.createTextNode(', '));
+              if (typeof item === 'string' && SKILLS[item]) td.append(skillChipButton(item));
+              else td.append(document.createTextNode(String(item)));
+            });
+          } else {
+            td.textContent = val == null ? '—' : String(val);
+          }
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+      table.append(thead, tbody);
+      relateOutput.append(table);
+    };
+
+    const ensureRelateLab = async () => {
+      if (relateLabInstance) return relateLabInstance;
+      if (!relateLoading) {
+        if (relateStatus) relateStatus.textContent = 'Carregando Relate WASM e indexando 60 skills…';
+        relateLoading = import('./relate-lab.js')
+          .then(mod => mod.initRelateLab())
+          .then(lab => {
+            relateLabInstance = lab;
+            if (relateStatus) {
+              relateStatus.textContent =
+                'Relate WASM pronto em ' + lab.initMs + ' ms · ' +
+                lab.counts.skills + ' skills · ' + lab.counts.blocos + ' bairros · ' +
+                lab.counts.playbooks + ' playbooks · ' + lab.counts.arestas + ' arestas';
+            }
+            if (relatePresets && !relatePresets.children.length) {
+              for (const preset of lab.presets) {
+                const btn = el('button', 'relate-preset', preset.label);
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                  if (relateCypher) relateCypher.value = preset.cypher;
+                  executeCypherQuery(preset.cypher);
+                });
+                relatePresets.append(btn);
+              }
+              if (relateCypher && !relateCypher.value) relateCypher.value = lab.presets[0].cypher;
+            }
+            return lab;
+          })
+          .catch(err => {
+            relateLoading = null;
+            if (relateStatus) relateStatus.textContent = 'Erro ao iniciar Relate WASM: ' + err.message;
+            throw err;
+          });
+      }
+      return relateLoading;
+    };
+
+    const executeRouteQuery = async () => {
+      const lab = await ensureRelateLab();
+      const res = lab.findRoute(relateFrom?.value, relateTo?.value);
+      relateOutput.replaceChildren();
+      if (res.error) {
+        relateOutput.append(el('p', 'relate-error', res.error));
+        return;
+      }
+      if (!res.found) {
+        clearPinnedHighlight();
+        relateOutput.append(el('p', 'relate-empty', 'Sem caminho conectado entre ' + relateFrom.value + ' e ' + relateTo.value + ' (' + res.elapsedMs + ' ms).'));
+        return;
+      }
+      const modeLabel = res.directed ? 'caminho direcionado' : 'caminho não-direcionado';
+      relateOutput.append(el('div', 'relate-meta', res.hops + ' salto(s) · ' + modeLabel + ' · ' + res.elapsedMs + ' ms'));
+      const strip = el('div', 'relate-route-pills');
+      const routePairs = [];
+      res.path.forEach((id, i) => {
+        strip.append(skillChipButton(id));
+        if (i < res.path.length - 1) {
+          routePairs.push([id, res.path[i + 1]]);
+          strip.append(el('span', 'relate-edge-badge', '—[' + (res.types[i] || 'REL') + ']→'));
+        }
+      });
+      relateOutput.append(strip);
+      setPinnedHighlight(res.path, routePairs);
+    };
+
+    const executeSearchQuery = async () => {
+      const lab = await ensureRelateLab();
+      const res = lab.searchSkills(relateSearch?.value || '');
+      if (res.error) {
+        relateOutput.replaceChildren(el('p', 'relate-error', res.error));
+        return;
+      }
+      renderRelateTable(['id', 'cluster', 'funciona', 'score', 'deps', 'pt'], res.rows, res.elapsedMs, 'Nenhuma skill encontrada para essa busca.');
+      setPinnedHighlight(res.highlightIds);
+    };
+
+    const executeCypherQuery = async (sql) => {
+      const lab = await ensureRelateLab();
+      const query = (sql ?? relateCypher?.value ?? '').trim();
+      if (!query) return;
+      const res = lab.runCypher(query);
+      if (res.error) {
+        relateOutput.replaceChildren(el('p', 'relate-error', res.error));
+        return;
+      }
+      renderRelateTable(res.columns, res.rows, res.elapsedMs);
+      if (res.highlightIds.length) setPinnedHighlight(res.highlightIds);
+      else clearPinnedHighlight();
+    };
+
+    relateClearBtn?.addEventListener('click', clearPinnedHighlight);
+    relateRouteBtn?.addEventListener('click', executeRouteQuery);
+    relateSearchBtn?.addEventListener('click', executeSearchQuery);
+    relateSearch?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); executeSearchQuery(); } });
+    relateRunBtn?.addEventListener('click', () => executeCypherQuery());
+    relateCypher?.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); executeCypherQuery(); } });
+    relateToggle?.addEventListener('click', () => {
+      const opening = relateLabEl.hidden;
+      relateLabEl.hidden = !opening;
+      relateToggle.setAttribute('aria-expanded', String(opening));
+      if (opening) ensureRelateLab();
+    });
   }
 
   function openGraph(focusId) {

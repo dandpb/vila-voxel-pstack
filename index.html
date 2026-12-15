@@ -37,9 +37,38 @@
     <div class="graph-inner">
       <div class="graph-head">
         <div><h2>Mapa de interações</h2><p id="graph-summary"></p></div>
-        <button class="close-panel" id="graph-close" aria-label="Fechar mapa de interações">×</button>
+        <div class="graph-head-actions">
+          <button id="relate-toggle" class="tool relate-toggle" type="button" aria-expanded="false">◈ Relate Cypher</button>
+          <button class="close-panel" id="graph-close" aria-label="Fechar mapa de interações">×</button>
+        </div>
       </div>
       <div id="graph-filters" class="graph-filters"></div>
+      <section id="relate-lab" class="relate-lab" hidden>
+        <div class="relate-status-row">
+          <span id="relate-status">Clique em "Relate Cypher" para iniciar o grafo WASM sob demanda.</span>
+          <button id="relate-clear" type="button" class="relate-clear" hidden>Limpar destaque</button>
+        </div>
+        <div class="relate-bar">
+          <div class="relate-group">
+            <label for="relate-from">Rota</label>
+            <select id="relate-from" aria-label="Skill de origem"></select>
+            <span aria-hidden="true">→</span>
+            <select id="relate-to" aria-label="Skill de destino"></select>
+            <button id="relate-route" type="button">Traçar rota</button>
+          </div>
+          <div class="relate-group">
+            <label for="relate-search">Oráculo</label>
+            <input id="relate-search" type="search" placeholder="Ex.: codigo OR test*, bug, revisao" aria-label="Buscar no grafo com full-text" />
+            <button id="relate-search-btn" type="button">Buscar</button>
+          </div>
+        </div>
+        <div id="relate-presets" class="relate-presets"></div>
+        <div class="relate-cypher-row">
+          <textarea id="relate-cypher" rows="2" aria-label="Consulta Cypher 25" spellcheck="false"></textarea>
+          <button id="relate-run" type="button">Rodar Cypher</button>
+        </div>
+        <div id="relate-output" class="relate-output" aria-live="polite"></div>
+      </section>
       <div id="graph-canvas" class="graph-canvas"></div>
       <div class="graph-foot">
         <div id="graph-legend" class="graph-legend"></div>
