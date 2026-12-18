@@ -36,7 +36,7 @@ function exitPointer(){if(document.pointerLockElement===canvas)document.exitPoin
 function setPanel(name){
   const next=state.panel===name?null:name;state.panel=next;clearInput();exitPointer();
   // Um painel por vez: abrir o mapa ou os controles fecha o mapa de interações e a lista.
-  if(next){presentation?.closeGraph();presentation?.closeList();presentation?.closeCard();}
+  if(next){presentation?.closeGraph();presentation?.closeList();presentation?.closeCard();presentation?.closeDecision?.();}
   $('map-panel').hidden=next!=='map';$('help-panel').hidden=next!=='help';
   $('map-toggle').setAttribute('aria-expanded',String(next==='map'));$('help-toggle').setAttribute('aria-expanded',String(next==='help'));
   if(orbit)orbit.enabled=state.mode==='orbit'&&!next;
@@ -64,7 +64,7 @@ function updateRoomBar(){
 function enterRoom(id){
   if(!state.loaded||!id)return;
   if(state.room&&state.room.id===id)return;
-  exitRoom();presentation?.closeCard();presentation?.closeList();presentation?.closeGraph();
+  exitRoom();presentation?.closeCard();presentation?.closeList();presentation?.closeGraph();presentation?.closeDecision?.();
   clearInput();closePanels();exitPointer();state.paused=false;$('paused-overlay').hidden=true;
   state.roomBack=state.mode==='room'?'tour':state.mode;
   let room;
@@ -130,11 +130,20 @@ function setupScene(){
   orbit=new OrbitControls(camera,canvas);orbit.enabled=false;orbit.enableDamping=true;orbit.dampingFactor=.08;orbit.minDistance=world.overview.minDistance??8;orbit.maxDistance=world.overview.maxDistance??extent*3;orbit.maxPolarAngle=Math.PI*.49;orbit.minPolarAngle=.18;orbit.enablePan=true;orbit.screenSpacePanning=false;orbit.target.fromArray(world.overview.target);
   orbit.addEventListener('change',()=>{orbit.target.x=THREE.MathUtils.clamp(orbit.target.x,b.minX,b.maxX);orbit.target.z=THREE.MathUtils.clamp(orbit.target.z,b.minZ,b.maxZ);orbit.target.y=THREE.MathUtils.clamp(orbit.target.y,0,extent*.2);});
   populateCopy();resize();setQuality('auto');buildPlaces();state.loaded=true;
-  presentation=createPresentation({world,actions:{setMode,toast,hideToast,enterRoom,closePanels}});state.player={...world.spawn,pitch:world.spawn.pitch??0};updateSun();updateTour(0);renderer.render(scene,camera);
+  presentation=createPresentation({world,actions:{setMode,toast,hideToast,enterRoom,closePanels,captureSceneSnapshot}});state.player={...world.spawn,pitch:world.spawn.pitch??0};updateSun();updateTour(0);renderer.render(scene,camera);
   $('loader').classList.add('done');setTimeout(()=>$('loader').hidden=true,650);
   if(reducedMotion){$('camera-bob').checked=false;setMode('orbit');toast('Movimento reduzido ativo. Você pode iniciar o passeio quando quiser.');}
   Object.defineProperty(window,'__VOXEL_EXPLORER__',{configurable:true,value:{get state(){return {mode:state.mode,room:state.room?state.room.id:null,player:{...state.player},tourTime:state.tourTime,paused:state.paused,loaded:state.loaded,renderer:software?'software':'webgl'};},get stats(){return {...world.stats,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};}}});
   last=performance.now();animationId=requestAnimationFrame(frame);
+}
+function captureSceneSnapshot(){
+  if(!renderer||!scene||!camera)return null;
+  try{
+    renderer.render(scene,camera);
+    const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+    const comma=dataUrl.indexOf(',');
+    return {data:comma>=0?dataUrl.slice(comma+1):dataUrl,mimeType:'image/jpeg',name:'cena-vila-3d.jpg'};
+  }catch{return null;}
 }
 function populateCopy(){
   document.title=world.title+' · Lugares em Voxel';$('place-brand').textContent=world.title;$('place-subtitle').textContent=world.subtitle||'UM LUGAR EM VOXELS';
@@ -247,6 +256,7 @@ function bindInput(){
     }
     if(e.code==='Escape'){
       if(state.panel){closePanels();clearInput();exitPointer();return;}
+      if(presentation?.isDecisionOpen?.()){presentation.closeDecision();return;}
       if(presentation?.isGraphOpen?.()){presentation.closeGraph();return;}
       if(presentation?.isListOpen?.()){presentation.closeList();return;}
       if(presentation?.current){presentation.closeCard();return;}

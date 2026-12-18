@@ -426,3 +426,11 @@ export const VIDEOS = {
 export function videoDe(id) {
   return VIDEOS[id] || null;
 }
+
+export const DECISION_VIDEO = {
+  src: './videos/gemini-decision.mp4',
+  poster: './videos/gemini-decision-poster.jpg',
+  title: 'Oráculo Decision · Zero textão, pura probabilidade!',
+  note: 'Curta animado (9:16) mostrando o que muda com Gemini Decision 2 e 1 na Vila pstack: 0 tokens de saída, roteador das 60 skills, 24 princípios em paralelo, captura 3D multimodal e comparador D1 vs D2.',
+  aspect: '9/16',
+};

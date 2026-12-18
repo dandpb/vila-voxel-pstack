@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {SKILLS, BLOCOS, ARESTAS, PLAYBOOKS, RESUMO} from './data/skills.js';
 import {exemplosDe} from './data/exemplos.js';
-import {videoDe} from './data/videos.js';
+import {videoDe, DECISION_VIDEO} from './data/videos.js';
 
 const EDGE = {
   invoca: {color: '#ffd27a', label: 'invoca'},
@@ -65,8 +65,8 @@ export function createPresentation({world, actions}) {
   const edgeBetween = (a, b) => edges.find(e => (e.de === a && e.para === b) || (e.de === b && e.para === a));
 
   const $ = id => document.getElementById(id);
-  const labelLayer = $('labels'), cardPanel = $('card-panel'), listPanel = $('skills-panel'), graph = $('graph');
-  let current = null, graphBuilt = false, filter = null;
+  const labelLayer = $('labels'), cardPanel = $('card-panel'), listPanel = $('skills-panel'), graph = $('graph'), decisionPanel = $('decision-panel');
+  let current = null, graphBuilt = false, filter = null, highlightGraphSkills = null, decisionUI = null, decisionLoading = null;
   const projected = new THREE.Vector3(), anchor = new THREE.Vector3();
   // Um rótulo só aparece se o ponto que ele marca estiver à vista: o prédio que ficou atrás de
   // outro não pode escrever por cima da fachada alheia.
@@ -173,6 +173,7 @@ export function createPresentation({world, actions}) {
     // Um painel por vez: o cartão não pode ficar por cima do mapa, da lista ou do grafo.
     closeList();
     closeGraph();
+    closeDecision();
     if (actions.closePanels) actions.closePanels();
     const block = blockById[skill.cluster];
     cardPanel.replaceChildren();
@@ -542,6 +543,7 @@ export function createPresentation({world, actions}) {
       const clearBtn = $('relate-clear');
       if (clearBtn) clearBtn.hidden = true;
     }
+    highlightGraphSkills = (ids, routePairs = []) => setPinnedHighlight(ids, routePairs);
     function highlight(id, on) {
       if (!on && pinnedHighlight) {
         applyPinnedHighlight();
@@ -740,6 +742,7 @@ export function createPresentation({world, actions}) {
     if (!graphBuilt) buildGraph();
     closeList();
     closeCard();
+    closeDecision();
     actions.closePanels?.();
     graph.hidden = false;
     $('graph-toggle')?.setAttribute('aria-expanded', 'true');
@@ -754,6 +757,64 @@ export function createPresentation({world, actions}) {
     graph.hidden = true;
     $('graph-toggle')?.setAttribute('aria-expanded', 'false');
   }
+  function goToSkill(id) {
+    const poi = poiById[id];
+    const skill = SKILLS[id];
+    if (!poi || !skill) return;
+    const block = blockById[skill.cluster];
+    setMode('walk', poi);
+    toast(skill.id + ' · ' + (block?.nome || ''));
+  }
+  function openGraphWithHighlight(ids) {
+    const list = Array.isArray(ids) ? ids.filter(Boolean) : [];
+    openGraph(list[0]);
+    if (list.length) highlightGraphSkills?.(list, []);
+  }
+  async function ensureDecisionUI() {
+    if (decisionUI) return decisionUI;
+    if (!decisionLoading) {
+      decisionLoading = import('./decision-ui.js')
+        .then(mod => {
+          decisionUI = mod.initDecisionUI({
+            root: decisionPanel,
+            actions: {
+              openCard,
+              goToSkill,
+              openGraphWithHighlight,
+              closeDecision,
+              captureSceneSnapshot: actions.captureSceneSnapshot,
+              toast,
+            },
+          });
+          return decisionUI;
+        })
+        .catch(err => {
+          decisionLoading = null;
+          toast('Erro ao carregar módulo Gemini Decision: ' + err.message);
+          throw err;
+        });
+    }
+    return decisionLoading;
+  }
+  function openDecision(initialTab = null) {
+    if (!decisionPanel) return;
+    closeList();
+    closeCard();
+    closeGraph();
+    actions.closePanels?.();
+    actions.hideToast?.();
+    decisionPanel.hidden = false;
+    $('decision-toggle')?.setAttribute('aria-expanded', 'true');
+    ensureDecisionUI().then(ui => {
+      if (initialTab) ui.setTab?.(initialTab);
+      ui.refreshStatus?.();
+    });
+  }
+  function closeDecision() {
+    if (!decisionPanel) return;
+    decisionPanel.hidden = true;
+    $('decision-toggle')?.setAttribute('aria-expanded', 'false');
+  }
 
   buildList();
   $('skills-toggle').addEventListener('click', () => {
@@ -761,6 +822,7 @@ export function createPresentation({world, actions}) {
     if (open) {
       closeCard();
       closeGraph();
+      closeDecision();
       actions.closePanels?.();
     }
     listPanel.hidden = !open;
@@ -769,6 +831,11 @@ export function createPresentation({world, actions}) {
   });
   $('skills-close').addEventListener('click', closeList);
   $('graph-toggle').addEventListener('click', () => { graph.hidden ? openGraph(current) : closeGraph(); });
+  $('decision-toggle')?.addEventListener('click', () => { decisionPanel?.hidden ? openDecision() : closeDecision(); });
+  $('decision-close')?.addEventListener('click', closeDecision);
+  $('decision-video-open')?.addEventListener('click', () => openVideoModal(DECISION_VIDEO));
+  decisionPanel?.addEventListener('click', event => { if (event.target === decisionPanel) closeDecision(); });
+  $('graph-decision-open')?.addEventListener('click', () => openDecision('router'));
   const videoModal = $('video-modal'), video = $('tour-video'), videoTitle = $('video-title'), videoNote = $('video-note');
   const TOUR_VIDEO = {
     src: './passeio.webm',
@@ -899,5 +966,5 @@ export function createPresentation({world, actions}) {
     }
   }
 
-  return {frame, openCard, closeCard, closeList, openGraph, closeGraph, openVideo: openVideoModal, closeVideo: closeVideoModal, trapVideoFocus, isVideoOpen: () => !videoModal.hidden, isGraphOpen: () => !graph.hidden, isListOpen: () => !listPanel.hidden, get current() { return current; }, get nearest() { return nearestPoi(); }};
+  return {frame, openCard, closeCard, closeList, openGraph, closeGraph, openDecision, closeDecision, isDecisionOpen: () => Boolean(decisionPanel && !decisionPanel.hidden), openVideo: openVideoModal, closeVideo: closeVideoModal, trapVideoFocus, isVideoOpen: () => !videoModal.hidden, isGraphOpen: () => !graph.hidden, isListOpen: () => !listPanel.hidden, get current() { return current; }, get nearest() { return nearestPoi(); }};
 }

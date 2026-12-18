@@ -10,6 +10,7 @@
     "check": "node scripts/check-place.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.11.1",
     "@relate/relate-wasm": "^1.7.0",
     "three": "0.187.0"
   },

@@ -180,3 +180,89 @@
 @media (max-height:460px) and (min-width:960px){
   #room-bar{bottom:16px;left:auto;right:20px;transform:none;max-width:calc(100% - 370px)}
 }
+
+/* Oráculo Gemini Decision (Decision 1 & Decision 2) */
+#decision-panel{position:absolute;inset:0;z-index:13;background:#0f2724f2;backdrop-filter:blur(10px);display:grid;grid-template-columns:minmax(0,1fr);place-items:start center;padding:24px;overflow:auto}
+.decision-inner{width:min(1140px,100%);min-width:0;display:flex;flex-direction:column;gap:12px;margin:auto}
+.decision-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.decision-head h2{font:400 26px Georgia,serif;margin:0}
+.decision-sub{font-size:11px;color:#d9d2bb;margin:5px 0 0}
+.decision-sub code,.decision-hint code{background:#ffffff14;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:10px}
+.decision-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.decision-model-wrap,.decision-res-wrap{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#d9d2bb}
+.decision-model-wrap span,.decision-res-wrap span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:600}
+.decision-model-wrap select,.decision-res-wrap select,.decision-key-bar input,.decision-textarea,.decision-q-key,.decision-q-instr,.decision-q-criteria{background:#0b201d;color:#f3ead6;border:1px solid #fff3d52e;border-radius:6px;padding:6px 9px;font-size:11px;font-family:inherit}
+.decision-conn{font-size:10px;padding:5px 10px;border-radius:20px;border:1px solid #ffffff22;background:#ffffff10;color:#e6dcc6}
+.decision-conn[data-state="ready"]{background:#2f6b4f55;border-color:#7fd6c166;color:#d7fff1}
+.decision-conn[data-state="missing"]{background:#6b532055;border-color:#e8b33e66;color:#ffe9b8}
+.decision-key-bar,.decision-attach-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#112c28;border:1px solid var(--line);border-radius:10px;font-size:11px}
+.decision-key-bar label{color:#d9d2bb}
+.decision-key-bar input{flex:1;min-width:200px}
+.decision-key-bar button,.decision-action-btn,.decision-file-btn,.decision-mini-btn{background:#ffffff14;color:#f3ead6;border:1px solid #fff3d533;border-radius:6px;padding:6px 10px;font-size:11px;cursor:pointer}
+.decision-key-bar button:hover,.decision-action-btn:hover,.decision-file-btn:hover,.decision-mini-btn:hover{background:#e2bd7d29;border-color:var(--gold)}
+.decision-attach-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.decision-attachment-pill{display:inline-flex;align-items:center;gap:6px;background:#e2bd7d24;border:1px solid #e2bd7d66;color:#fff5dc;border-radius:20px;padding:4px 10px;font-size:11px}
+.decision-attachment-pill button{background:none;border:0;color:inherit;font-size:14px;line-height:1;padding:0 2px}
+.decision-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.decision-tab{background:#ffffff10;border:1px solid #ffffff22;border-radius:8px;padding:8px 13px;font-size:12px;color:#e6dcc6}
+.decision-tab[aria-selected="true"]{background:#e2bd7d2e;border-color:var(--gold);color:#fff8e8;font-weight:600}
+.decision-pane{display:flex;flex-direction:column;gap:10px;padding:14px;background:#112c28;border:1px solid var(--line);border-radius:12px}
+.decision-presets{display:flex;flex-wrap:wrap;gap:6px}
+.decision-textarea{width:100%;resize:vertical;line-height:1.5;font-size:12px}
+.decision-json-area{font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.decision-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.decision-toolbar-btns{display:flex;gap:8px;align-items:center}
+.decision-slider-wrap{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:#d9d2bb}
+.decision-slider-wrap input{accent-color:#efcd92}
+.decision-hint{font-size:11px;color:#b8c7be;line-height:1.4}
+.decision-run-btn{padding:10px 16px;font-size:12px;gap:8px}
+.decision-results{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.decision-loading{margin:4px 0;font-size:12px;color:var(--gold)}
+.decision-error{margin:4px 0;padding:10px 12px;border-radius:8px;background:#6b2a2244;border:1px solid #e04b3a66;color:#ffd9d2;font-size:12px;line-height:1.5}
+.decision-usage{display:flex;flex-wrap:wrap;gap:6px}
+.decision-usage-pill{font-size:10px;padding:4px 8px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff20;color:#d9d2bb}
+.decision-usage-pill.zero{background:#2f6b4f44;border-color:#7fd6c155;color:#d7fff1;font-weight:600}
+.decision-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.decision-card{background:#0b201d;border:1px solid #ffffff1c;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.decision-card.wide{grid-column:span 2}
+.decision-card h3{margin:0;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.decision-verdict{margin:0;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:600}
+.decision-verdict.ok{background:#2f6b4f55;color:#e9ffe9}
+.decision-verdict.warn{background:#6b532055;color:#ffe9b8}
+.decision-meta-highlight{margin:0;font-size:12px;font-weight:600;color:#fff6e6}
+.decision-meta-note{margin:0;font-size:11px;line-height:1.45;color:#c9c9b6}
+.decision-prob-row{display:grid;grid-template-columns:minmax(110px,1.2fr) minmax(80px,1.5fr) 52px;align-items:center;gap:8px;font-size:11px}
+.decision-prob-row.winner .decision-prob-label,.decision-prob-row.winner .decision-skill-link{color:#ffe7b7;font-weight:600}
+.decision-prob-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e6dcc6}
+.decision-skill-link{text-align:left;background:transparent;border:0;padding:0;color:#f1d6a2;text-decoration:underline;text-decoration-color:#f1d6a255;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.decision-skill-link:hover{color:#fff8e8}
+.decision-prob-track{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.decision-prob-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7fd6c1,#f1d6a2)}
+.decision-prob-row.winner .decision-prob-fill{background:linear-gradient(90deg,#e0a33e,#ffe3a9)}
+.decision-prob-val{text-align:right;font-variant-numeric:tabular-nums;color:#d9d2bb;font-size:10px}
+.decision-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.decision-principles-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 14px;background:#0b201d;border:1px solid #ffffff1c;border-radius:10px;padding:12px}
+.decision-compare-grid{display:grid;gap:10px}
+.decision-compare-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.decision-compare-col{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:#ffffff07}
+.decision-compare-col strong{font-size:11px;color:#fff8e8}
+.decision-diff-note{margin:2px 0 0;font-size:11px;color:#f1d6a2;border-top:1px solid #ffffff14;padding-top:6px}
+.decision-builder-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#d9d2bb}
+.decision-builder-actions{display:flex;flex-wrap:wrap;gap:6px}
+.decision-question-list{display:grid;gap:8px}
+.decision-q-item{background:#0b201d;border:1px solid #ffffff1c;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.decision-q-head{display:flex;align-items:center;gap:8px}
+.decision-q-key{width:180px;font-family:ui-monospace,Consolas,monospace}
+.decision-type-pill{font-size:10px;padding:3px 7px;border-radius:10px;background:#e2bd7d24;color:var(--gold);text-transform:uppercase;font-weight:600}
+.decision-q-head .decision-mini-btn{margin-left:auto}
+.decision-q-instr,.decision-q-criteria{width:100%}
+.decision-q-criteria{font-family:ui-monospace,Consolas,monospace;resize:vertical}
+.decision-raw{background:#0b201d;border:1px solid #ffffff1c;border-radius:8px;padding:8px 10px;font-size:11px}
+.decision-raw summary{cursor:pointer;color:var(--gold)}
+.decision-raw pre{margin:8px 0 0;overflow:auto;max-height:220px;font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#d9d2bb}
+@media (max-width:900px){
+  #decision-panel{padding:12px}
+  .decision-card.wide{grid-column:span 1}
+  .decision-compare-cols{grid-template-columns:1fr}
+  .decision-principles-list{grid-template-columns:1fr}
+}

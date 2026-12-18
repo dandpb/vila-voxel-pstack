@@ -16,7 +16,7 @@
   <div id="unavailable" hidden><section><h1>Não foi possível abrir o cenário</h1><p>Recarregue para tentar novamente ou use o modo de compatibilidade.</p><button id="retry">Tentar novamente</button><button id="retry-software">Abrir modo de compatibilidade</button></section></div>
   <header class="hud topbar">
     <div class="identity"><span class="crest" aria-hidden="true">♜</span><div><strong id="place-brand">VOXEL</strong><span class="identity-sub" id="place-subtitle">LUGARES PARA EXPLORAR</span></div></div>
-    <div class="top-actions"><button id="skills-toggle" class="tool" aria-label="Abrir lista de skills" aria-expanded="false"><span aria-hidden="true">☰</span><span class="tool-label">Skills</span></button><button id="graph-toggle" class="tool" aria-label="Abrir mapa de interações" aria-expanded="false"><span aria-hidden="true">◈</span><span class="tool-label">Interações</span></button><button id="map-toggle" class="tool" aria-label="Abrir mapa" aria-expanded="false"><span aria-hidden="true">⌖</span><span class="tool-label">Mapa</span></button><button id="help-toggle" class="tool" aria-label="Abrir controles" aria-expanded="false"><span aria-hidden="true">?</span><span class="tool-label">Controles</span></button><button id="fullscreen" class="tool" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button></div>
+    <div class="top-actions"><button id="skills-toggle" class="tool" aria-label="Abrir lista de skills" aria-expanded="false"><span aria-hidden="true">☰</span><span class="tool-label">Skills</span></button><button id="graph-toggle" class="tool" aria-label="Abrir mapa de interações" aria-expanded="false"><span aria-hidden="true">◈</span><span class="tool-label">Interações</span></button><button id="decision-toggle" class="tool" aria-label="Abrir Oráculo Gemini Decision" aria-expanded="false"><span aria-hidden="true">⚖</span><span class="tool-label">Decision</span></button><button id="map-toggle" class="tool" aria-label="Abrir mapa" aria-expanded="false"><span aria-hidden="true">⌖</span><span class="tool-label">Mapa</span></button><button id="help-toggle" class="tool" aria-label="Abrir controles" aria-expanded="false"><span aria-hidden="true">?</span><span class="tool-label">Controles</span></button><button id="fullscreen" class="tool" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button></div>
   </header>
   <section class="tour-title" id="tour-title"><div class="location-line"><span></span><b id="intro-kicker">UM NOVO PONTO DE VISTA</b></div><h1 id="intro-title">Um lugar para explorar.</h1><p id="intro-description">Descubra os caminhos em uma pequena paisagem de blocos.</p><button id="enter" class="primary"><b id="enter-label">Começar a caminhada</b> <span class="arrow-icon" aria-hidden="true"></span></button>
     <button id="video-open" class="video-button" type="button"><span aria-hidden="true">▶</span> Ver o vídeo do passeio</button><span class="enter-hint">Você pode interromper o passeio quando quiser.</span></section>
@@ -38,6 +38,7 @@
       <div class="graph-head">
         <div><h2>Mapa de interações</h2><p id="graph-summary"></p></div>
         <div class="graph-head-actions">
+          <button id="graph-decision-open" class="tool relate-toggle" type="button">⚖ Decision 2</button>
           <button id="relate-toggle" class="tool relate-toggle" type="button" aria-expanded="false">◈ Relate Cypher</button>
           <button class="close-panel" id="graph-close" aria-label="Fechar mapa de interações">×</button>
         </div>
@@ -74,6 +75,128 @@
         <div id="graph-legend" class="graph-legend"></div>
         <div class="graph-journey-wrap"><span class="journey-title">Numa tarefa típica</span><div id="graph-journey" class="graph-journey"></div></div>
       </div>
+    </div>
+  </div>
+  <div id="decision-panel" role="dialog" aria-modal="true" aria-labelledby="decision-title" hidden>
+    <div class="decision-inner">
+      <div class="decision-head">
+        <div>
+          <h2 id="decision-title">Oráculo Decision · Gemini API</h2>
+          <p class="decision-sub">Probabilidades calibradas (<code>noul</code>, <code>choice</code>, <code>score</code>) em uma única passagem com <strong>0 tokens de saída</strong>.</p>
+        </div>
+        <div class="decision-head-actions">
+          <label class="decision-model-wrap">
+            <span>Modelo</span>
+            <select id="decision-model" aria-label="Modelo Gemini Decision">
+              <option value="gemini-decision-2" selected>gemini-decision-2 (Recomendado)</option>
+              <option value="gemini-decision-1">gemini-decision-1</option>
+            </select>
+          </label>
+          <span id="decision-conn-status" class="decision-conn" data-state="checking">Verificando servidor…</span>
+          <button id="decision-video-open" class="tool relate-toggle" type="button">▶ Animação</button>
+          <button id="decision-key-toggle" class="tool relate-toggle" type="button" aria-expanded="false">🔑 Chave API (BYOK)</button>
+          <button class="close-panel" id="decision-close" aria-label="Fechar Oráculo Decision">×</button>
+        </div>
+      </div>
+
+      <div id="decision-key-bar" class="decision-key-bar" hidden>
+        <label for="decision-api-key">GEMINI_API_KEY (salva apenas nesta aba via sessionStorage)</label>
+        <input id="decision-api-key" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+        <button id="decision-key-save" type="button">Usar chave</button>
+        <button id="decision-key-clear" type="button">Limpar</button>
+      </div>
+
+      <div id="decision-attach-bar" class="decision-attach-bar">
+        <div class="decision-attach-controls">
+          <label class="decision-file-btn" for="decision-file">📎 Anexar imagem / PDF / áudio / vídeo</label>
+          <input id="decision-file" type="file" accept="image/*,application/pdf,audio/*,video/*" hidden />
+          <button id="decision-capture-3d" type="button" class="decision-action-btn">📷 Capturar cena 3D</button>
+          <label class="decision-res-wrap">
+            <span>Resolução</span>
+            <select id="decision-resolution" aria-label="Resolução de mídia">
+              <option value="low" selected>low (econômica)</option>
+              <option value="medium">medium</option>
+              <option value="high">high</option>
+              <option value="ultra_high">ultra_high (imagens)</option>
+            </select>
+          </label>
+        </div>
+        <div id="decision-attachment-pill" class="decision-attachment-pill" hidden>
+          <span id="decision-attachment-name"></span>
+          <button id="decision-attachment-remove" type="button" aria-label="Remover anexo">×</button>
+        </div>
+      </div>
+
+      <div class="decision-tabs" role="tablist" aria-label="Ferramentas Gemini Decision">
+        <button type="button" role="tab" class="decision-tab" data-tab="router" aria-selected="true">🧭 Roteador de Skills</button>
+        <button type="button" role="tab" class="decision-tab" data-tab="principles" aria-selected="false">📐 24 Princípios</button>
+        <button type="button" role="tab" class="decision-tab" data-tab="compare" aria-selected="false">⚖ Decision 1 vs 2</button>
+        <button type="button" role="tab" class="decision-tab" data-tab="playground" aria-selected="false">🧪 Lab Livre</button>
+      </div>
+
+      <section class="decision-pane" data-pane="router">
+        <div class="decision-presets" id="decision-router-presets"></div>
+        <textarea id="decision-router-input" class="decision-textarea" rows="3" placeholder="Descreva uma tarefa, bug, PR ou dúvida de engenharia para rotear nas 60 skills, 7 bairros e 22 playbooks…"></textarea>
+        <div class="decision-toolbar">
+          <label class="decision-slider-wrap">
+            <span>Limiar de confiança: <strong id="decision-threshold-val">0.65</strong></span>
+            <input id="decision-threshold" type="range" min="0.50" max="0.95" step="0.05" value="0.65" />
+          </label>
+          <button id="decision-router-run" class="primary decision-run-btn" type="button">Rotear nas 60 skills</button>
+        </div>
+        <div id="decision-router-out" class="decision-results" aria-live="polite"></div>
+      </section>
+
+      <section class="decision-pane" data-pane="principles" hidden>
+        <div class="decision-presets" id="decision-principles-presets"></div>
+        <textarea id="decision-principles-input" class="decision-textarea" rows="3" placeholder="Cole um trecho de código, descrição de PR ou decisão técnica para auditar os 24 princípios em 1 chamada…"></textarea>
+        <div class="decision-toolbar">
+          <span class="decision-hint">Avalia os 24 princípios do bairro de forma independente e paralela (24 perguntas <code>noul</code> em 1 forward pass).</span>
+          <button id="decision-principles-run" class="primary decision-run-btn" type="button">Auditar 24 princípios</button>
+        </div>
+        <div id="decision-principles-out" class="decision-results" aria-live="polite"></div>
+      </section>
+
+      <section class="decision-pane" data-pane="compare" hidden>
+        <div class="decision-presets" id="decision-compare-presets"></div>
+        <textarea id="decision-compare-input" class="decision-textarea" rows="3" placeholder="Texto ou mídia compartilhada para comparar gemini-decision-2 vs gemini-decision-1 lado a lado…"></textarea>
+        <div class="decision-toolbar">
+          <label class="decision-res-wrap">
+            <span>Conjunto de perguntas</span>
+            <select id="decision-compare-suite" aria-label="Conjunto de perguntas para comparação">
+              <option value="default" selected>Misto clássico (noul + choice + score)</option>
+              <option value="router">Roteador completo (60 skills + playbooks + risco)</option>
+              <option value="principles">24 Princípios em paralelo</option>
+            </select>
+          </label>
+          <button id="decision-compare-run" class="primary decision-run-btn" type="button">Comparar Decision 1 vs 2</button>
+        </div>
+        <div id="decision-compare-out" class="decision-results" aria-live="polite"></div>
+      </section>
+
+      <section class="decision-pane" data-pane="playground" hidden>
+        <div class="decision-presets" id="decision-custom-presets"></div>
+        <textarea id="decision-custom-input" class="decision-textarea" rows="3" placeholder="Contexto compartilhado (texto, JSON, ou combinado com a mídia anexada acima)…"></textarea>
+        <div class="decision-builder-head">
+          <strong>Perguntas da chamada (<code>noul</code> / <code>choice</code> / <code>score</code>)</strong>
+          <div class="decision-builder-actions">
+            <button id="decision-add-noul" type="button" class="decision-mini-btn">+ Yes/No (noul)</button>
+            <button id="decision-add-choice" type="button" class="decision-mini-btn">+ Escolha (choice)</button>
+            <button id="decision-add-score" type="button" class="decision-mini-btn">+ Escala (score)</button>
+            <button id="decision-toggle-json" type="button" class="decision-mini-btn">Editar JSON bruto</button>
+          </div>
+        </div>
+        <div id="decision-question-list" class="decision-question-list"></div>
+        <textarea id="decision-custom-json" class="decision-textarea decision-json-area" rows="8" spellcheck="false" hidden aria-label="JSON das perguntas"></textarea>
+        <div class="decision-toolbar">
+          <span class="decision-hint">Suporta 1 a 1.000 perguntas por requisição; o modelo não vê as chaves, escreva a pergunta completa em <code>instructions</code>.</span>
+          <div class="decision-toolbar-btns">
+            <button id="decision-custom-compare" class="decision-action-btn" type="button">Comparar 1 vs 2</button>
+            <button id="decision-custom-run" class="primary decision-run-btn" type="button">Executar Decision</button>
+          </div>
+        </div>
+        <div id="decision-custom-out" class="decision-results" aria-live="polite"></div>
+      </section>
     </div>
   </div>
   <div id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-title" hidden>

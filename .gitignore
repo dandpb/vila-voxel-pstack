@@ -9,3 +9,6 @@ qa/
 .probe-mp4.mjs
 .recompress-report.json
 .recompress.mjs
+.env
+.env.local
+.env.*.local
