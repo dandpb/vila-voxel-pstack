@@ -20,8 +20,13 @@ function parseArgs(argv) {
     else if (arg === '--min-cochange') opts.minCochange = Number.parseInt(argv[++i], 10);
     else if (arg === '--max-changeset') opts.maxChangeset = Number.parseInt(argv[++i], 10);
     else if (arg === '--limit') opts.limit = Number.parseInt(argv[++i], 10);
-    else if (arg === '--keep-db') opts.keepDb = argv[++i] || null;
-    else if (arg === '-h' || arg === '--help') {
+    else if (arg === '--keep-db') {
+      const next = argv[++i];
+      if (!next || !next.trim() || next.startsWith('-')) {
+        throw new Error('--keep-db requires a non-empty directory path');
+      }
+      opts.keepDb = next.trim();
+    } else if (arg === '-h' || arg === '--help') {
       console.log(
         'Usage: node scripts/relate-graph.mjs [--json] [--min-cochange N] [--max-changeset N] [--limit N] [--keep-db DIR]',
       );
@@ -42,19 +47,46 @@ function parseArgs(argv) {
   return opts;
 }
 
+function unwrapWindowsCmdShim(cmdPath) {
+  try {
+    const text = fs.readFileSync(cmdPath, 'utf8');
+    const match = text.match(/"([^"]+\.exe)"\s+%\*/i);
+    if (match && fs.existsSync(match[1])) {
+      return match[1];
+    }
+  } catch {
+    // Fall back to the .cmd path if the shim cannot be inspected.
+  }
+  return cmdPath;
+}
+
 function resolveRelateBin() {
-  if (process.env.RELATE_BIN && fs.existsSync(process.env.RELATE_BIN)) {
-    return process.env.RELATE_BIN;
+  if (process.env.RELATE_BIN !== undefined && process.env.RELATE_BIN !== '') {
+    const explicit = process.env.RELATE_BIN;
+    if (!fs.existsSync(explicit)) {
+      return {bin: null, missingExplicit: explicit};
+    }
+    const resolved =
+      process.platform === 'win32' && /\.(cmd|bat)$/i.test(explicit)
+        ? unwrapWindowsCmdShim(explicit)
+        : explicit;
+    return {bin: resolved, missingExplicit: null};
   }
   const exts = process.platform === 'win32' ? ['.exe', '.cmd', ''] : [''];
   const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
   for (const dir of pathDirs) {
     for (const ext of exts) {
       const candidate = path.join(dir, `relate${ext}`);
-      if (fs.existsSync(candidate)) return candidate;
+      if (fs.existsSync(candidate)) {
+        const resolved =
+          process.platform === 'win32' && /\.(cmd|bat)$/i.test(candidate)
+            ? unwrapWindowsCmdShim(candidate)
+            : candidate;
+        return {bin: resolved, missingExplicit: null};
+      }
     }
   }
-  return null;
+  return {bin: null, missingExplicit: null};
 }
 
 function runRelate(bin, args) {
@@ -96,7 +128,16 @@ function writeCsv(filePath, header, rows) {
 function collectGitData(repoRoot, maxChangeset) {
   const logOut = execFileSync(
     'git',
-    ['-C', repoRoot, '-c', 'core.quotepath=false', 'log', '--no-merges', '--pretty=format:__COMMIT__|%H|%aI|%an|%ae|%s', '--name-only'],
+    [
+      '-C',
+      repoRoot,
+      '-c',
+      'core.quotepath=false',
+      'log',
+      '--no-merges',
+      '--pretty=format:__COMMIT__|%H|%aI|%an|%ae|%s',
+      '--name-only',
+    ],
     {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024},
   );
   const persons = new Map();
@@ -156,46 +197,75 @@ function collectGitData(repoRoot, maxChangeset) {
 
 function collectFsData(repoRoot, files) {
   const folders = new Map();
-  const containsDirs = [];
+  const containsDirs = new Set();
   const containsFiles = [];
 
-  const walk = (absDir) => {
-    const relDir = path.relative(repoRoot, absDir).split(path.sep).join('/');
-    const folderId = !relDir || relDir === '.' ? '.' : `./${relDir}`;
-    const depth = !relDir || relDir === '.' ? 0 : relDir.split('/').length;
-    folders.set(folderId, [folderId, folderId === '.' ? '.' : path.basename(absDir), depth]);
-
-    const entries = fs.readdirSync(absDir, {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name));
-    for (const entry of entries) {
-      const absPath = path.join(absDir, entry.name);
-      if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(entry.name)) continue;
-        const childId = folderId === '.' ? `./${entry.name}` : `${folderId}/${entry.name}`;
-        containsDirs.push([folderId, childId]);
-        walk(absPath);
-      } else if (entry.isFile()) {
-        if (SKIP_FILES.has(entry.name)) continue;
-        const fileId = folderId === '.' ? `./${entry.name}` : `${folderId}/${entry.name}`;
-        let sizeBytes = 0;
-        try {
-          sizeBytes = fs.statSync(absPath).size;
-        } catch {
-          sizeBytes = 0;
-        }
-        const ext = path.extname(entry.name).replace(/^\./, '');
-        files.set(fileId, {path: fileId, name: entry.name, extension: ext, sizeBytes});
-        containsFiles.push([folderId, fileId]);
+  const ensureFolder = (folderId) => {
+    if (folders.has(folderId)) return;
+    if (folderId === '.') {
+      folders.set('.', ['.', '.', 0]);
+      return;
+    }
+    const parts = folderId.slice(2).split('/');
+    let cur = '.';
+    for (let i = 0; i < parts.length; i++) {
+      const next = cur === '.' ? `./${parts[i]}` : `${cur}/${parts[i]}`;
+      if (!folders.has(next)) {
+        folders.set(next, [next, parts[i], i + 1]);
       }
+      containsDirs.add(`${cur}\0${next}`);
+      cur = next;
     }
   };
 
-  walk(repoRoot);
-  return {folders, containsDirs, containsFiles};
+  ensureFolder('.');
+
+  // Respect .gitignore via Git instead of blindly walking ignored local files.
+  const listed = execFileSync(
+    'git',
+    ['-C', repoRoot, '-c', 'core.quotepath=false', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024},
+  );
+
+  for (const relRaw of listed.split('\0')) {
+    if (!relRaw) continue;
+    const relPosix = relRaw.replace(/\\/g, '/');
+    const segments = relPosix.split('/');
+    if (segments.some((s) => SKIP_DIRS.has(s))) continue;
+    const name = segments.at(-1);
+    if (SKIP_FILES.has(name)) continue;
+
+    const absPath = path.join(repoRoot, ...segments);
+    let stat;
+    try {
+      stat = fs.statSync(absPath);
+    } catch {
+      continue;
+    }
+    if (!stat.isFile()) continue;
+
+    const folderId = segments.length === 1 ? '.' : `./${segments.slice(0, -1).join('/')}`;
+    const fileId = `./${relPosix}`;
+    ensureFolder(folderId);
+    const ext = path.posix.extname(name).replace(/^\./, '');
+    files.set(fileId, {path: fileId, name, extension: ext, sizeBytes: stat.size});
+    containsFiles.push([folderId, fileId]);
+  }
+
+  return {
+    folders,
+    containsDirs: [...containsDirs].sort().map((k) => k.split('\0')),
+    containsFiles: containsFiles.sort((a, b) => a[1].localeCompare(b[1])),
+  };
 }
 
 function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const relateBin = resolveRelateBin();
+  const {bin: relateBin, missingExplicit} = resolveRelateBin();
+  if (missingExplicit) {
+    console.error(`RELATE_BIN does not exist: ${missingExplicit}`);
+    process.exit(2);
+  }
   if (!relateBin) {
     console.error('Relate CLI not found on PATH (set RELATE_BIN or install relate from https://relatedb.ai/).');
     process.exit(2);
