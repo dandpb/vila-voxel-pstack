@@ -1,0 +1,93 @@
+{
+  "v": 2,
+  "title": "Cabeça Inteira no Main",
+  "synopsis": "Léo comemora que renderizou 1.314 frames da animação antes mesmo de conferir a folha de contato, até Bia mostrar que a cabeça do personagem foi cortada na borda e fazê-lo alinhar tudo antes do fast-forward no main.",
+  "altText": "Página de HQ developer-humor colorida em grade 2x2. No quadro 1, Léo comemora ao lado do monitor mostrando 1.314 FRAMES 9:16. No quadro 2, Bia segura uma folha impressa escrita LOOKCHECK.JPG mostrando um boneco sem cabeça. No quadro 3, Léo ajusta alavancas suando diante de monitores com npm run check: 0 FALHAS e -15.0 LUFS. No quadro 4, Bia bate um carimbo gigante verde FAST-FORWARD -> MAIN.",
+  "genre": "developer-humor",
+  "format": "strip",
+  "aspect": "16:9",
+  "composition": {
+    "family": "grid",
+    "signature": "rows:2-2",
+    "title": { "mode": "none" }
+  },
+  "place": "um estúdio de desenvolvimento colorido com dois monitores e prancheta de revisão",
+  "style": "developer-strip",
+  "styleFamily": "webcomic",
+  "palette": "full-color",
+  "leadLook": "dev barbudo de moletom mostarda, óculos escuros e boné para trás",
+  "designReason": "Developer humor captura o momento real da produção do vídeo 9:16 onde o lookcheck.jpg flagrou o enquadramento antes do render final e do merge no main.",
+  "anchor": {
+    "change": "Produz o curta 9:16 gemini-decision.mp4 validado por lookcheck e QA (-15.0 LUFS, 0 falhas) e conclui o merge fast-forward em main.",
+    "terms": ["1.314 FRAMES 9:16", "LOOKCHECK.JPG", "npm run check: 0 FALHAS", "FAST-FORWARD → MAIN"],
+    "mapping": [
+      { "visual": "a folha impressa", "technical": "inspeção visual stills/lookcheck.jpg antes do render total" },
+      { "visual": "os monitores de QA", "technical": "Freeze/Black PASS, -15.0 LUFS e npm run check" },
+      { "visual": "o carimbo gigante", "technical": "git merge --ff-only no branch main" }
+    ]
+  },
+  "characters": [
+    {
+      "name": "Léo",
+      "kind": "human",
+      "description": "programador empolgado de barba curta, moletom mostarda e óculos de armação grossa"
+    },
+    {
+      "name": "Bia",
+      "kind": "human",
+      "description": "engenheira de QA calma com suéter roxo, fones no pescoço e prancheta na mão"
+    }
+  ],
+  "panels": [
+    {
+      "scene": "Léo joga os braços pro alto comemorando com confete diante de um monitor grande",
+      "camera": "medium",
+      "background": "soft",
+      "effects": ["emanata"],
+      "characters": [{ "name": "Léo", "position": "center", "expression": "excited" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "o monitor", "text": "1.314 FRAMES 9:16" },
+        { "speaker": "Léo", "balloon": "shout", "text": "Animação pronta! Vou mandar pro main agora!" }
+      ]
+    },
+    {
+      "scene": "Bia aparece ao lado segurando uma folha de contato na cara de Léo, que congela suando frio",
+      "camera": "close",
+      "background": "soft",
+      "characters": [
+        { "name": "Bia", "position": "left", "expression": "thinking" },
+        { "name": "Léo", "position": "right", "expression": "shocked" }
+      ],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "a folha impressa", "text": "LOOKCHECK.JPG" },
+        { "speaker": "Bia", "text": "Vai mesmo publicar o protagonista sem metade da cabeça?" }
+      ]
+    },
+    {
+      "scene": "Léo corre entre dois monitores girando botões de câmera em alta velocidade enquanto gráficos verdes acendem",
+      "camera": "wide",
+      "background": "speed-lines",
+      "effects": ["speed-lines"],
+      "characters": [{ "name": "Léo", "position": "center", "expression": "determined" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sfx", "size": "big", "text": "TLEC-TLEC!" },
+        { "speaker": "caption", "kind": "sign", "points": "o monitor de QA", "text": "npm run check: 0 FALHAS · -15.0 LUFS" }
+      ]
+    },
+    {
+      "scene": "Bia bate um carimbo verde enorme sobre o relatório enquanto Léo sorri aliviado com o joia erguido",
+      "camera": "medium",
+      "background": "detailed",
+      "effects": ["impact-burst"],
+      "characters": [
+        { "name": "Bia", "position": "left", "expression": "happy" },
+        { "name": "Léo", "position": "right", "expression": "happy" }
+      ],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sfx", "size": "huge", "text": "PLOC!" },
+        { "speaker": "caption", "kind": "sign", "points": "o carimbo", "text": "FAST-FORWARD → MAIN" },
+        { "speaker": "Bia", "text": "Aprovado! Só nunca mais corte a cabeça de ninguém!" }
+      ]
+    }
+  ]
+}

@@ -705,7 +705,8 @@ export const SKILLS = {
     ],
     "chamado_por": [
       "setup-pstack",
-      "poteto-help"
+      "poteto-help",
+      "maintain-verification-skill"
     ],
     "gatilho": [
       "/create-verification-skill",
@@ -749,7 +750,8 @@ export const SKILLS = {
     ],
     "chamado_por": [
       "setup-pstack",
-      "poteto-help"
+      "poteto-help",
+      "maintain-formal-verification-skill"
     ],
     "gatilho": [
       "/create-formal-verification-skill",

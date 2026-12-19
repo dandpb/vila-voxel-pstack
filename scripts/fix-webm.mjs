@@ -97,6 +97,7 @@ for (let p = info.dataStart; p < info.dataEnd;) {
   }
   p = dataEnd;
 }
+if (!timecodeScale) { console.error('TimecodeScale inválido (0)'); process.exit(1); }
 
 // 2) Acha o último Cluster e o tempo do último quadro.
 const clusters = findPattern(buf, idBytes(ID_CLUSTER));

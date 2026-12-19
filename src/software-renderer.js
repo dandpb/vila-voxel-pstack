@@ -45,7 +45,7 @@ export class SoftwareRenderer {
       this._depth = new Float32Array(w * h);
     }
   }
-  setPixelRatio(ratio) { this._pixelRatio = clamp(Number(ratio) || 1, .5, 1); this.setSize(this._width, this._height, false); }
+  setPixelRatio(ratio) { const parsed = Number(ratio); this._pixelRatio = clamp(Number.isFinite(parsed) ? parsed : 1, .5, 1); this.setSize(this._width, this._height, false); }
   getPixelRatio() { return this._pixelRatio; }
   getSize(target) { return target.set(this._width, this._height); }
   setClearColor(value) { this._clearColor.set(value); }

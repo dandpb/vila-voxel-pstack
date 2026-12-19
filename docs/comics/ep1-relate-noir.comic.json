@@ -1,0 +1,89 @@
+{
+  "v": 2,
+  "title": "O Caso das 45 Arestas",
+  "synopsis": "Um detetive noir se afoga em barbante vermelho tentando achar a rota entre duas skills na mão, até que a arquivista traz o motor Relate WASM que resolve tudo em um milissegundo dentro do navegador.",
+  "altText": "Página de HQ noir em grade 2x2 em preto e branco com destaque âmbar. No quadro 1, Detetive Kairo está preso em um emaranhado de fios âmbar diante de um quadro escrito 60 SKILLS · 45 ARESTAS. No quadro 2, Arquivista Nela chuta a porta segurando uma maleta luminosa escrita RELATE WASM. No quadro 3, um monitor exibe SHORTEST 1 · 1.2 ms e poteto-mode -> why enquanto Kairo arregala os olhos. No quadro 4, Kairo joga todo o rolo de barbante no lixo dizendo que só sobrou barbante para reciclar.",
+  "genre": "noir-detective",
+  "format": "strip",
+  "aspect": "16:9",
+  "composition": {
+    "family": "grid",
+    "signature": "rows:2-2",
+    "title": { "mode": "none" }
+  },
+  "place": "um escritório sombrio de detetive com janela de persiana e quadro de cortiça",
+  "style": "noir-neo",
+  "styleFamily": "american",
+  "palette": "bw-accent",
+  "accent": "amber",
+  "leadLook": "detetive cansado em sobretudo preto, chapéu fedora e gravata solta",
+  "designReason": "Noir detective transforma o rastreamento de grafos de 60 skills e 45 arestas em um quadro de evidências caótico resolvido em 1.2 ms pelo Relate WASM.",
+  "anchor": {
+    "change": "Adiciona laboratório Cypher WASM sob demanda com @relate/relate-wasm para busca full-text e menor rota entre as 60 skills.",
+    "terms": ["RELATE WASM", "60 SKILLS · 45 ARESTAS", "poteto-mode → why", "SHORTEST 1"],
+    "mapping": [
+      { "visual": "o quadro de cortiça", "technical": "grafo de 60 skills e 45 arestas" },
+      { "visual": "a maleta brilhante", "technical": "motor @relate/relate-wasm no navegador" },
+      { "visual": "a tela do terminal", "technical": "consulta Cypher SHORTEST 1 em ~1 ms" }
+    ]
+  },
+  "characters": [
+    {
+      "name": "Detetive Kairo",
+      "kind": "human",
+      "description": "detetive noir anguloso com sobretudo preto, chapéu fedora baixo e olheiras, enrolado em fios âmbar"
+    },
+    {
+      "name": "Arquivista Nela",
+      "kind": "human",
+      "description": "investigadora firme de blazer escuro e óculos redondos carregando uma maleta metálica com brilho âmbar"
+    }
+  ],
+  "panels": [
+    {
+      "scene": "Detetive Kairo enroscado até os ombros em fios âmbar diante de um enorme quadro de cortiça na chuva de persianas",
+      "camera": "medium",
+      "background": "detailed",
+      "characters": [{ "name": "Detetive Kairo", "position": "center", "expression": "worried" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "o quadro de cortiça", "text": "60 SKILLS · 45 ARESTAS" },
+        { "speaker": "Detetive Kairo", "text": "Juro que poteto-mode liga em why... só preciso de mais barbante!" }
+      ]
+    },
+    {
+      "scene": "A porta de vidro fosco escancara com estrondo; Arquivista Nela entra em silhueta dramática erguendo a maleta luminosa",
+      "camera": "low-angle",
+      "background": "speed-lines",
+      "effects": ["speed-lines", "impact-burst"],
+      "characters": [{ "name": "Arquivista Nela", "position": "center", "expression": "determined" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sfx", "size": "big", "text": "BAM!" },
+        { "speaker": "caption", "kind": "sign", "points": "a maleta brilhante", "text": "RELATE WASM" },
+        { "speaker": "Arquivista Nela", "balloon": "shout", "text": "Solta esse fio! Trouxe o grafo inteiro no navegador!" }
+      ]
+    },
+    {
+      "scene": "Close no monitor iluminado por luz âmbar exibindo a rota exata enquanto Kairo olha chocado por cima dos óculos",
+      "camera": "close",
+      "background": "soft",
+      "effects": ["focus-lines"],
+      "characters": [{ "name": "Detetive Kairo", "position": "left", "expression": "surprised" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "a tela do terminal", "text": "SHORTEST 1 · 1.2 ms" },
+        { "speaker": "Detetive Kairo", "text": "Sem servidor? Tudo em Cypher num piscar de olhos?!" }
+      ]
+    },
+    {
+      "scene": "Detetive Kairo despeja uma montanha de barbante âmbar na lixeira ao lado de Nela tomando café tranquila",
+      "camera": "wide",
+      "background": "detailed",
+      "characters": [
+        { "name": "Detetive Kairo", "position": "left", "expression": "happy" },
+        { "name": "Arquivista Nela", "position": "right", "expression": "proud" }
+      ],
+      "dialogue": [
+        { "speaker": "Detetive Kairo", "text": "Caso encerrado. Só sobrou barbante pra reciclar!" }
+      ]
+    }
+  ]
+}

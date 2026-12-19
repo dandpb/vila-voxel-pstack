@@ -434,3 +434,16 @@ export const DECISION_VIDEO = {
   note: 'Curta animado (9:16) mostrando o que muda com Gemini Decision 2 e 1 na Vila pstack: 0 tokens de saída, roteador das 60 skills, 24 princípios em paralelo, captura 3D multimodal e comparador D1 vs D2.',
   aspect: '9/16',
 };
+
+export const TRACETOON_VIDEO = {
+  src: './videos/tracetoon-entregas.mp4',
+  poster: './videos/tracetoon-entregas-poster.jpg',
+  title: 'Tracetoon · As HQs Animadas das Entregas',
+  note: 'Motion Comic (16:9) em 3 gêneros do Tracetoon (Noir Detective, Space Opera e Developer Humor) contando as entregas do Relate WASM Cypher, Oráculo Decision 1 & 2 e Estúdio 9:16 no main.',
+  aspect: '16/9',
+  comics: [
+    { src: './comics/ep1-relate-noir.png', title: 'O Caso das 45 Arestas', genre: 'Noir Detective' },
+    { src: './comics/ep2-decision-space.png', title: 'Zero Tokens de Saída', genre: 'Space Opera' },
+    { src: './comics/ep3-studio-devhumor.png', title: 'Cabeça Inteira no Main', genre: 'Developer Humor' },
+  ],
+};

@@ -1,0 +1,93 @@
+{
+  "v": 2,
+  "title": "Zero Tokens de Saída",
+  "synopsis": "A ponte de comando está em alerta vermelho porque o modelo antigo escreve um textão de três páginas enquanto asteroides se aproximam, até que o drone Orbi aciona o Gemini Decision 2 com zero tokens de saída.",
+  "altText": "Página de HQ space opera colorida em grade 2x2. No quadro 1, Comandante Vexa grita diante da tela principal rolando texto infinito. No quadro 2, o drone Orbi aciona uma alavanca brilhante escrita GEMINI-DECISION-2. No quadro 3, a tela brilha em esmeralda com 0 TOKENS DE SAÍDA · 290 ms · 24 PRINCÍPIOS OK enquanto a nave desvia dos asteroides. No quadro 4, Orbi toma óleo numa caneca escrita SAÍDA: 0 ao lado de Vexa relaxada.",
+  "genre": "space-opera",
+  "format": "strip",
+  "aspect": "16:9",
+  "composition": {
+    "family": "grid",
+    "signature": "rows:2-2",
+    "title": { "mode": "none" }
+  },
+  "place": "a ponte de comando de uma nave exploradora esmeralda e dourada",
+  "style": "space-modern",
+  "styleFamily": "american",
+  "palette": "full-color",
+  "leadLook": "comandante esguia em uniforme espacial verde-esmeralda com ombreiras douradas",
+  "designReason": "Space opera dramatiza a diferença entre esperar um LLM gerar textão e tomar decisões calibradas instantâneas com 0 tokens de saída.",
+  "anchor": {
+    "change": "Integra o Oráculo Decision com gemini-decision-2 e gemini-decision-1, roteando 60 skills, auditando 24 princípios em paralelo e comparando D1 vs D2 com 0 tokens de saída.",
+    "terms": ["GEMINI-DECISION-2", "0 TOKENS DE SAÍDA", "290 ms", "24 PRINCÍPIOS OK"],
+    "mapping": [
+      { "visual": "a tela gigante da ponte", "technical": "resposta calibrada sem geração de texto" },
+      { "visual": "a alavanca brilhante", "technical": "chamada v1beta client.decisions.create" },
+      { "visual": "a caneca do drone", "technical": "total_output_tokens === 0" }
+    ]
+  },
+  "characters": [
+    {
+      "name": "Comandante Vexa",
+      "kind": "human",
+      "description": "comandante espacial decidida com uniforme verde-esmeralda, detalhes dourados e coque alto"
+    },
+    {
+      "name": "Navegador Orbi",
+      "kind": "object",
+      "description": "drone navegador esférico de latão dourado e visor verde-água flutuando com braços articulados"
+    }
+  ],
+  "panels": [
+    {
+      "scene": "Alerta vermelho na ponte enquanto asteroides surgem na janela e a tela gigante rola parágrafos intermináveis",
+      "camera": "wide",
+      "background": "detailed",
+      "effects": ["emanata"],
+      "characters": [
+        { "name": "Comandante Vexa", "position": "left", "expression": "angry" },
+        { "name": "Navegador Orbi", "position": "right", "expression": "worried" }
+      ],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "a tela gigante", "text": "CLARO! VAMOS REFLETIR..." },
+        { "speaker": "Comandante Vexa", "balloon": "shout", "text": "Eu pedi uma rota, não uma redação de três páginas!" }
+      ]
+    },
+    {
+      "scene": "Orbi mergulha em velocidade puxando uma grande alavanca esmeralda no console com faíscas douradas",
+      "camera": "low-angle",
+      "background": "speed-lines",
+      "effects": ["speed-lines", "impact-burst"],
+      "characters": [{ "name": "Navegador Orbi", "position": "center", "expression": "excited" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sfx", "size": "big", "text": "ZAP!" },
+        { "speaker": "caption", "kind": "sign", "points": "a alavanca", "text": "GEMINI-DECISION-2" },
+        { "speaker": "Navegador Orbi", "balloon": "radio", "text": "Ligando o Oráculo Decision! Só probabilidade!" }
+      ]
+    },
+    {
+      "scene": "A nave faz uma manobra radical desviando dos asteroides enquanto a tela brilha em esmeralda com dados limpos",
+      "camera": "dutch",
+      "background": "speed-lines",
+      "effects": ["speed-lines", "motion-blur"],
+      "characters": [{ "name": "Comandante Vexa", "position": "left", "expression": "excited" }],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sfx", "size": "huge", "text": "VWOOSH!" },
+        { "speaker": "caption", "kind": "sign", "points": "a tela holográfica", "text": "0 TOKENS DE SAÍDA · 290 ms · 24 PRINCÍPIOS OK" }
+      ]
+    },
+    {
+      "scene": "Ponte calma diante de estrelas douradas; Vexa recosta satisfeita enquanto Orbi segura uma caneca",
+      "camera": "medium",
+      "background": "detailed",
+      "characters": [
+        { "name": "Comandante Vexa", "position": "left", "expression": "happy" },
+        { "name": "Navegador Orbi", "position": "right", "expression": "proud" }
+      ],
+      "dialogue": [
+        { "speaker": "caption", "kind": "sign", "points": "a caneca", "text": "SAÍDA: 0" },
+        { "speaker": "Navegador Orbi", "balloon": "radio", "text": "Deixo o textão pro diário de bordo!" }
+      ]
+    }
+  ]
+}
