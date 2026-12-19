@@ -1,20 +1,14 @@
 import init, {RelateDb} from '@relate/relate-wasm';
 import wasmUrl from '@relate/relate-wasm/relate_bg.wasm?url';
 import {SKILLS, BLOCOS, ARESTAS, PLAYBOOKS} from './data/skills.js';
-
-const REL_TYPES = {
-  invoca: 'INVOCA',
-  alimenta: 'ALIMENTA',
-  substitui: 'SUBSTITUI',
-  exige: 'EXIGE',
-};
+import {REL_TYPES, ALL_REL_TYPES_PATTERN, sanitizeFulltextTerm} from './relate-helpers.js';
 
 const PRESETS = [
   {
     id: 'hubs',
     label: 'Top 8 hubs',
     cypher:
-      'MATCH (s:Skill)-[r:INVOCA|ALIMENTA|SUBSTITUI|EXIGE]-(:Skill) ' +
+      `MATCH (s:Skill)-[r:${ALL_REL_TYPES_PATTERN}]-(:Skill) ` +
       'RETURN s.id AS skill, s.cluster AS bairro, count(r) AS conexoes ' +
       'ORDER BY conexoes DESC, skill ASC LIMIT 8',
   },
@@ -22,7 +16,7 @@ const PRESETS = [
     id: 'route',
     label: 'Rota poteto-mode → why',
     cypher:
-      "MATCH p = SHORTEST 1 ((a:Skill {id: 'poteto-mode'})-[:INVOCA|ALIMENTA|EXIGE]->{1,6}(b:Skill {id: 'why'})) " +
+      `MATCH p = SHORTEST 1 ((a:Skill {id: 'poteto-mode'})-[:${ALL_REL_TYPES_PATTERN}]->{1,8}(b:Skill {id: 'why'})) ` +
       'RETURN [n IN nodes(p) | n.id] AS rota, [r IN relationships(p) | type(r)] AS relacoes, length(p) AS saltos',
   },
   {
@@ -30,7 +24,7 @@ const PRESETS = [
     label: 'Skills parciais e dependentes',
     cypher:
       "MATCH (s:Skill) WHERE s.funciona <> 'sim' " +
-      'OPTIONAL MATCH (caller:Skill)-[:INVOCA|ALIMENTA|SUBSTITUI|EXIGE]->(s) ' +
+      `OPTIONAL MATCH (caller:Skill)-[:${ALL_REL_TYPES_PATTERN}]->(s) ` +
       'RETURN s.id AS skill, s.funciona AS status, collect(DISTINCT caller.id) AS depende_dela ' +
       'ORDER BY size(depende_dela) DESC, skill ASC LIMIT 12',
   },
@@ -67,18 +61,6 @@ function collectSkillIds(rows) {
   };
   for (const row of rows || []) visit(row);
   return [...ids];
-}
-
-function sanitizeFulltextTerm(raw) {
-  const trimmed = (raw || '').trim();
-  if (!trimmed) return '';
-  if (/[*~:()]|\b(AND|OR|NOT)\b/.test(trimmed)) return trimmed;
-  return trimmed
-    .split(/\s+/)
-    .map((w) => w.replace(/[^\p{L}\p{N}_-]/gu, ''))
-    .filter(Boolean)
-    .map((w) => `${w}*`)
-    .join(' OR ');
 }
 
 function seedDatabase(db) {
@@ -162,7 +144,7 @@ async function createRelateLab() {
     'MATCH (s:Skill) WITH count(s) AS skills ' +
       'MATCH (b:Bloco) WITH skills, count(b) AS blocos ' +
       'MATCH (p:Playbook) WITH skills, blocos, count(p) AS playbooks ' +
-      'MATCH ()-[r:INVOCA|ALIMENTA|SUBSTITUI|EXIGE]->() ' +
+      `MATCH ()-[r:${ALL_REL_TYPES_PATTERN}]->() ` +
       'RETURN skills, blocos, playbooks, count(r) AS arestas',
     null,
     {readOnly: true}
@@ -172,23 +154,34 @@ async function createRelateLab() {
 
   function findRoute(fromId, toId) {
     const start = performance.now();
-    if (!fromId || !toId || fromId === toId) {
+    if (!fromId || !toId) {
       return {
-        found: Boolean(fromId && fromId === toId),
+        found: false,
         directed: true,
-        path: fromId ? [fromId] : [],
+        path: [],
         types: [],
         hops: 0,
         elapsedMs: 0,
-        error: fromId === toId ? null : 'Selecione duas skills.',
+        error: 'Selecione duas skills.',
+      };
+    }
+    if (fromId === toId) {
+      return {
+        found: true,
+        directed: true,
+        path: [fromId],
+        types: [],
+        hops: 0,
+        elapsedMs: 0,
+        error: null,
       };
     }
 
     const directedSql =
-      'MATCH p = SHORTEST 1 ((a:Skill {id: $from})-[:INVOCA|ALIMENTA|EXIGE|SUBSTITUI]->{1,8}(b:Skill {id: $to})) ' +
+      `MATCH p = SHORTEST 1 ((a:Skill {id: $from})-[:${ALL_REL_TYPES_PATTERN}]->{1,8}(b:Skill {id: $to})) ` +
       'RETURN [n IN nodes(p) | n.id] AS path, [r IN relationships(p) | type(r)] AS types, length(p) AS hops';
     const undirectedSql =
-      'MATCH p = SHORTEST 1 ((a:Skill {id: $from})-[:INVOCA|ALIMENTA|EXIGE|SUBSTITUI]-{1,8}(b:Skill {id: $to})) ' +
+      `MATCH p = SHORTEST 1 ((a:Skill {id: $from})-[:${ALL_REL_TYPES_PATTERN}]-{1,8}(b:Skill {id: $to})) ` +
       'RETURN [n IN nodes(p) | n.id] AS path, [r IN relationships(p) | type(r)] AS types, length(p) AS hops';
 
     try {
@@ -229,12 +222,12 @@ async function createRelateLab() {
     const start = performance.now();
     const q = sanitizeFulltextTerm(rawTerm);
     if (!q) {
-      return {rows: [], highlightIds: [], elapsedMs: 0, error: null};
+      return {rows: [], highlightIds: [], elapsedMs: 0, fallback: false, fallbackReason: null, error: null};
     }
 
     const ftQuery =
       "CALL db.index.fulltext.queryNodes('skill_pt_ft', $q) YIELD node, score " +
-      'OPTIONAL MATCH (node)-[:INVOCA|ALIMENTA|EXIGE|SUBSTITUI]->(dep:Skill) ' +
+      `OPTIONAL MATCH (node)-[:${ALL_REL_TYPES_PATTERN}]->(dep:Skill) ` +
       'RETURN node.id AS id, node.cluster AS cluster, node.funciona AS funciona, node.pt AS pt, ' +
       'round(score * 100) / 100 AS score, collect(DISTINCT dep.id) AS deps ' +
       'ORDER BY score DESC LIMIT 10';
@@ -245,19 +238,21 @@ async function createRelateLab() {
         rows: env.rows,
         highlightIds: env.rows.map((r) => r.id),
         elapsedMs: +(performance.now() - start).toFixed(2),
+        fallback: false,
+        fallbackReason: null,
         error: null,
       };
-    } catch {
-      // Fallback safely to substring search when the user types punctuation invalid in Lucene
+    } catch (ftErr) {
+      // Surface the fallback explicitly so substring matches are never mistaken for BM25 hits
       try {
         const plain = (rawTerm || '').trim().toLowerCase();
         const env = exec(
           db,
           'MATCH (node:Skill) ' +
             'WHERE toLower(node.id) CONTAINS $plain OR toLower(node.pt) CONTAINS $plain OR toLower(node.gatilhos) CONTAINS $plain ' +
-            'OPTIONAL MATCH (node)-[:INVOCA|ALIMENTA|EXIGE|SUBSTITUI]->(dep:Skill) ' +
-            'RETURN node.id AS id, node.cluster AS cluster, node.funciona AS funciona, node.pt AS pt, 1.0 AS score, collect(DISTINCT dep.id) AS deps ' +
-            'LIMIT 10',
+            `OPTIONAL MATCH (node)-[:${ALL_REL_TYPES_PATTERN}]->(dep:Skill) ` +
+            'RETURN node.id AS id, node.cluster AS cluster, node.funciona AS funciona, node.pt AS pt, null AS score, collect(DISTINCT dep.id) AS deps ' +
+            'ORDER BY id ASC LIMIT 10',
           {plain},
           {readOnly: true}
         );
@@ -265,6 +260,8 @@ async function createRelateLab() {
           rows: env.rows,
           highlightIds: env.rows.map((r) => r.id),
           elapsedMs: +(performance.now() - start).toFixed(2),
+          fallback: true,
+          fallbackReason: ftErr?.message || 'Erro no índice full-text.',
           error: null,
         };
       } catch (err) {
@@ -272,6 +269,8 @@ async function createRelateLab() {
           rows: [],
           highlightIds: [],
           elapsedMs: +(performance.now() - start).toFixed(2),
+          fallback: false,
+          fallbackReason: null,
           error: err.message,
         };
       }
@@ -280,19 +279,29 @@ async function createRelateLab() {
 
   function runCypher(cypher) {
     const start = performance.now();
-    const raw = db.execute(cypher, null, {readOnly: true});
-    const env = JSON.parse(raw);
-    const elapsedMs = +(performance.now() - start).toFixed(2);
-    if (env.error) {
-      return {columns: [], rows: [], highlightIds: [], elapsedMs, error: env.error};
+    try {
+      const raw = db.execute(cypher, null, {readOnly: true});
+      const env = JSON.parse(raw);
+      const elapsedMs = +(performance.now() - start).toFixed(2);
+      if (env.error) {
+        return {columns: [], rows: [], highlightIds: [], elapsedMs, error: env.error};
+      }
+      return {
+        columns: env.columns || [],
+        rows: env.rows || [],
+        highlightIds: collectSkillIds(env.rows),
+        elapsedMs,
+        error: null,
+      };
+    } catch (err) {
+      return {
+        columns: [],
+        rows: [],
+        highlightIds: [],
+        elapsedMs: +(performance.now() - start).toFixed(2),
+        error: err?.message || 'Erro ao executar consulta Cypher.',
+      };
     }
-    return {
-      columns: env.columns || [],
-      rows: env.rows || [],
-      highlightIds: collectSkillIds(env.rows),
-      elapsedMs,
-      error: null,
-    };
   }
 
   return {

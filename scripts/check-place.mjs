@@ -4,7 +4,7 @@ import {createNavigation} from '../src/navigation.js';
 import {validatePlace} from '../src/place-validation.js';
 import {walkFov} from '../src/fov.js';
 const place=createPlace(THREE), failures=validatePlace(place), warnings=[];
-if(failures.length){console.log(JSON.stringify({place:place?.title,failures,warnings},null,2));process.exit(1);}
+if(failures.length){console.log(JSON.stringify({place:place?.title,failures:[...new Set(failures)],warnings},null,2));process.exit(1);}
 const fail=m=>failures.push(m);
 const nav=createNavigation(place,place.navigation||{});
 let batches=0,instances=0;const solids=[],kitBoxes=[];
@@ -59,7 +59,7 @@ function inFrame(poi,site,aspect){
   frameCamera.rotation.set(poi.pitch??0,poi.yaw??0,0);frameCamera.updateProjectionMatrix();frameCamera.updateMatrixWorld(true);
   for(const b of boxes)for(const x of [b.x-b.ax,b.x+b.ax])for(const y of [b.y-b.ay,b.y+b.ay])for(const z of [b.z-b.az,b.z+b.az]){
     corner.set(x,y,z).project(frameCamera);
-    if(!(Math.abs(corner.x)<1&&Math.abs(corner.y)<1&&corner.z<1))return false;
+    if(!(Math.abs(corner.x)<1&&Math.abs(corner.y)<1&&corner.z>-1&&corner.z<1))return false;
   }
   return true;
 }
@@ -68,9 +68,11 @@ for(const poi of place.pois||[]){
   for(const aspect of [16/9,4/3,9/19.5])if(!inFrame(poi,own,aspect)){fail('POI '+poi.id+' não enquadra o próprio prédio (proporção '+aspect.toFixed(2)+')');break;}
 }
 const keys=place.tour?.keys||[],duration=place.tour?.duration??keys.at(-1)?.t;
-if(keys.length<2||keys[0]?.t!==0||keys.at(-1)?.t!==duration)fail('Tour must run from t=0 through its duration.');
-for(let i=0;i<keys.length;i++)if(![keys[i].t,...keys[i].position,...keys[i].target].every(Number.isFinite)||(i&&keys[i].t<=keys[i-1].t))fail('Invalid tour key '+i);
+let tourInvalid=false;
+if(keys.length<2||keys[0]?.t!==0||keys.at(-1)?.t!==duration){fail('Tour must run from t=0 through its duration.');tourInvalid=true;}
+for(let i=0;i<keys.length;i++)if(![keys[i].t,...keys[i].position,...keys[i].target].every(Number.isFinite)||(i&&keys[i].t<=keys[i-1].t)){fail('Invalid tour key '+i);tourInvalid=true;}
 const p=new THREE.Vector3(),local=new THREE.Vector3();let cameraSamples=0;
+if(!tourInvalid){
 const sampleCount=Math.min(3000,Math.ceil(duration/.2));
 for(let sample=0;sample<=sampleCount;sample++){
   const t=sample/sampleCount*duration;
@@ -79,6 +81,7 @@ for(let sample=0;sample<=sampleCount;sample++){
   p.fromArray(a.position).lerp(new THREE.Vector3(...b.position),u);cameraSamples++;
   for(const box of solids){if(Math.abs(p.x-box.x)>box.ax+.06||Math.abs(p.y-box.y)>box.ay+.06||Math.abs(p.z-box.z)>box.az+.06)continue;
     local.copy(p).applyMatrix4(box.inv);if(Math.abs(local.x)<box.w&&Math.abs(local.y)<box.h&&Math.abs(local.z)<box.d){fail('Tour camera enters geometry at '+t.toFixed(1)+'s: '+box.name);break;}}
+}
 }
 const end=keys.at(-1)?.position,eye=place.navigation?.eyeHeight??1.72;
 if(end&&Math.hypot(end[0]-place.spawn.x,end[2]-place.spawn.z)>.2)warnings.push('Tour ends away from spawn; transition will teleport.');

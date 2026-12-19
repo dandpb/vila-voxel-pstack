@@ -1,8 +1,16 @@
-import { GoogleGenAI } from '@google/genai';
 import { SKILLS, BLOCOS, PLAYBOOKS } from './data/skills.js';
+import {
+  DECISION_MODELS,
+  DEFAULT_MODEL,
+  MEDIA_LIMITS,
+  SAFETY_MESSAGES,
+  parseApiError,
+  validateQuestions,
+  validateDecisionPayload,
+} from './decision-schema.js';
 
-export const DECISION_MODELS = ['gemini-decision-2', 'gemini-decision-1'];
-export const DEFAULT_MODEL = 'gemini-decision-2';
+export { DECISION_MODELS, DEFAULT_MODEL, MEDIA_LIMITS, validateQuestions };
+export const DEFAULT_TIMEOUT_MS = 30_000;
 
 export const SUPPORTED_MIME_TYPES = {
   image: [
@@ -36,31 +44,12 @@ export const SUPPORTED_MIME_TYPES = {
   ],
 };
 
-export const MEDIA_LIMITS = {
-  maxClientBytes: 15 * 1024 * 1024,
-  maxQuestions: 1000,
-  minChoiceOptions: 2,
-  maxChoiceOptions: 255,
-  minScoreLevels: 2,
-  maxScoreLevels: 255,
-  questionKeyPattern: /^[A-Za-z0-9_-]{1,64}$/,
-};
-
 const BLOCK_BY_ID = Object.fromEntries(BLOCOS.map((b) => [b.id, b]));
 const MIME_BY_BLOCK = {
   image: new Set(SUPPORTED_MIME_TYPES.image),
   document: new Set(SUPPORTED_MIME_TYPES.document),
   audio: new Set(SUPPORTED_MIME_TYPES.audio),
   video: new Set(SUPPORTED_MIME_TYPES.video),
-};
-
-const SAFETY_MESSAGES = {
-  safety: 'Entrada bloqueada pelos filtros de segurança da Gemini API.',
-  prohibited_content: 'Entrada bloqueada por conter conteúdo proibido pelas políticas da API.',
-  blocklist: 'Entrada bloqueada por conter termos da lista de bloqueio.',
-  image_safety: 'Imagem bloqueada pelos filtros de segurança visual.',
-  content_blocked: 'Conteúdo bloqueado pelas políticas da Gemini API.',
-  other: 'Entrada bloqueada pelos filtros de conteúdo da Gemini API.',
 };
 
 export const ROUTER_PRESETS = [
@@ -253,63 +242,16 @@ export function buildMultimodalInput({ text = '', attachment = null } = {}) {
     blocks.push({ type: 'text', text: `${trimmed}\n` });
   }
 
+  const cleanMime = String(attachment.mimeType || '').split(';')[0].trim().toLowerCase();
   const mediaBlock = {
     type: blockType,
     data: attachment.data,
-    mime_type: attachment.mimeType,
+    mime_type: cleanMime,
   };
   const res = normalizeResolution(blockType, attachment.resolution);
   if (res) mediaBlock.resolution = res;
   blocks.push(mediaBlock);
   return blocks;
-}
-
-export function validateQuestions(questions) {
-  if (!questions || typeof questions !== 'object' || Array.isArray(questions)) {
-    throw new Error('O mapa de perguntas deve ser um objeto JSON.');
-  }
-  const entries = Object.entries(questions);
-  if (entries.length < 1 || entries.length > MEDIA_LIMITS.maxQuestions) {
-    throw new Error(`Informe entre 1 e ${MEDIA_LIMITS.maxQuestions} perguntas.`);
-  }
-
-  for (const [key, q] of entries) {
-    if (!MEDIA_LIMITS.questionKeyPattern.test(key)) {
-      throw new Error(`Chave "${key}" inválida. Use apenas [A-Za-z0-9_-] com até 64 caracteres.`);
-    }
-    if (!q || typeof q !== 'object' || Array.isArray(q)) {
-      throw new Error(`A pergunta "${key}" deve ser um objeto.`);
-    }
-    if (!['noul', 'choice', 'score'].includes(q.type)) {
-      throw new Error(`Tipo inválido em "${key}": use "noul", "choice" ou "score".`);
-    }
-    const hasInstructions =
-      (typeof q.instructions === 'string' && q.instructions.trim().length > 0) ||
-      (Array.isArray(q.instructions) && q.instructions.length > 0) ||
-      (q.instructions && typeof q.instructions === 'object' && typeof q.instructions.text === 'string' && q.instructions.text.trim().length > 0);
-    if (!hasInstructions) {
-      throw new Error(`A pergunta "${key}" precisa de "instructions" em texto.`);
-    }
-
-    if (q.type === 'choice') {
-      if (!q.criteria || typeof q.criteria !== 'object' || Array.isArray(q.criteria)) {
-        throw new Error(`A pergunta choice "${key}" precisa de um objeto "criteria".`);
-      }
-      const optKeys = Object.keys(q.criteria);
-      if (optKeys.length < MEDIA_LIMITS.minChoiceOptions || optKeys.length > MEDIA_LIMITS.maxChoiceOptions) {
-        throw new Error(`"${key}" deve ter entre 2 e 255 opções em "criteria".`);
-      }
-    }
-
-    if (q.type === 'score') {
-      if (!Array.isArray(q.criteria) || q.criteria.length < MEDIA_LIMITS.minScoreLevels || q.criteria.length > MEDIA_LIMITS.maxScoreLevels) {
-        throw new Error(`A pergunta score "${key}" deve ter um array com 2 a 255 níveis em "criteria".`);
-      }
-      if (q.criteria.some((lvl) => typeof lvl !== 'string' || !lvl.trim())) {
-        throw new Error(`Todos os níveis de score em "${key}" devem ser textos não vazios.`);
-      }
-    }
-  }
 }
 
 export function buildRouterQuestions() {
@@ -454,23 +396,7 @@ export async function checkServerStatus() {
 }
 
 function formatDecisionError(err, fallbackMsg) {
-  const code = err?.code || err?.error?.code;
-  if (code && SAFETY_MESSAGES[code]) {
-    return new Error(`${SAFETY_MESSAGES[code]}${err?.message ? ` (${err.message})` : ''}`);
-  }
-  const msg = err?.error?.message || err?.message || fallbackMsg;
-  if (typeof msg === 'string' && msg.trim().startsWith('{')) {
-    try {
-      const parsed = JSON.parse(msg);
-      if (parsed?.error?.code && SAFETY_MESSAGES[parsed.error.code]) {
-        return new Error(SAFETY_MESSAGES[parsed.error.code]);
-      }
-      if (parsed?.error?.message) return new Error(parsed.error.message);
-    } catch {
-      // ignore JSON parse failure
-    }
-  }
-  return new Error(msg);
+  return new Error(parseApiError(err, fallbackMsg, SAFETY_MESSAGES).message);
 }
 
 export async function evaluateDecision({
@@ -478,20 +404,60 @@ export async function evaluateDecision({
   input,
   questions,
   apiKey = '',
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  signal = undefined,
 } = {}) {
-  if (!DECISION_MODELS.includes(model)) {
-    throw new Error(`Modelo inválido: ${model}. Use ${DECISION_MODELS.join(' ou ')}.`);
+  const payloadError = validateDecisionPayload({ model, input, questions });
+  if (payloadError) {
+    throw new Error(payloadError);
   }
-  validateQuestions(questions);
 
   const trimmedKey = String(apiKey || '').trim();
   const t0 = performance.now();
 
   if (trimmedKey) {
     // When user explicitly saved a BYOK key in browser session, execute directly via official @google/genai SDK
+    let timer = null;
     try {
-      const ai = new GoogleGenAI({ apiKey: trimmedKey, apiVersion: 'v1beta' });
-      const res = await ai.decisions.create({ model, input, questions });
+      const work = (async () => {
+        const { GoogleGenAI } = await import('@google/genai');
+        const ai = new GoogleGenAI({ apiKey: trimmedKey, apiVersion: 'v1beta' });
+        return ai.decisions.create({ model, input, questions });
+      })();
+      const racers = [work];
+      if (timeoutMs > 0) {
+        racers.push(
+          new Promise((_resolve, reject) => {
+            timer = setTimeout(() => {
+              const err = new Error(`A requisição BYOK excedeu o tempo limite de ${timeoutMs} ms.`);
+              err.name = 'AbortError';
+              reject(err);
+            }, timeoutMs);
+          })
+        );
+      }
+      if (signal) {
+        racers.push(
+          new Promise((_resolve, reject) => {
+            if (signal.aborted) {
+              const err = new Error('Requisição cancelada.');
+              err.name = 'AbortError';
+              reject(err);
+              return;
+            }
+            signal.addEventListener(
+              'abort',
+              () => {
+                const err = new Error('Requisição cancelada.');
+                err.name = 'AbortError';
+                reject(err);
+              },
+              { once: true }
+            );
+          })
+        );
+      }
+      const res = await Promise.race(racers);
       const elapsedMs = Math.round(performance.now() - t0);
       if (res?.prompt_feedback?.block_reason) {
         throw formatDecisionError({
@@ -509,26 +475,68 @@ export async function evaluateDecision({
       };
     } catch (err) {
       throw formatDecisionError(err, 'Falha ao chamar Gemini Decisions API pelo navegador.');
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
+  const controller = new AbortController();
+  let timedOut = false;
+  const onExternalAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+  const timer =
+    timeoutMs > 0
+      ? setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, timeoutMs)
+      : null;
+  let payload;
   let res;
   try {
-    res = await fetch('./api/gemini-decisions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, input, questions }),
-    });
-  } catch {
-    throw new Error('Não foi possível conectar ao proxy local /api/gemini-decisions. Informe sua GEMINI_API_KEY (BYOK) ou rode via Vite dev/preview.');
+    try {
+      res = await fetch('./api/gemini-decisions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, input, questions }),
+        signal: controller.signal,
+      });
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        throw new Error(
+          timedOut
+            ? `A requisição ao proxy local excedeu o tempo limite de ${timeoutMs} ms.`
+            : 'A requisição ao proxy local foi cancelada.'
+        );
+      }
+      throw new Error('Não foi possível conectar ao proxy local /api/gemini-decisions. Informe sua GEMINI_API_KEY (BYOK) ou rode via Vite dev/preview.');
+    }
+
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error('Proxy local indisponível neste servidor estático. Clique em "Chave API (BYOK)" para usar sua própria GEMINI_API_KEY.');
+    }
+
+    try {
+      payload = await res.json();
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        throw new Error(
+          timedOut
+            ? `A requisição ao proxy local excedeu o tempo limite de ${timeoutMs} ms.`
+            : 'A requisição ao proxy local foi cancelada.'
+        );
+      }
+      throw formatDecisionError(err, 'Resposta JSON inválida do proxy local.');
+    }
+  } finally {
+    if (timer) clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', onExternalAbort);
   }
 
-  const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json')) {
-    throw new Error('Proxy local indisponível neste servidor estático. Clique em "Chave API (BYOK)" para usar sua própria GEMINI_API_KEY.');
-  }
-
-  const payload = await res.json();
   if (!res.ok) {
     throw formatDecisionError(payload?.error || { message: `Erro HTTP ${res.status}` }, 'Erro na Gemini Decisions API.');
   }
@@ -549,11 +557,32 @@ export async function evaluateDecision({
   };
 }
 
-export async function compareDecisions({ input, questions, apiKey = '' } = {}) {
-  const [decision2, decision1] = await Promise.all([
-    evaluateDecision({ model: 'gemini-decision-2', input, questions, apiKey }),
-    evaluateDecision({ model: 'gemini-decision-1', input, questions, apiKey }),
-  ]);
+export async function compareDecisions({
+  input,
+  questions,
+  apiKey = '',
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  signal = undefined,
+} = {}) {
+  const controller = new AbortController();
+  const onExternalAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+  let decision2;
+  let decision1;
+  try {
+    [decision2, decision1] = await Promise.all([
+      evaluateDecision({ model: 'gemini-decision-2', input, questions, apiKey, timeoutMs, signal: controller.signal }),
+      evaluateDecision({ model: 'gemini-decision-1', input, questions, apiKey, timeoutMs, signal: controller.signal }),
+    ]);
+  } catch (err) {
+    controller.abort();
+    throw err;
+  } finally {
+    if (signal) signal.removeEventListener('abort', onExternalAbort);
+  }
 
   const diffs = {};
   for (const key of Object.keys(questions || {})) {

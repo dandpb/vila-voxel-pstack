@@ -6,29 +6,32 @@ Static catalog, usage-example, and skill-video data layer for the 60-skill ecosy
 
 ## Interface
 
-- `[exemplos.js:EXEMPLOS]` — Exported object merging static JSON imports `./exemplos/a.json`, `./exemplos/b.json`, `./exemplos/c.json`, and `./exemplos/d.json` via `{...a, ...b, ...c, ...d}`.
+- `[exemplos.js:EXEMPLOS]` — Exported object merging static JSON imports (`with { type: 'json' }`) `./exemplos/a.json`, `./exemplos/b.json`, `./exemplos/c.json`, and `./exemplos/d.json` via `{...a, ...b, ...c, ...d}`.
 - `[exemplos.js:exemplosDe]` — Exported function `exemplosDe(id)` returning `EXEMPLOS[id]?.exemplos || []`.
-- `[exemplos.js:TOTAL_EXEMPLOS]` — Exported number summing `skill.exemplos?.length || 0` across `Object.values(EXEMPLOS)` at module load.
+- `[exemplos.js:TOTAL_EXEMPLOS]` — Exported number summing `skill.exemplos?.length || 0` across `Object.values(EXEMPLOS)` at module evaluation (`120`).
 - `[skills.js:SKILLS]` — Exported dictionary of 60 skill entries keyed by skill ID string (`{ id, pt, grupo, cluster, funciona, motivo, cursor_only, chama, chamado_por, gatilho }`).
-- `[skills.js:BLOCOS]` — Exported array of 7 neighborhood block objects (`{ id, nome, icone, cor, resumo, skills }`) covering `principios` (12), `execucao` (12), `modo` (7), `verificacao` (8), `oficina` (6), `paralelismo` (5), and `explicacao` (10).
+- `[skills.js:BLOCOS]` — Exported array of 7 neighborhood block objects (`{ id, nome, icone, cor, resumo, skills }`): `principios` (12, `#e0a33e`), `execucao` (12, `#5b9bd5`), `modo` (7, `#6fbf73`), `verificacao` (8, `#c96f9b`), `oficina` (6, `#8f7bd9`), `paralelismo` (5, `#e8825a`), and `explicacao` (10, `#4fb3bf`).
 - `[skills.js:ARESTAS]` — Exported array of 45 directed edge objects (`{ de, para, tipo, nota }`) with `tipo` in `'invoca' | 'alimenta' | 'substitui' | 'exige'`.
-- `[skills.js:PLAYBOOKS]` — Exported array of 22 playbook objects (`{ id, nome, pt }`).
-- `[skills.js:RESUMO]` — Exported summary object `{ total: 60, sim: 37, parcial: 22, nao: 1, blocos: 7, arestas: 45 }`.
-- `[videos.js:VIDEOS]` — Exported dictionary keyed by skill ID mapping to `{ src: string, poster?: string, title: string, note: string, aspect: '9/16' | '16/9' }` (registers all 60 shorts across Ondas 1–7, including `tdd` and Onda 7 `make-bot-ui`, each pointing to `./videos/<id>.mp4` and `./videos/<id>-poster.jpg`).
+- `[skills.js:PLAYBOOKS]` — Exported array of 22 playbook objects (`{ id, nome, pt }`): `investigation`, `bug-fix`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `feature`, `refactoring`, `prototype`, `visual-parity`, `authoring-a-skill`, `eval`, `autonomous-run`, `autopilot-full`, `autopilot-stack`, `babysit`, `multi-phase-plan`, `opening-a-pr`, `pause-safely`, `session-pickup`, `shipping`, and `worktree-cleanup`.
+- `[skills.js:RESUMO]` — Exported summary object `{ total: 60, sim: 37, parcial: 22, nao: 1, blocos: 7, arestas: 45 }` (omits a `playbooks` count).
+- `[videos.js:VIDEOS]` — Exported dictionary of 60 entries keyed by skill ID (`{ src, poster, title, note, aspect }`).
 - `[videos.js:videoDe]` — Exported function `videoDe(id)` returning `VIDEOS[id] || null`.
+- `[videos.js:DECISION_VIDEO]` — Exported 9:16 explainer video metadata (`./videos/gemini-decision.mp4`, `./videos/gemini-decision-poster.jpg`).
+- `[videos.js:TRACETOON_VIDEO]` — Exported 16:9 motion comic metadata (`./videos/tracetoon-entregas.mp4`, `./videos/tracetoon-entregas-poster.jpg`) with `comics` containing 3 `{ src, title, genre }` entries under `./comics/` (`ep1-relate-noir.png`, `ep2-decision-space.png`, `ep3-studio-devhumor.png`).
 
 ## Invariants
 
-- `[exemplos.js:EXEMPLOS]` — Spread order is `a -> b -> c -> d`, so later JSON files override earlier keys on collision.
-- `[exemplos.js:exemplosDe]` — Always returns an array, defaulting to `[]` when `id` is absent or `EXEMPLOS[id].exemplos` is falsy.
-- `[exemplos.js:TOTAL_EXEMPLOS]` — Equals the sum of `skill.exemplos?.length || 0` over `Object.values(EXEMPLOS)` at evaluation time.
-- `[skills.js:SKILLS]` — Contains exactly 60 entries whose `id` field matches its dictionary key, with `grupo` in `{'principio', 'modo', 'meta', 'automacao', 'explicacao', 'verificacao', 'design', 'codigo', 'revisao', 'playbook', 'contexto'}`, `cluster` in `{'principios', 'execucao', 'modo', 'verificacao', 'oficina', 'paralelismo', 'explicacao'}`, and `funciona` in `{'sim', 'parcial', 'nao'}` (37 `sim`, 22 `parcial`, 1 `nao` for `'make-bot-ui'`).
-- `[skills.js:SKILLS]` — All 37 `funciona: 'sim'` entries have `motivo === ''` and `cursor_only.length === 0`; all 23 `parcial`/`nao` entries have a non-empty `motivo` string; every entry has a non-empty `gatilho` array; all IDs in `chama` and `chamado_por` reference valid keys in `SKILLS`.
-- `[skills.js:BLOCOS]` — All 7 block IDs and all 60 skill IDs partitioned across `BLOCOS[].skills` are unique; every `cor` value is a 7-character hex string (`#rrggbb`).
-- `[skills.js:ARESTAS]` — Every `de` and `para` endpoint references a skill ID present in `BLOCOS[].skills`, and every `tipo` belongs to `{'invoca', 'alimenta', 'substitui', 'exige'}`.
-- `[skills.js:PLAYBOOKS]` — All 22 entries have unique `id` strings and the exact 3-field shape `{ id, nome, pt }`.
-- `[skills.js:RESUMO]` — Hardcoded counters match the static collections: `RESUMO.blocos` (7) `=== BLOCOS.length`, `RESUMO.arestas` (45) `=== ARESTAS.length`, and `RESUMO.total` (60) `=== RESUMO.sim` (37) + `RESUMO.parcial` (22) + `RESUMO.nao` (1) `===` total skill IDs across `BLOCOS[].skills`.
-- `[videos.js:VIDEOS]` — Every key in `VIDEOS` must reference a valid key in `SKILLS`, and `[videos.js:videoDe]` always returns `VIDEOS[id]` or `null` when absent.
+- `[exemplos.js:EXEMPLOS]` — Spread order is `a -> b -> c -> d`, so later JSON files override earlier keys on collision; imports use ES import attributes (`with { type: 'json' }`).
+- `[exemplos.js:exemplosDe]` — Defaults to `[]` when `id` is absent or `EXEMPLOS[id].exemplos` is falsy (plain property lookup without `Array.isArray` or `Object.hasOwn`).
+- `[exemplos.js:TOTAL_EXEMPLOS]` — Computed once at module evaluation time.
+- `[skills.js:SKILLS]` — Contains 60 unique entries where every dictionary key equals `entry.id`, with `grupo` in `{'principio' (24), 'explicacao' (7), 'verificacao' (5), 'codigo' (5), 'revisao' (4), 'contexto' (4), 'playbook' (3), 'modo' (2), 'meta' (2), 'automacao' (2), 'design' (2)}`, `cluster` matching `BLOCOS[].id`, and `funciona` in `{'sim' (37), 'parcial' (22), 'nao' (1: 'make-bot-ui')}`.
+- `[skills.js:SKILLS.motivo]` / `[skills.js:SKILLS.cursor_only]` / `[skills.js:SKILLS.gatilho]` — All 37 `funciona: 'sim'` entries have `motivo === ''` and `cursor_only: []`; all 23 non-`'sim'` entries have non-empty `motivo` (18 with non-empty `cursor_only` totaling 54 items; 5 `'parcial'` entries intentionally have `cursor_only: []` because gaps are external toolchains/CLIs: `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`, `benchmark-checklist`, `ketchup-video`); every entry has 2 or 3 non-empty strings in `gatilho`.
+- `[skills.js:BLOCOS]` — `BLOCOS[].skills` partitions all 60 `SKILLS` keys exactly (`12+12+7+8+6+5+10`), and every member's `SKILLS[id].cluster === bloco.id`.
+- `[skills.js:ARESTAS]` — All 45 edges have `tipo` in `{'invoca' (26), 'exige' (15), 'alimenta' (3), 'substitui' (1: 'architect' -> 'arena')}`, valid endpoints with `de !== para`, no duplicate `(de, para)` pairs, and represent a subset of `SKILLS[de].chama` mirrored in `SKILLS[para].chamado_por`.
+- `[skills.js:SKILLS.chama]` / `[skills.js:SKILLS.chamado_por]` — Symmetric across all 60 skills (enforced by `test/data-contract.test.mjs`). `poteto-help` is the only entry with `chamado_por: []`.
+- `[skills.js:RESUMO]` — Hardcoded counters match `SKILLS`, `BLOCOS`, and `ARESTAS` (`60 = 37 + 22 + 1`, `blocos = 7`, `arestas = 45`).
+- `[videos.js:VIDEOS]` / `[videos.js:videoDe]` — All 60 literal entries define all 5 fields (`src: './videos/<id>.mp4'`, `poster: './videos/<id>-poster.jpg'`, `title`, `note`, `aspect: '9/16'`). `videos.js` has no imports, so bidirectional key alignment (`VIDEOS` keys === `SKILLS` keys) is enforced externally by `test/data-contract.test.mjs`; `videoDe` uses plain property lookup without `Object.hasOwn`.
+- `[videos.js:DECISION_VIDEO]` / `[videos.js:TRACETOON_VIDEO]` — `DECISION_VIDEO` uses `aspect: '9/16'`; `TRACETOON_VIDEO` uses `aspect: '16/9'` and 3 `./comics/` entries.
 
 ## Side Effects
 
@@ -36,5 +39,6 @@ Static catalog, usage-example, and skill-video data layer for the 60-skill ecosy
 
 ## Verification
 
+- Run: `npm test`
 - Run: `npm run check`
 - Run: `npm run build`

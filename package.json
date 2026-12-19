@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "check": "node scripts/check-place.mjs"
+    "check": "node scripts/check-place.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify-app.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",
