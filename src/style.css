@@ -1244,3 +1244,6 @@ kbd {
     min-height:24px
   }
 }
+
+.learning-link{display:inline-block;pointer-events:auto;color:#ffe3af;margin-top:4px;font-size:11px;text-underline-offset:3px}
+.learning-link:focus-visible{outline:2px solid #f1d6a2;outline-offset:3px}

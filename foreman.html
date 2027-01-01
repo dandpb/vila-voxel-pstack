@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102625">
+  <title>Do pedido ao PR · Eve e Foreman</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd6a0' d='M16 2 30 9 16 16 2 9Z'/%3E%3Cpath fill='%23ba744b' d='M2 9 16 16v14L2 23Z'/%3E%3Cpath fill='%23925334' d='M16 16 30 9v14L16 30Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#missao">Pular para o exercício</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./eve-openrag.html"><span class="crest" aria-hidden="true"></span>Vila dos agentes</a>
+      <nav aria-label="Seções da aula">
+        <a href="#missao">Simulação</a><a href="#mapa">Conceitos</a><a href="#pratica">Prática</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header class="lead">
+      <div>
+        <p class="eyebrow">Eve Software Factory · Oficina 01</p>
+        <h1>Do pedido ao PR</h1>
+        <p>O <strong>Eve</strong> conecta a IA às ferramentas e guarda o histórico da conversa. O <strong>Foreman</strong> é o agente que coordena a fábrica. Descubra quando responder, quando pedir detalhes e quando propor uma mudança de código em um pull request (PR).</p>
+      </div>
+      <div class="setup">
+        <label for="scenario">Escolha um pedido</label>
+        <select id="scenario"></select>
+        <p>Simulação local · sem chamadas externas</p>
+      </div>
+    </header>
+
+    <section id="missao" aria-label="Conduza a DEMO-42">
+      <p class="story"><strong>DEMO-42</strong> · O time exporta uma tabela em CSV, um arquivo de texto com colunas separadas por vírgulas. O segundo critério de aceite (AC-2) exige que os nomes das colunas apareçam até na tabela vazia.</p>
+      <ol id="track" aria-label="Caminho do pedido"></ol>
+      <div class="workspace">
+        <article class="task">
+          <div class="task-top"><p class="eyebrow" id="role"></p><button id="reset" class="text-button">Reiniciar</button></div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="explain"></p>
+        </article>
+        <aside class="inspect" aria-label="Dados fictícios do exercício">
+          <p class="eyebrow" id="ticket"></p>
+          <p id="brief"></p>
+          <div id="experiment" hidden>
+            <label for="evidence">Mude a evidência da revisão</label>
+            <select id="evidence"></select>
+          </div>
+          <div class="inspector">
+            <h3 id="signal"></h3>
+            <div id="preview" aria-live="polite" hidden></div>
+            <pre id="sample"></pre>
+            <details id="raw" hidden>
+              <summary>Inspecionar os dados em JSON</summary>
+            </details>
+            <p class="caption">Exemplo simplificado · dados fictícios</p>
+          </div>
+          <details id="trail">
+            <summary id="log-label">Histórico</summary>
+            <ol id="log"></ol>
+          </details>
+        </aside>
+        <div class="action">
+          <p id="question"></p>
+          <details id="reflection" hidden>
+            <summary>Conferir minha explicação</summary>
+            <p id="compare"></p>
+          </details>
+          <div id="answers"></div>
+          <div id="feedback" role="status"></div>
+          <button id="continue" class="button button-primary" hidden></button>
+          <div id="sources"></div>
+        </div>
+      </div>
+    </section>
+
+    <details class="bench" id="bancada">
+      <summary>Bancada de triagem · combine os sinais de um pedido</summary>
+      <p>Uma pergunta sem detalhes também apareceu na busca por duplicatas. Qual sinal tem prioridade? Desmarque a duplicata, depois a falta de detalhes, e observe como a rota muda.</p>
+      <div class="two-col">
+        <fieldset id="flags">
+          <legend>Sinais que o modelo estimou</legend>
+          <label><input type="checkbox" id="similar" checked> Há uma possível duplicata</label>
+          <label><input type="checkbox" id="unclear" checked> Faltam detalhes</label>
+          <label><input type="checkbox" id="actionable" checked> Há uma ação possível</label>
+          <label><input type="checkbox" id="is-question" checked> É uma pergunta</label>
+        </fieldset>
+        <div>
+          <h3>Regra aplicada por laneFor</h3>
+          <ol id="priority">
+            <li data-lane="duplicate">Comparar relatos semelhantes</li>
+            <li data-lane="clarify">Pedir detalhes se houver dúvidas ou faltar uma ação</li>
+            <li data-lane="answer">Responder à pergunta</li>
+            <li data-lane="pipeline">Planejar a implementação</li>
+          </ol>
+          <p id="selected-route" role="status"></p>
+        </div>
+      </div>
+      <p>Os sinais são entradas simuladas. A função que escolhe a rota é determinística. Para os mesmos sinais, a resposta se repete. <a data-path="tests/triage/decisions.test.ts#L388-L409">Ver exemplos oficiais</a></p>
+    </details>
+
+    <section id="mapa" class="library" aria-labelledby="library-title">
+      <p class="eyebrow">02 · Conceitos e código</p>
+      <h2 id="library-title">Como o Eve faz isso funcionar?</h2>
+      <p>Comece pelo pedido e siga o caminho até o código. Abra um conceito para encontrar um exemplo e os arquivos que implementam aquela parte.</p>
+      <div id="groups"></div>
+      <div class="comparison">
+        <h3>O que acontece dentro de um turno?</h3>
+        <div class="loop" aria-label="Ciclo de execução"><span>Mensagem</span> → <span>Modelo</span> ⇄ <span>Ferramenta</span> → <span>Resposta</span></div>
+        <p>Imagine que você pede para verificar AC-2. O modelo escolhe a ferramenta, o Eve confere se pode executá-la e devolve o resultado ao modelo. Ele pode pedir outra ferramenta antes de responder. O histórico registra esses passos na sessão.</p>
+        <details><summary>Quem dá a partida e como acompanho um ticket?</summary>
+          <p>No <a data-path="agent/channels/github.ts">GitHub</a>, uma etiqueta <code>factory</code> aplicada por alguém autorizado pode iniciar uma execução autônoma. Uma menção pode abrir uma conversa. No <a data-path="agent/channels/linear.ts">Linear</a>, uma sessão do agente faz a ligação com o pedido da equipe.</p>
+          <p>No <a data-path="agent/channels/intake.ts#L197-L285">canal HTTP</a>, o sistema envia um pedido autenticado e recebe um <code>ticketId</code>. Ele consulta <code>GET /intake/v1/tickets/:ticketId</code>. O canal lê os eventos e informa se o pedido está na fila, rodando, esperando alguém ou concluído. Leia também o campo <code>result</code>. Uma execução concluída pode ter produzido apenas perguntas.</p>
+        </details>
+        <details><summary>Como o trabalho passa de um agente para outro?</summary>
+          <p>O Foreman envia a tarefa e os dados necessários para cada estação. O subagente trabalha com seu próprio contexto. Um contrato descreve os campos esperados. Se o resultado vier inválido, as instruções pedem uma nova tentativa com uma orientação mais clara. Se falhar novamente, o agente relata o problema.</p>
+          <p>Na revisão estudada, o coordenador e o implementador usam modelos da Anthropic. O analista e o revisor usam modelos da OpenAI. O template escolhe os modelos por função pelo Vercel AI Gateway. <a data-path="agent/lib/models.ts">Ver a configuração</a></p>
+        </details>
+        <details><summary>Onde ficam as regras e os limites?</summary>
+          <p>As <a data-path="agent/instructions.ts#L83-L110">instruções</a> orientam a sequência e limitam as correções a duas. A <a data-path="agent/lib/github/approval.ts#L107-L188">política de comandos</a> verifica se uma ação pode ser executada. A permissão de abrir um rascunho, por si só, não comprova que o revisor aprovou. Mantenha as verificações obrigatórias da equipe na branch protegida.</p>
+          <p>Uma conversa também tem orçamento. O <a data-path="agent/agent.ts">Foreman</a> compacta o contexto a 75% e contabiliza o consumo das estações. Ao atingir o limite de uso, o Eve pede autorização para continuar. Uma execução sem alguém para responder pode parar.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="library" id="pratica" aria-labelledby="practice-title">
+      <p class="eyebrow">03 · Aplique na fábrica</p>
+      <h2 id="practice-title">Se o CI falhar, quem age?</h2>
+      <p>Imagine uma falha nas verificações automáticas de uma branch da fábrica. Troque o que aparece no registro de execução e veja a decisão.</p>
+      <div class="ci">
+        <label for="ci">Sinal observado</label>
+        <select id="ci">
+          <option value="true">O teste encontrou zero bytes</option>
+          <option value="false">O servidor de testes caiu</option>
+          <option value="null">O registro está indisponível</option>
+        </select>
+        <p id="diagnosis" role="status"></p>
+        <a data-path="agent/lib/triage/ci.ts">Ler a regra de diagnóstico</a>
+      </div>
+      <div class="two-col">
+        <article>
+          <h3>Confira a regra no Windows</h3>
+          <p>Na cópia local do template, rode no PowerShell com as dependências já instaladas.</p>
+          <pre class="command">Set-Location 'E:\Development\SDLC\output\eve-laboratorio\foreman-estudo'
+pnpm.cmd exec vitest run tests/triage/decisions.test.ts --reporter=verbose</pre>
+          <p>Procure <strong>laneFor</strong> e confira o total de 31 testes do arquivo. Compare a rota com as condições em <a data-path="agent/lib/triage/decisions.ts#L274-L287">decisions.ts</a>. Os testes usam entradas controladas e funcionam sem chave de modelo.</p>
+          <details><summary>Reproduzir as 48 comparações da aula</summary>
+            <p>No terminal, abra a pasta da Vila e execute o comando abaixo. Ele carrega a função original do template local na revisão 2e26691 e compara com a simulação. Use uma cópia confiável.</p>
+            <pre>node scripts/check-foreman.mjs 'E:\Development\SDLC\output\eve-laboratorio\foreman-estudo'</pre>
+            <p>Seis tipos de pedido × dois valores para cada um dos três sinais restantes dão 48 combinações. A classificação feita pela IA fica fora desse teste.</p>
+          </details>
+          <details><summary>Próximo experimento com o template</summary>
+            <p>Veja os contratos com <code>pnpm.cmd exec vitest run tests/stations</code>. Em seguida, leia o <a data-path="README.md">guia de configuração</a>. Esta revisão usa Node 24, pnpm 12.21.0 e Eve 1.2.0. Confira as versões antes de usar a documentação atual.</p>
+            <p>Para um piloto conectado, use um repositório descartável com branch protegida. Configure o projeto Vercel, o AI Gateway, armazenamento privado, as conexões e o destino FACTORY_REPO. Revise quem pode acionar a etiqueta factory. Com as credenciais certas, <code>pnpm dev</code> e as avaliações podem consumir créditos e realizar ações reais.</p>
+          </details>
+          <details><summary>Repetir a suíte completa no WSL</summary>
+            <p>Na pasta de estudo deste Windows, o roteiro local usa uma fotografia do código na revisão 2e26691. Ele prepara uma pasta temporária no Linux para os testes que dependem de permissões Unix.</p>
+            <pre>Set-Location 'E:\Development\SDLC\output\eve-laboratorio\foreman-estudo'
+wsl.exe --exec bash .eve/repetir-testes-wsl.sh</pre>
+            <p>Confira os totais no terminal. Nas duas execuções de referência, passaram 37 arquivos e 4.080 testes. A suíte verifica regras e ferramentas com serviços simulados. Para testar mudanças feitas na cópia Windows, rode os testes individuais naquela cópia.</p>
+          </details>
+        </article>
+        <article>
+          <h3>Compare com a nossa DEMO-42</h3>
+          <p><strong>Foreman</strong> organiza uma mudança no código. Ele recebe pedidos do GitHub, do Linear ou por HTTP. O template oferece uma <a data-path="agent/connections/linear.ts">conexão MCP com o Linear</a>.</p>
+          <p><strong>Na Vila</strong>, outro agente Eve consulta o OpenRAG via MCP para ler a regra. A CLI confere o recibo da versão em análise. A integração com OpenRAG pertence a este laboratório separado.</p>
+          <p><strong>Experimente</strong> comparar o recibo que falhou com o que passou. Verifique candidato, critério e código de saída. A Vila confere a amostra de CSV enviada. Para testar o exportador, execute-o e use o arquivo que ele produziu. “Pronta para revisão” ainda deixa a decisão de entrega com a equipe.</p>
+          <a class="button" href="./eve-openrag.html#roteiro">Seguir o roteiro da DEMO-42 →</a>
+          <p class="caption">As etapas reais do roteiro podem usar a API da OpenAI.</p>
+        </article>
+      </div>
+    </section>
+    <footer><a data-path=".github/ARCHITECTURE.md">Arquitetura do Foreman · 2e26691</a><a href="https://eve.dev/docs/getting-started" target="_blank" rel="noopener">Documentação do Eve ↗</a><a href="#scenario">Voltar ao pedido ↑</a></footer>
+  </main>
+  <script type="module" src="./src/vila-foreman.js"></script>
+</body>
+</html>

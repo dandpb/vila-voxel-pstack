@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102625">
+  <meta name="description" content="Explore uma vila voxel e pratique os conceitos do Eve, do OpenRAG e da fábrica SDLC.">
+  <title>Vila dos agentes · Eve, OpenRAG e SDLC</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd6a0' d='M16 2 30 9 16 16 2 9Z'/%3E%3Cpath fill='%23ba744b' d='M2 9 16 16v14L2 23Z'/%3E%3Cpath fill='%23925334' d='M16 16 30 9v14L16 30Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#estudo">Pular para as aulas</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./eve-openrag.html">
+        <span class="crest" aria-hidden="true"></span>
+        <span>Vila dos agentes</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="back-link" href="./index.html">Vila pstack</a>
+        <a class="button" href="#roteiro">Seguir roteiro</a>
+        <button class="button button-primary" id="open-live-lab" type="button">Laboratório real</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Explore a vila dos agentes</h1>
+        <p>Explore Eve, OpenRAG e a fábrica SDLC. <a href="./foreman.html">Conheça o Foreman e leve um pedido até o PR em rascunho →</a></p>
+      </div>
+      <div class="completion">
+        <p id="progress-caption"></p>
+        <progress id="progress" value="0" max="1" aria-labelledby="progress-caption"></progress>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="map-column">
+        <section class="map-card" aria-labelledby="map-title">
+          <div class="map-canvas" id="map-surface">
+            <canvas id="learning-world" aria-label="Diorama voxel dos três bairros"></canvas>
+            <div id="map-labels" class="map-labels"></div>
+            <div class="map-toolbar">
+              <h2 id="map-title">Mapa da vila</h2>
+              <button class="button map-reset" id="map-overview" type="button" disabled>Visão geral</button>
+            </div>
+            <p class="map-notice" id="map-notice" role="status">Carregando o mapa da vila…</p>
+          </div>
+          <div class="district-list" id="district-list" aria-label="Bairros da vila"></div>
+        </section>
+
+        <section class="route-card" aria-labelledby="route-title">
+          <div class="route-heading">
+            <h2 id="route-title">Por onde passa a DEMO-42</h2>
+            <button class="text-button" id="open-lab-route" type="button">Abrir exercício</button>
+          </div>
+          <p class="route-caption">O Eve busca contexto via MCP e consulta a CLI em uma chamada independente. O parecer reúne os dois resultados.</p>
+          <ol class="route-list" id="route-list" aria-label="Caminhos da consulta documental e da verificação"></ol>
+          <nav id="bench-nav" class="bench-nav" aria-label="Bancadas de prática"></nav>
+        </section>
+      </div>
+
+      <section class="study" id="estudo" aria-label="Aulas e laboratório">
+        <div class="study-tabs" aria-label="Área de estudo">
+          <button type="button" id="study-guide" aria-controls="roteiro" aria-pressed="false">Roteiro</button>
+          <button type="button" id="study-lessons" aria-controls="lesson-view" aria-pressed="true">Aulas</button>
+          <button type="button" id="study-lab" aria-controls="lab-view" aria-pressed="false">Simulação</button>
+          <button type="button" id="study-live" aria-controls="lab-real-view" aria-pressed="false">Laboratório real</button>
+        </div>
+        <section id="roteiro" class="guide" aria-labelledby="guide-title" hidden>
+          <header class="guide-intro">
+            <p class="guide-kicker">Aula de abertura · Arquitetura</p>
+            <h2 id="guide-title" tabindex="-1">Como um agente investiga uma entrega?</h2>
+            <p>Imagine que um colega pergunte “o que falta para revisar meu pull request?”. Você abriria o manual do time e o resultado dos testes. Vamos construir um agente que faça essas duas consultas e explique a conclusão.</p>
+          </header>
+          <figure class="guide-map">
+            <figcaption>Uma pergunta, duas fontes</figcaption>
+            <p><strong>Você → agente no Eve ↔ modelo da OpenAI</strong></p>
+            <p>O agente é o programa que configuramos com instruções, modelo e ferramentas. O modelo interpreta o pedido e sugere chamadas. O Eve é o framework TypeScript que mantém a conversa, executa as ferramentas permitidas e devolve os resultados ao modelo.</p>
+            <ul>
+              <li><strong>O que o time exige?</strong>
+                <span class="guide-path">Eve → MCP → OpenRAG</span>
+                <span>O OpenRAG organiza os documentos e recupera trechos relevantes. O MCP é o protocolo que permite ao agente chamar essa busca. Aqui, ela traz o procedimento de revisão.</span>
+              </li>
+              <li><strong>O que o time já verificou?</strong>
+                <span class="guide-path">Eve → função local → CLI da fábrica</span>
+                <span>Uma ferramenta é uma função com entradas e saídas definidas. A nossa recebe o identificador da entrega e usa a linha de comando da fábrica para ler a versão e os resultados dos testes.</span>
+              </li>
+            </ul>
+            <p><strong>Resultados → modelo → você</strong> · O modelo resume o que falta, cita a fonte e indica o próximo passo. Uma pessoa decide sobre a revisão.</p>
+          </figure>
+          <details class="guide-replay">
+            <summary>Por que a resposta mudou na mesma conversa? Ver exemplo gravado</summary>
+            <p>A <strong>sessão</strong> reúne o histórico da conversa. Cada pedido inicia um <strong>turno</strong>, que pode incluir várias chamadas ao modelo e às ferramentas. Este é um resumo da sessão real da DEMO-42 de 10/12/2026. Abrir este exemplo não chama a API.</p>
+            <ol>
+              <li><strong>Primeiro turno.</strong> O manual exigia uma verificação. A fábrica ainda não tinha o resultado. A entrega ficou bloqueada.</li>
+              <li><strong>Entre os turnos.</strong> Uma pessoa testou duas amostras. A primeira falhou. A segunda passou e a fábrica registrou o resultado.</li>
+              <li><strong>Segundo turno.</strong> O agente consultou a fábrica de novo e encontrou o resultado. A entrega já podia ir para revisão humana.</li>
+            </ol>
+            <p>A conversa e o manual continuaram os mesmos. A nova informação veio da ferramenta que releu o estado da entrega.</p>
+          </details>
+          <nav class="guide-course" aria-label="Percurso conceitual">
+            <h3>Como vamos estudar</h3>
+            <ol>
+              <li><a href="#agente-e-modelo">Eve e o modelo</a> · Siga um pedido pela <a href="#sessoes-e-canais">sessão</a> e veja como o agente chama uma função.</li>
+              <li><a href="#ingestao">OpenRAG e os documentos</a> · Veja o manual virar trechos e <a href="#embeddings-e-chunks">vetores</a> que permitem <a href="#recuperacao">buscar por significado</a>. Usar esses trechos para embasar uma resposta é a ideia de RAG.</li>
+              <li><a href="#mapa-sdlc">Fábrica e revisão</a> · Descubra como associar o resultado de um teste à versão do código e quando pedir uma decisão humana.</li>
+              <li><a href="./foreman.html#mapa">Foreman e delegação</a> · Em outra oficina, acompanhe a divisão do trabalho entre triagem, implementação e revisão.</li>
+            </ol>
+            <a class="button button-primary" href="#agente-e-modelo">Começar pela Casa do agente →</a>
+          </nav>
+          <header class="guide-intro guide-practice">
+            <p class="guide-kicker">Prática · DEMO-42</p>
+            <h2>Do pedido ao recibo</h2>
+            <p>O caso fictício é uma exportação de CSV. A versão em análise é o <strong>candidato</strong>. O segundo critério de aceite, <strong>AC-2</strong>, exige apenas o cabeçalho quando a lista está vazia. O <strong>recibo</strong> registra a versão, o teste e o resultado.</p>
+            <p>As etapas 1 e 2 são simulações locais. A partir da etapa 3, as consultas guiadas ao Eve usam a API da OpenAI e podem consumir créditos. Aqui testamos uma amostra de CSV na cópia. Na oficina do Foreman, testamos o programa que gera o arquivo.</p>
+          </header>
+          <ol class="guide-steps">
+            <li>
+              <h3>Duas perguntas, duas ferramentas</h3>
+              <p>Na <strong>Oficina de ferramentas</strong>, abra <strong>Experimento</strong>. Compare <strong>Apenas a busca MCP</strong> com <strong>Busca e consulta à CLI</strong>. Qual opção consegue mostrar o que falta para avançar?</p>
+              <a class="button" href="#tools-e-conexoes">Abrir a oficina</a>
+              <details><summary>Conferir o sinal</summary><p>O OpenRAG, chamado via MCP, recupera a regra do CSV. A CLI lê os registros da entrega e encontra AC-2 pendente. O Eve coordena as chamadas e o modelo usa os resultados para responder.</p></details>
+            </li>
+            <li>
+              <h3>Um recibo do candidato errado</h3>
+              <p>Clique em <strong>Reiniciar</strong> e <strong>Executar</strong>. Aguarde <strong>BLOQUEADA</strong> e localize o candidato nº 3 na etapa da CLI.</p>
+              <p>Será que um teste aprovado na versão 2 serve para a 3? Mude só <strong>Evidência de AC-2</strong> para <strong>AC-2 passou no candidato nº 2</strong>. Execute de novo e compare.</p>
+              <a class="button" href="#simulacao">Abrir a simulação</a>
+              <details><summary>Conferir o sinal</summary><p>O parecer segue <strong>BLOQUEADA</strong>. Abra <strong>A CLI confere a evidência</strong> e compare o número do candidato no recibo com o número em verificação.</p></details>
+            </li>
+            <li>
+              <h3>Primeira consulta com OpenAI</h3>
+              <p>No laboratório real, crie uma cópia nova. Escolha <strong>Como testar o CSV vazio e a DEMO-42 pode avançar?</strong> e clique em <strong>Consultar o Eve</strong>. Qual serviço traz a regra e qual confirma o parecer?</p>
+              <a class="button button-primary" href="#laboratorio-real">Abrir o laboratório real</a>
+              <details><summary>Conferir o sinal</summary><p>Espere <strong>Consulta concluída.</strong> Em <strong>Sinais desta cópia</strong>, confira os retornos do modelo, do OpenRAG via MCP e da CLI. Localize o runbook vigente e <strong>BLOQUEADA</strong> no parecer. Anote o ID em <strong>Sessão do Eve</strong>.</p></details>
+              <details><summary>Se um serviço estiver indisponível</summary><p>Você já pode praticar as etapas 1 e 2. Para retomar a etapa 3, use <strong>Rodar no Windows</strong> no roteiro baixável e depois clique em <strong>Atualizar conexão</strong> no laboratório.</p><a id="guide-setup" download="laboratorios-eve-openrag.md">Baixar os comandos e o roteiro</a></details>
+            </li>
+            <li>
+              <h3>Faça falhar, depois faça passar</h3>
+              <p>Qual amostra deve passar? Na mesma cópia, selecione <strong>Uma linha extra</strong> e clique em <strong>Executar AC-2 e gravar recibo</strong>. Aguarde o recibo. Escolha <strong>Só cabeçalho</strong> e repita a checagem.</p>
+              <a class="button" href="#laboratorio-real">Voltar à cópia</a>
+              <details><summary>Conferir o sinal</summary><p>A linha extra gera código <strong>1</strong>. Só o cabeçalho <code>data,equipe,acao</code> gera código <strong>0</strong>. Compare os dois recibos do candidato 3.</p><p>Você testou duas amostras no validador. Para verificar o programa que exporta o CSV, rode o mesmo teste com o arquivo que ele gerar para uma lista vazia.</p></details>
+            </li>
+            <li>
+              <h3>Compare os dois pareceres</h3>
+              <p>Volte à cópia e clique em <strong>Consultar de novo</strong>. Compare <strong>Antes do teste</strong> e <strong>Depois do teste</strong>. Que evidência sustenta a mudança de estado?</p>
+              <a class="button" href="#laboratorio-real">Comparar na cópia</a>
+              <details><summary>Conferir o sinal</summary><p>O parecer muda para <strong>PRONTA PARA REVISÃO</strong>. Confira o mesmo ID de sessão e o caminho do novo recibo de AC-2 em <strong>Dados retornados pela CLI</strong>. A decisão de revisão cabe à pessoa responsável.</p></details>
+            </li>
+          </ol>
+          <p class="lab-guide"><a id="practice-guide" download="laboratorios-eve-openrag.md">Baixar roteiro com exemplos e comandos do Windows</a></p>
+        </section>
+        <div id="lesson-view">
+          <nav class="lesson-list" id="lesson-list" aria-label="Aulas do bairro"></nav>
+          <article id="lesson"></article>
+          <nav class="lesson-footer" aria-label="Percurso das aulas">
+            <button class="button" id="previous-lesson" type="button">Anterior</button>
+            <button class="button" id="next-lesson" type="button">Próxima aula</button>
+          </nav>
+        </div>
+        <section id="lab-real-view" aria-labelledby="lab-real-title" hidden></section>
+        <section id="lab-view" hidden>
+          <h2 id="lab-title" tabindex="-1">A DEMO-42 pode avançar?</h2>
+          <p class="lab-intro">Simulação local. Aguarde o parecer no fim das cinco etapas. Depois, mude uma condição e execute de novo para comparar.</p>
+          <fieldset class="lab-fields" id="lab-fields">
+            <legend>Condições do cenário</legend>
+            <div id="lab-inputs"></div>
+          </fieldset>
+          <div class="lab-controls">
+            <button class="button button-primary" id="play-sim" type="button">Executar</button>
+            <button class="button" id="step-sim" type="button">Próxima etapa</button>
+            <button class="text-button" id="reset-sim" type="button">Reiniciar</button>
+          </div>
+          <p id="sim-progress" class="lab-guide" role="status"></p>
+          <div id="sim-before" class="verdict" hidden></div>
+          <div id="lab-result" class="lab-result" aria-live="polite"></div>
+          <button class="button apply-receipt" id="apply-receipt" type="button" hidden>Registrar AC-2 aprovado e executar de novo</button>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/vila-aprender.js"></script>
+</body>
+</html>
